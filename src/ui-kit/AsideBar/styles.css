@@ -1,0 +1,28 @@
+.shrink-icon {
+    span {
+     margin-left: 10px;
+    }
+ }
+
+ .nbb-side-navigation {
+    z-index: 9 !important;
+ }
+ 
+ .nbb-side-navigation > .element-container {
+     a {
+         display: flex;
+         flex-direction: row;
+         justify-content: start;
+         align-items: center;
+         width: 100%;
+         gap: 15px;
+         font-size: 14px;
+         font-weight: 600;
+ 
+         .material-symbols-outlined {
+             font-size: 22px;
+             font-weight: 400;
+             color: var(--color-text-mid-emphasis);
+         }
+     }
+ }

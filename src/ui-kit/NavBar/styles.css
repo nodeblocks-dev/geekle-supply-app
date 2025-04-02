@@ -1,0 +1,23 @@
+.nbb-navbar {
+    border-bottom: 1px solid var(--color-border-low-emphasis);
+
+    .nav-menu-user-avatar {
+        cursor: pointer;
+    }
+
+    .left-element {
+        cursor: pointer;
+    }
+    
+    .nav-right-item-container-logged-out {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        flex-direction: row;
+    }
+
+    .nav-bar-gray {
+        background-color: var(--color-background-primary);
+    }
+}
+

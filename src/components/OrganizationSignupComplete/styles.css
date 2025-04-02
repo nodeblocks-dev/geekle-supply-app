@@ -1,0 +1,17 @@
+.nbb-error-block {
+  background-color: var(--color-surface-primary);
+  border-radius: 12px;
+  margin-top: 32px;
+
+  .material-symbols-outlined {
+    display: none;
+  }
+
+  h5 {
+    color: var(--color-text-mid-emphasis) !important;
+  }
+
+  span {
+    color: var(--color-text-mid-emphasis) !important;
+  }
+}

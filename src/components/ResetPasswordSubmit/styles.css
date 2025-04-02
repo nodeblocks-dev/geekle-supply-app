@@ -1,0 +1,13 @@
+.nbb-reset-password {
+    margin-top: 35px;
+    background-color: var(--color-surface-primary);
+    width: 496px;
+    border-radius: 12px;
+    padding: 48px 40px 48px 40px;
+
+    .nbb-title {
+        font-size: 25px !important;
+        font-weight: 600 !important;
+        text-align: center;
+    }
+}

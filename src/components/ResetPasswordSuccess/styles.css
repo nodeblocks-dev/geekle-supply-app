@@ -1,0 +1,17 @@
+.nbb-reset-password-success {
+    margin-top: 35px;
+    background-color: var(--color-surface-primary);
+    width: 496px;
+    border-radius: 12px;
+    padding: 48px 40px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+
+    .check-circle {
+        color: var(--color-text-accent-primary);
+        font-size: 42px;
+    }
+}
+

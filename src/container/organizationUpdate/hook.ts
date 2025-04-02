@@ -34,7 +34,7 @@ export const useOrganizationUpdatePage = (
     type: 'render',
     data: {
       onUpdate,
-      onRedirect: () => middleware.redirect(routes.applications),
+      onRedirect: () => middleware.redirect(routes.products),
     },
   };
 };

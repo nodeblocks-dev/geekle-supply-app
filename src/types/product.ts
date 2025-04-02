@@ -11,6 +11,9 @@ export type ProductCustomFields = {
   work_compensation: string;
   work_end_time: string;
   work_start_time: string;
+  order_count: number;
 };
 
 export type CustomProduct = api.ProductResponse<ProductCustomFields>;
+
+export type PublicationStatus = 'archive' | 'beforePublication' | 'notPublished' | 'published' | 'publicationEnded';

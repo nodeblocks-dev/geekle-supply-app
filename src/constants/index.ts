@@ -1,9 +1,5 @@
 import {AuditStatus} from '../types/organization';
 
-export const links = {
-  stripe: 'https://dashboard.stripe.com/login',
-};
-
 export const statuses: Record<AuditStatus, string> = {
   [AuditStatus.WAITING_FOR_REVIEW]: '審査中',
   [AuditStatus.APPROVED]: '承認済',
@@ -26,10 +22,7 @@ export const errorMessages = {
   ERROR_PHONE_CHANGE: '電話番号の変更に失敗しました',
   ERROR_EMAIL_CHANGE: 'メールアドレスの変更に失敗しました',
   ERROR_NAME_CHANGE: 'プロフィール名の変更に失敗しました',
-};
-
-export const errorMessagesWithParams = {
-  ALREADY_EXISTS: (name: string) => `${name}のアプリケーションはすでに存在します。」`,
+  ALREADY_EXISTS: `他のメールアドレスを入力してください `,
 };
 
 export const successMessages = {
@@ -44,6 +37,10 @@ export const successMessages = {
   PHONE_CHANGED: '電話番号の変更が完了しました。',
   PASSWORD_CHANGED: 'パスワードの変更が完了しました。',
   PASSWORD_RESET_REQUESTED: '再設定用のURLを記載したメールを送信しました',
+};
+
+export const customMessages = {
+  NO_PRODUCTS: '求人はまだ登録されていません',
 };
 
 export const pageSize = {

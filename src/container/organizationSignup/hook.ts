@@ -1,4 +1,4 @@
-import {errorMessagesWithParams} from '../../constants';
+import {errorMessages} from '../../constants';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {Routes} from '../../types/common';
 import {CustomOrganization} from '../../types/organization';
@@ -17,9 +17,7 @@ export const useOrganizationSignupPage = (
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     //@ts-ignore
     if (result?.error?.response?.data?.code === 'wrong_parameter') {
-      toast.error(
-        errorMessagesWithParams.ALREADY_EXISTS(data.customFields?.application_user_info?.contact_email_address || '-'),
-      );
+      toast.error(errorMessages.ALREADY_EXISTS);
       return;
     }
     middleware.redirect(routes.signUpComplete);

@@ -31,7 +31,7 @@ export type Toast = {
   error: (message: string) => void;
 };
 
-export type AppState = State<unknown, OrganizationCustomFields, unknown, unknown, UserCustomFields>;
+export type AppState = State<unknown, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>;
 
 export type UpdateState = (
   property: keyof State<unknown, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>,

@@ -1,0 +1,25 @@
+.signup-email-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: var(--color-surface-secondary);
+  padding: 16px;
+  border-radius: 8px;
+}
+
+.sign-up-block {
+  background-color: var(--color-surface-primary);
+  margin-top: 35px;
+  width: 100%;
+}
+
+.nbb-signup-title {
+    font-size: 25px !important;
+}
+
+.signup-password-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 10px;
+}

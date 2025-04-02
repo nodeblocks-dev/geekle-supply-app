@@ -1,0 +1,17 @@
+export const routes = {
+  home: '/home',
+  login: '/login',
+  signUp: '/organization/sign-up',
+  signUpComplete: '/organization/sign-up-complete',
+  signUpOrganization: '/organization/registration',
+  resetPasswordRequest: '/reset-password-request',
+  resetPasswordSuccess: '/reset-password-success',
+  applications: '/job-applications',
+  products: '/products',
+  organizations: '/organizations',
+  users: '/users',
+  notFound: '/not-found',
+  members: '/members',
+  settings: '/settings',
+  logout: '/logout',
+};

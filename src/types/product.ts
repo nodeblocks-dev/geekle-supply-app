@@ -1,0 +1,16 @@
+import {api} from '@basaldev/blocks-frontend-sdk';
+
+type CompensationType = 'month' | 'year' | 'hour' | 'day';
+
+export type ProductCustomFields = {
+  compensation_amount: string;
+  compensation_type: CompensationType;
+  contract_months: number;
+  position_requirements: string;
+  supports_remote_work: boolean;
+  work_compensation: string;
+  work_end_time: string;
+  work_start_time: string;
+};
+
+export type CustomProduct = api.ProductResponse<ProductCustomFields>;

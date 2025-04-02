@@ -8,6 +8,7 @@ export const routes = {
   resetPasswordSuccess: '/reset-password-success',
   applications: '/job-applications',
   products: '/products',
+  productCreate: '/products/create',
   organizations: '/organizations',
   users: '/users',
   notFound: '/not-found',

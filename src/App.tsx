@@ -17,6 +17,7 @@ import {
   SettingsPageContainer,
 } from './container';
 import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
+import {ProductsPageContainer} from './container/productsPage';
 import {routes} from './routes';
 import type {OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
@@ -51,7 +52,7 @@ function App() {
       serviceEndpoints={serviceEndpoints.domain}
       logoutRedirectUrl={routes.login}
       notLoggedInRedirect={routes.login}
-      loggedInRedirectUrl={routes.applications}
+      loggedInRedirectUrl={routes.products}
       sessionType="local_storage"
       pageSize={pageSize}
     >
@@ -104,16 +105,16 @@ function App() {
             Page = SettingsPageContainer(state, middleware);
             break;
           }
+          case 'supply_products_list': {
+            Page = ProductsPageContainer(state, middleware, routes);
+            break;
+          }
           default:
             Page = <ErrorPage />;
             break;
         }
 
         const isLoggedIn = middleware.isLoggedIn();
-        const onToggleMenu = () => {
-          middleware.onActionToggleMenu(!state.isMenuOpen);
-        };
-
         const invertData = invertBackButtonData(middleware.redirect)[
           state.currentPage as (typeof invertNavBar)[number]
         ];
@@ -142,12 +143,10 @@ function App() {
               toastClassName="toast-container"
             />
             <NavBar
-              onToggleMenu={onToggleMenu}
               isLoggedIn={isLoggedIn}
               backButton={backButton}
               onRedirect={middleware.redirect}
               isHideLinks={hideNavLinksPaths.includes(state.currentPage)}
-              isMenuOpen={state.isMenuOpen}
               email={state.loggedInUser?.email || ''}
               name={state.loggedInUser?.name || ''}
               onLogout={middleware.onActionLogout}

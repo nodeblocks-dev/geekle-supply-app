@@ -1,0 +1,39 @@
+.nbb-create-organization {
+    background-color: var(--color-surface-primary);
+    border-radius: 12px;
+    margin-top: 32px;
+    margin-bottom: 32px;
+    padding: 48px 40px;
+
+    max-width: 720px;
+
+    .container-title {
+        text-align: center;
+    }
+
+    .container-description {
+        text-align: center;
+    }
+
+    .nbb-create-organization-form {
+        > :nth-child(1) > :nth-child(2) {
+            flex-direction: row !important;
+            flex-wrap: wrap;
+            > :nth-child(1) {
+                flex: 1;
+            }
+            > :nth-child(2) {
+                flex: 1;
+            }
+            > :nth-child(3) {
+                width: 100%;
+            }
+        }
+
+        .nbb-checkbox {
+            .message {
+                color: var(--color-error);
+            }
+        }
+    }
+}

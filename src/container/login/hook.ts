@@ -15,7 +15,7 @@ export const useLoginPage = (
       if (state.intendedUrl) {
         middleware.onSuccessLogin(state.intendedUrl);
       } else {
-        middleware.onSuccessLogin(routes.home);
+        middleware.onSuccessLogin(routes.products);
       }
     }
   };

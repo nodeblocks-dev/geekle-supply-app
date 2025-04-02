@@ -7,8 +7,6 @@ import {routes} from '../../routes';
 import {NavMenu} from './blocks';
 
 export type LoggedOutNavbarProps = {
-  onToggleMenu: () => void;
-  isMenuOpen: boolean;
   onRedirect: (path: string) => void;
   isLoggedIn: boolean;
   isHideLinks: boolean;
@@ -23,11 +21,9 @@ export type LoggedOutNavbarProps = {
 
 export const NavBar = ({
   onRedirect,
-  onToggleMenu,
   isLoggedIn,
   isHideLinks,
   backButton,
-  isMenuOpen,
   email,
   name,
   onLogout,
@@ -61,15 +57,7 @@ export const NavBar = ({
       {!isHideLinks && !backButton && (
         <NavbarBlock.Right>
           {isLoggedIn ? (
-            <NavMenu
-              onToggleMenu={onToggleMenu}
-              isMenuOpen={isMenuOpen}
-              onRedirect={onRedirect}
-              email={email}
-              name={name}
-              onLogout={onLogout}
-              isLoggedIn={isLoggedIn}
-            />
+            <NavMenu onRedirect={onRedirect} email={email} name={name} onLogout={onLogout} isLoggedIn={isLoggedIn} />
           ) : (
             <div className="nav-right-item-container-logged-out">
               <Button size="XS" onClick={handleRedirect(routes.login)}>

@@ -1,34 +1,30 @@
 import {Menu, MenuContainer, MenuItemHeader} from '@basaldev/blocks-frontend-framework';
 import {Avatar, MenuItem} from '@basaldev/blocks-frontend-framework';
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 
 import {routes} from '../../routes';
 
 type NavMenuDesktopProps = {
-  onToggleMenu: () => void;
   email: string;
   name: string;
-  isMenuOpen: boolean;
   isLoggedIn: boolean;
   onRedirect: (path: string) => void;
   onLogout: () => void;
 };
 
-export const NavMenu = ({
-  onToggleMenu,
-  onRedirect,
-  email,
-  name,
-  onLogout,
-  isMenuOpen,
-  isLoggedIn,
-}: NavMenuDesktopProps) => {
+export const NavMenu = ({onRedirect, email, name, onLogout, isLoggedIn}: NavMenuDesktopProps) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const onToggleMenu = () => {
+    setIsMenuOpen(prev => !prev);
+  };
+
   useEffect(() => {
     //todo: we need to fix menu component to close when clicking outside of the avatar and menu
     const handleClickOutside = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
       if (isMenuOpen && !target.closest('.nav-menu-user-avatar') && !target.closest('.popover-nav-menu-user-avatar')) {
-        onToggleMenu();
+        setIsMenuOpen(false);
       }
     };
 
@@ -37,7 +33,7 @@ export const NavMenu = ({
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [isMenuOpen, onToggleMenu]);
+  }, [isMenuOpen, setIsMenuOpen]);
 
   const handleLogout = () => {
     onLogout();

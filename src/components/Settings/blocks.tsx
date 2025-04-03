@@ -56,7 +56,7 @@ export const SettingsCommonFieldModal = ({
             onClick: handleSubmit,
             variant: 'solid',
             colorType: 'primary',
-            isDisabled: !value,
+            isDisabled: !value || value === defaultValue,
             size: 'M',
             textWeight: 'normal',
           },

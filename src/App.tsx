@@ -28,7 +28,7 @@ import {LoadingScreen} from './ui-kit/LoadingScreen';
 import {NavBar} from './ui-kit/NavBar';
 import cx from './utils/cx';
 
-const invertNavBar = ['home', 'supply_product_create'] as const;
+const invertNavBar = ['home', 'supply_product_create', 'user_settings'] as const;
 
 type InvertNavBarReturn = Partial<Record<(typeof invertNavBar)[number], {title: string; onClick: () => void}>>;
 
@@ -37,6 +37,10 @@ const invertBackButtonData = (onRedirect: (path: string) => void): InvertNavBarR
     supply_product_create: {
       title: '新規求人を作成',
       onClick: () => onRedirect(routes.products),
+    },
+    user_settings: {
+      title: 'アカウント設定',
+      onClick: () => onRedirect(routes.home),
     },
   };
 };

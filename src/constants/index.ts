@@ -22,7 +22,7 @@ export const errorMessages = {
   ERROR_PHONE_CHANGE: '電話番号の変更に失敗しました',
   ERROR_EMAIL_CHANGE: 'メールアドレスの変更に失敗しました',
   ERROR_NAME_CHANGE: 'プロフィール名の変更に失敗しました',
-  ALREADY_EXISTS: `他のメールアドレスを入力してください `,
+  ALREADY_EXISTS: `メールアドレスはすでに存在します。`,
 };
 
 export const successMessages = {
@@ -97,6 +97,39 @@ export const companySizeOptions = [
     value: '1000人以上',
   },
 ];
+
+export const compensationTypeValues = [
+  {label: '時給', value: 'hour'},
+  {label: '日給', value: 'day'},
+  {label: '月給', value: 'month'},
+];
+
+export const compensationAmountValues = {
+  day: [
+    {label: '日 10000円未満', value: 'lt10000'},
+    {label: '日 10000~20000円', value: '10000-20000'},
+    {label: '日 20000~30000円', value: '20000-30000'},
+    {label: '日 30000~40000円', value: '30000-40000'},
+    {label: '日 40000~50000円', value: '40000-50000'},
+    {label: '日 50000円以上', value: 'gt50000'},
+  ],
+  month: [
+    {label: '月 20万円未満', value: 'lt200000'},
+    {label: '月 20~40万円', value: '200000-400000'},
+    {label: '月 40~60万円', value: '400000-600000'},
+    {label: '月 60~80万円', value: '600000-800000'},
+    {label: '月 80~100万円', value: '800000-1000000'},
+    {label: '月 100万円以上', value: 'gt1000000'},
+  ],
+  hour: [
+    {label: '時 2000円未満', value: 'lt2000'},
+    {label: '時 2000~3000円', value: '2000-3000'},
+    {label: '時 3000~4000円', value: '3000-4000'},
+    {label: '時 4000~5000円', value: '4000-5000'},
+    {label: '時 5000~6000円', value: '5000-6000'},
+    {label: '時 6000円以上', value: 'gt6000'},
+  ],
+};
 
 export const prefecturesOptions = [
   {label: '北海道', value: '北海道'}, // Hokkaido

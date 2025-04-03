@@ -1,9 +1,9 @@
+import {routes} from '../../routes';
 import {AppMiddleware} from '../../types/common';
-import {Routes} from '../../types/common';
 import {PageResult} from '../types';
 import {HomePageResultData} from './types';
 
-export const useHomePage = (middleware: AppMiddleware, routes: Routes): PageResult<HomePageResultData> => {
+export const useHomePage = (middleware: AppMiddleware): PageResult<HomePageResultData> => {
   const isLoggedIn = middleware.isLoggedIn();
 
   if (isLoggedIn) {

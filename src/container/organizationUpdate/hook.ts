@@ -1,4 +1,5 @@
-import {AppMiddleware, AppState, Routes, Toast} from '../../types/common';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {CustomOrganization} from '../../types/organization';
 import {getErrorMessage} from '../../utils/common';
 import {PageResult} from '../types';
@@ -8,7 +9,6 @@ export const useOrganizationUpdatePage = (
   state: AppState,
   middleware: AppMiddleware,
   toast: Toast,
-  routes: Routes,
 ): PageResult<OrganizationUpdatePageResultData> => {
   const onUpdate = async (data: CustomOrganization) => {
     if (!state.organization?.id) {

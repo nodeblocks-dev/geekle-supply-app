@@ -1,15 +1,9 @@
 import {OrganizationSignupPage} from '../../components/OrganizationSignup';
-import {AppMiddleware, AppState, Toast} from '../../types/common';
-import {Routes} from '../../types/common';
+import {AppMiddleware, Toast} from '../../types/common';
 import {useOrganizationSignupPage} from './hook';
 
-export const OrganizationSignupPageContainer = (
-  state: AppState,
-  middleware: AppMiddleware,
-  routes: Routes,
-  toast: Toast,
-) => {
-  const organizationSignupPage = useOrganizationSignupPage(state, middleware, routes, toast);
+export const OrganizationSignupPageContainer = (middleware: AppMiddleware, toast: Toast) => {
+  const organizationSignupPage = useOrganizationSignupPage(middleware, toast);
 
   if (organizationSignupPage.type === 'render') {
     return <OrganizationSignupPage onCreate={organizationSignupPage.data.onCreate} />;

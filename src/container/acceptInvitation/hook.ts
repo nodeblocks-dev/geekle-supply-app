@@ -1,8 +1,6 @@
-import {toast} from 'react-toastify';
-
 import {errorMessages, successMessages} from '../../constants';
-import {AppMiddleware, AppState, UpdateState} from '../../types/common';
-import {Routes} from '../../types/common';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {PageResult} from '../types';
 import {AcceptInvitationPageResultData} from './types';
@@ -10,15 +8,15 @@ import {AcceptInvitationPageResultData} from './types';
 export const useAcceptInvitationPage = (
   state: AppState,
   middleware: AppMiddleware,
-  routes: Routes,
   updateState: UpdateState,
+  toast: Toast,
 ): PageResult<AcceptInvitationPageResultData> => {
   const path = window.location.pathname?.split('/');
   const token = path[path.length - 1];
   const invitationId = path[path.length - 2];
 
   const searchParams = new URLSearchParams(window.location.search);
-  const email = searchParams.get('email') || '';
+  const email = searchParams.get('email')?.replace(' ', '+') || '';
 
   if (!token || !invitationId) {
     return {

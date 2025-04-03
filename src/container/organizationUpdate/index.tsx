@@ -1,14 +1,9 @@
 import {OrganizationUpdatePage} from '../../components/OrganizationUpdate';
-import {AppMiddleware, AppState, Routes, Toast} from '../../types/common';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useOrganizationUpdatePage} from './hook';
 
-export const OrganizationUpdatePageContainer = (
-  state: AppState,
-  middleware: AppMiddleware,
-  toast: Toast,
-  routes: Routes,
-) => {
-  const organizationUpdatePage = useOrganizationUpdatePage(state, middleware, toast, routes);
+export const OrganizationUpdatePageContainer = (state: AppState, middleware: AppMiddleware, toast: Toast) => {
+  const organizationUpdatePage = useOrganizationUpdatePage(state, middleware, toast);
 
   if (organizationUpdatePage.type === 'render') {
     return (

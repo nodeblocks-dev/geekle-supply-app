@@ -15,4 +15,4 @@ export const routes = {
   members: '/members',
   settings: '/settings',
   logout: '/logout',
-};
+} as const;

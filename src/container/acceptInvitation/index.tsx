@@ -1,17 +1,16 @@
 import {AcceptInvitationPage} from '../../components/AcceptInvitation';
+import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
-import {Routes} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {useAcceptInvitationPage} from './hook';
 
 export const AcceptInvitationPageContainer = (
   state: AppState,
   middleware: AppMiddleware,
-  routes: Routes,
   updateState: UpdateState,
   toast: Toast,
 ) => {
-  const acceptInvitationPage = useAcceptInvitationPage(state, middleware, routes, updateState);
+  const acceptInvitationPage = useAcceptInvitationPage(state, middleware, updateState, toast);
 
   if (acceptInvitationPage.type === 'render') {
     return (

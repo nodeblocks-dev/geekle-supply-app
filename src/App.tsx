@@ -17,6 +17,7 @@ import {
   SettingsPageContainer,
 } from './container';
 import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
+import {ProductCreatePageContainer} from './container/productCreate';
 import {ProductsPageContainer} from './container/productsPage';
 import {routes} from './routes';
 import type {OrganizationCustomFields} from './types/organization';
@@ -27,13 +28,17 @@ import {LoadingScreen} from './ui-kit/LoadingScreen';
 import {NavBar} from './ui-kit/NavBar';
 import cx from './utils/cx';
 
-const invertNavBar = ['home'] as const;
+const invertNavBar = ['home', 'supply_product_create'] as const;
 
 type InvertNavBarReturn = Partial<Record<(typeof invertNavBar)[number], {title: string; onClick: () => void}>>;
 
 const invertBackButtonData = (onRedirect: (path: string) => void): InvertNavBarReturn => {
-  console.log('onRedirect', onRedirect);
-  return {};
+  return {
+    supply_product_create: {
+      title: '新規求人を作成',
+      onClick: () => onRedirect(routes.products),
+    },
+  };
 };
 
 const hideNavLinksPaths = [
@@ -66,15 +71,15 @@ function App() {
 
         switch (state.currentPage) {
           case 'home': {
-            Page = HomePageContainer(middleware, routes);
+            Page = HomePageContainer(middleware);
             break;
           }
           case 'login': {
-            Page = LoginPageContainer(state, middleware, routes);
+            Page = LoginPageContainer(state, middleware);
             break;
           }
           case 'organization_signup': {
-            Page = OrganizationSignupPageContainer(state, middleware, routes, toast);
+            Page = OrganizationSignupPageContainer(middleware, toast);
             break;
           }
           case 'organization_signup_complete': {
@@ -82,33 +87,38 @@ function App() {
             break;
           }
           case 'reset_password_request': {
-            Page = ResetPasswordRequestPageContainer(state, middleware, routes);
+            Page = ResetPasswordRequestPageContainer(state, middleware, toast);
             break;
           }
           case 'reset_password_submit': {
-            Page = ResetPasswordSubmitPageContainer(state, middleware, routes);
+            Page = ResetPasswordSubmitPageContainer(state, middleware, toast);
             break;
           }
           case 'reset_password_success': {
-            Page = ResetPasswordSuccessPageContainer(middleware, routes);
+            Page = ResetPasswordSuccessPageContainer(middleware);
             break;
           }
           case 'accept_invitation': {
-            Page = AcceptInvitationPageContainer(state, middleware, routes, updateState, toast);
+            Page = AcceptInvitationPageContainer(state, middleware, updateState, toast);
             break;
           }
           case 'organization_registration': {
-            Page = OrganizationUpdatePageContainer(state, middleware, toast, routes);
+            Page = OrganizationUpdatePageContainer(state, middleware, toast);
             break;
           }
           case 'user_settings': {
-            Page = SettingsPageContainer(state, middleware);
+            Page = SettingsPageContainer(state, middleware, toast);
             break;
           }
           case 'supply_products_list': {
-            Page = ProductsPageContainer(state, middleware, routes);
+            Page = ProductsPageContainer(state, middleware);
             break;
           }
+          case 'supply_product_create': {
+            Page = ProductCreatePageContainer(state, middleware, updateState);
+            break;
+          }
+
           default:
             Page = <ErrorPage />;
             break;
@@ -124,6 +134,11 @@ function App() {
                 ...invertData,
               }
             : undefined;
+
+        const onLogout = async () => {
+          await middleware.onActionLogout();
+          middleware.onSuccessLogout(routes.login);
+        };
 
         return (
           <React.Fragment>
@@ -149,7 +164,7 @@ function App() {
               isHideLinks={hideNavLinksPaths.includes(state.currentPage)}
               email={state.loggedInUser?.email || ''}
               name={state.loggedInUser?.name || ''}
-              onLogout={middleware.onActionLogout}
+              onLogout={onLogout}
             />
             <main
               className={cx(

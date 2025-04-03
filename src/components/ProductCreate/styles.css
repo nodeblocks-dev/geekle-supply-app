@@ -1,0 +1,10 @@
+.nbb-create-product {
+    margin-bottom: 32px;
+    padding: 48px 40px;
+
+    max-width: 720px;
+
+    > :nth-child(1) {
+       width: 100%;
+    }
+}

@@ -1,12 +1,14 @@
-import {toast} from 'react-toastify';
-
 import {errorMessages, successMessages} from '../../constants';
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {PageResult} from '../types';
 import {SettingsPageResultData} from './types';
 
-export const useSettingsPage = (state: AppState, middleware: AppMiddleware): PageResult<SettingsPageResultData> => {
+export const useSettingsPage = (
+  state: AppState,
+  middleware: AppMiddleware,
+  toast: Toast,
+): PageResult<SettingsPageResultData> => {
   const user = state.loggedInUser;
   if (!user) {
     return {

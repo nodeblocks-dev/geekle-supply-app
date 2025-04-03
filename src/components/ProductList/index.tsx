@@ -44,7 +44,7 @@ export function ProductsList({
     category: translations.categories[product?.category?.name as keyof typeof translations.categories],
     createdAt: product?.createdAt,
     id: product?.id,
-    numberOfApplicants: String(product?.customFields?.order_count),
+    numberOfApplicants: String(product?.customFields?.order_count || 0),
     title: product?.name,
     updatedAt: product?.updatedAt,
     publication: {
@@ -93,7 +93,7 @@ export function ProductsList({
               publicationEnded: '公開終了',
               published: '公開中',
             },
-            unsetDateMessage: 'No date set',
+            unsetDateMessage: '',
             actions: {
               createProduct: '新規求人を作成',
             },

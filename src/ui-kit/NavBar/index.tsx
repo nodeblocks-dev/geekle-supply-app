@@ -40,7 +40,7 @@ export const NavBar = ({
             <span className="material-symbols-outlined">arrow_back</span>
           </div>
         ) : (
-          <div onClick={isLoggedIn ? handleRedirect(routes.applications) : handleRedirect(routes.home)}>
+          <div onClick={isLoggedIn ? handleRedirect(routes.products) : handleRedirect(routes.home)}>
             <Typography className="text-bold-700" color="brand" type="heading" size="3XL">
               Geekle
             </Typography>

@@ -6,11 +6,14 @@ import {
   InputText,
   InputTextProps,
   Modal,
+  Select,
+  SelectProps,
   Typography,
 } from '@basaldev/blocks-frontend-framework';
 import {CreateOrganization} from '@nodeblocks/frontend-create-organization-block';
-import React, {useCallback, useState} from 'react';
+import React, {useState} from 'react';
 
+import {industriesOptions, industryCategoryOptions} from '../../constants';
 import {CustomOrganization} from '../../types/organization';
 import {validateRequired, ValidationResult} from '../../utils/validation';
 
@@ -19,49 +22,52 @@ export type OrganizationUpdatePageProps = {
   onRedirect: () => void;
 };
 
-export type keys =
-  | 'description'
-  | 'organization_summary'
-  // | 'industry_category'
-  // | 'industry'
-  | 'establishment_date';
+export type keys = 'description' | 'organization_summary' | 'industry_category' | 'industry' | 'establishment_date';
 
-// Commented out for simplicity
 const validatorMap: Record<keys, (data: never) => ValidationResult> = {
   description: validateRequired,
   organization_summary: validateRequired,
   establishment_date: validateRequired,
-  // industry_category: validateRequired,
-  // industry: validateRequired,
+  industry_category: validateRequired,
+  industry: validateRequired,
 };
 
 function CustomDescription(props: {fieldOptions: InputTextProps}) {
-  return <InputText {...props.fieldOptions} isRequired inputType="multiline" />;
+  return <InputText {...props.fieldOptions} inputType="multiline" />;
 }
+
 function CustomSummary(props: {fieldOptions: InputTextProps}) {
-  return <InputText {...props.fieldOptions} isRequired inputType="multiline" />;
+  return <InputText {...props.fieldOptions} inputType="multiline" />;
 }
+
 function EstablishmentDate(props: {fieldOptions: InputDateProps}) {
-  return <InputDate {...props.fieldOptions} isRequired datePicker="infer" />;
+  return (
+    <InputDate
+      {...props.fieldOptions}
+      datePicker="manual"
+      maxDate={new Date().toISOString().split('T')[0]}
+      showTodayButton={false}
+    />
+  );
+}
+
+function IndustryCategory(props: {fieldOptions: SelectProps}) {
+  return <Select {...props.fieldOptions} />;
+}
+
+function Industry(props: {fieldOptions: SelectProps}) {
+  return <Select {...props.fieldOptions} />;
 }
 
 export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdatePageProps) => {
   const [formErrors, setFormErrors] = useState<Partial<Record<keys, string>>>({});
-  const [formData, setFormData] = useState<Partial<Record<keys, string>>>({});
   const [isSuccess, setIsSuccess] = useState(false);
-
-  const onChange = useCallback(
-    (name: keys) => (value: unknown) => {
-      setFormData(prev => {
-        return {...prev, [name]: value};
-      });
-    },
-    [],
-  );
+  const [date, setDate] = useState<string | null>(null);
 
   const validateHandler = (name: keys, validator: (data: never) => ValidationResult) => (value: unknown) => {
     if (value === null) return false;
     const result = validator(value as never);
+
     setFormErrors(prev => {
       if (!result.isValid) {
         return {...prev, [name]: result.errorMessage || ''};
@@ -82,19 +88,18 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
             if (!validatorMap[key as keys]) return true;
             return validateHandler(key as keys, validatorMap[key as keys])(data[key]);
           });
-          // Commented out for testing
-          //--------------------------------
-          // if (!isAllValid) return;
-          // const result = await onUpdate({
-          //   description: data.description,
-          //   customFields: {
-          //     organization_summary: data.organization_summary,
-          //     establishment_date: data.establishment_date,
-          //     industry_category: data.industry_category,
-          //     industry: data.industry,
-          //   },
-          // });
-          // if (result) setIsSuccess(true);
+
+          if (!isAllValid) return;
+          const result = await onUpdate({
+            description: data.description,
+            customFields: {
+              organization_summary: data.organization_summary,
+              establishment_date: new Date(data.establishment_date).toISOString().split('T')[0],
+              industry_category: data.industry_category,
+              industry: data.industry,
+            },
+          });
+          if (result) setIsSuccess(true);
         }}
         fieldOptions={{
           Title: {
@@ -124,44 +129,69 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
           CustomDescription: {
             name: 'description',
             label: '会社概要',
-            placeholder: `テックコマース株式会社は、2005年に設立されたITサービス企業です。
-本社は東京にあり、従業員数は約300人。Eコマース業界において、革新的なデジタルソリューションを提供しています。
-経営理念は、技術を通じて顧客のビジネス成長を支援すること。`,
+            placeholder: `テックコマース株式会社は、2005年に設立されたITサービス企業です。本社は東京にあり、従業員数は約300人。Eコマース業界において、革新的なデジタルソリューションを提供しています。経営理念は、技術を通じて顧客のビジネス成長を支援すること。`,
+            isRequired: true,
+            inputType: 'multiline',
             errorText: formErrors.description,
-            onChange: onChange('description'),
+            onChange: validateHandler('description', validatorMap.description),
           },
           CustomSummary: {
             name: 'organization_summary',
             label: '事業内容',
-            placeholder: `当社は、Eコマースプラットフォームの開発と運営を主軸に事業を展開しています。
-オンラインショッピングのユーザー体験を向上させるためのデザインと技術に注力。`,
+            placeholder: `例 : 当社は、Eコマースプラットフォームの開発と運営を主軸に事業を展開しています。オンラインショッピングのユーザー体験を向上させるためのデザインと技術に注力。また、AIを活用した顧客分析やマーケティングツールも提供し、企業の売上増加と顧客満足度向上を実現しています。`,
+            isRequired: true,
+            inputType: 'multiline',
             errorText: formErrors.organization_summary,
-            onChange: onChange('organization_summary'),
+            onChange: validateHandler('organization_summary', validatorMap.organization_summary),
           },
           EstablishmentDate: {
             name: 'establishment_date',
             label: '設立',
             placeholder: '設立年月日を選択',
+            isRequired: true,
             errorText: formErrors.establishment_date,
-            onChange: onChange('establishment_date'),
+            value: date,
+            onChange: (value: string | null) => {
+              setDate(value);
+              validateHandler('establishment_date', validatorMap.establishment_date)(value);
+            },
+          },
+          IndustryCategory: {
+            name: 'industry_category',
+            label: '業種カテゴリ',
+            placeholder: '業種カテゴリを選択',
+            isRequired: true,
+            errorText: formErrors.industry_category,
+            onChange: validateHandler('industry_category', validatorMap.industry_category),
+            selectOptionValues: industryCategoryOptions,
+          },
+          Industry: {
+            name: 'industry',
+            label: '業種',
+            placeholder: '業種を選択',
+            isRequired: true,
+            errorText: formErrors.industry,
+            onChange: validateHandler('industry', validatorMap.industry),
+            selectOptionValues: industriesOptions,
           },
           SubmitButton: {
             label: <Typography color="text-on-primary">次へ</Typography>,
-            // disable: Object.keys(formErrors).length > 0,
+            disable: Object.keys(formErrors).length > 0,
           },
         }}
       >
-        {({defaultBlocks, blockOrder, fieldOptions, fieldOrder}) => {
+        {({defaultBlocks, fieldOptions, fieldOrder}) => {
           return {
             blocks: {
               ...defaultBlocks,
-              // This is a new field that is not in the original form
               CustomDescription: CustomDescription,
               CustomSummary: CustomSummary,
               EstablishmentDate: EstablishmentDate,
+              IndustryCategory: IndustryCategory,
+              Industry: Industry,
             },
             // I removed all the other fields in the form
-            blockOrder: ['CustomDescription', 'CustomSummary', 'EstablishmentDate'],
+            blockOrder: ['CustomDescription', 'CustomSummary', 'EstablishmentDate', 'IndustryCategory', 'Industry'],
             fieldOptions,
             fieldOrder,
           };

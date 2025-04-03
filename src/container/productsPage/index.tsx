@@ -1,9 +1,8 @@
 import {ProductsList} from '../../components/ProductList';
 import {AppMiddleware, AppState} from '../../types/common';
-import {Routes} from '../../types/common';
 import {useProductsPage} from './hook';
 
-export const ProductsPageContainer = (state: AppState, middleware: AppMiddleware, routes: Routes) => {
+export const ProductsPageContainer = (state: AppState, middleware: AppMiddleware) => {
   const {
     data: {
       isLoading,
@@ -19,7 +18,7 @@ export const ProductsPageContainer = (state: AppState, middleware: AppMiddleware
       onProductPublic,
       onProductArchive,
     },
-  } = useProductsPage(state, middleware, routes);
+  } = useProductsPage(state, middleware);
 
   return (
     <ProductsList

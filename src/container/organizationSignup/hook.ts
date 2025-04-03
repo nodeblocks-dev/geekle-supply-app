@@ -1,14 +1,12 @@
 import {errorMessages} from '../../constants';
-import {AppMiddleware, AppState, Toast} from '../../types/common';
-import {Routes} from '../../types/common';
+import {routes} from '../../routes';
+import {AppMiddleware, Toast} from '../../types/common';
 import {CustomOrganization} from '../../types/organization';
 import {PageResult} from '../types';
 import {OrganizationSignupPageResultData} from './types';
 
 export const useOrganizationSignupPage = (
-  state: AppState,
   middleware: AppMiddleware,
-  routes: Routes,
   toast: Toast,
 ): PageResult<OrganizationSignupPageResultData> => {
   const onCreate = async (data: CustomOrganization) => {

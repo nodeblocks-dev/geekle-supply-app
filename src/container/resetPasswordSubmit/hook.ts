@@ -1,8 +1,6 @@
-import {toast} from 'react-toastify';
-
 import {errorMessages} from '../../constants';
-import {AppMiddleware, AppState} from '../../types/common';
-import {Routes} from '../../types/common';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {PageResult} from '../types';
 import {ResetPasswordSubmitPageResultData} from './types';
@@ -10,7 +8,7 @@ import {ResetPasswordSubmitPageResultData} from './types';
 export const useResetPasswordSubmitPage = (
   state: AppState,
   middleware: AppMiddleware,
-  routes: Routes,
+  toast: Toast,
 ): PageResult<ResetPasswordSubmitPageResultData> => {
   const onSubmitResetPassword = async (password: string, repeatPassword: string) => {
     if (!password || !repeatPassword) {

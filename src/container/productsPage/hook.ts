@@ -1,5 +1,5 @@
+import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
-import {Routes} from '../../types/common';
 import {PublicationStatus} from '../../types/product';
 import {getTotalPages} from '../../utils/common';
 import {ResultRender} from '../types';
@@ -8,13 +8,13 @@ import {OrganizationApplicationsListResultData} from './types';
 export const useProductsPage = (
   state: AppState,
   middleware: AppMiddleware,
-  routes: Routes,
 ): ResultRender<OrganizationApplicationsListResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
   const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
   const tab = (searchParams.get('tab') as PublicationStatus) || 'published';
 
   const onTabChange = (tab: string) => {
+    console.log('onTabChange ->>>>>>>>', tab);
     middleware.redirect(`${routes.products}?tab=${tab}`);
   };
 
@@ -68,7 +68,10 @@ export const useProductsPage = (
       pagination: {
         currentPage: page,
         totalPages: getTotalPages(state.pagination?.products?.total || 0, state.pageSize?.productsList || 0),
-        onPageChange: (page: number) => middleware.redirect(`${routes.products}?page=${page}&tab=${tab}`),
+        onPageChange: (page: number) => {
+          console.log('onPageChange ->>>>>>>>', page);
+          middleware.redirect(`${routes.products}?page=${page}&tab=${tab}`);
+        },
       },
     },
   };

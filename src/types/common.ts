@@ -1,17 +1,18 @@
+import {api} from '@basaldev/blocks-frontend-sdk';
 import {Middleware, State} from '@nodeblocks/matching-app-domain/dist/types';
 
-import {routes} from '../routes';
 import {OrganizationCustomFields} from './organization';
 import {ProductCustomFields} from './product';
 import {UserCustomFields} from './user';
+
+export type Category = api.CategoryResponse;
+export type Attribute = api.AttributeResponse;
+export type Topic = api.TopicResponse;
 
 export type ErrorMessage = {
   code: string;
   message: string;
 };
-
-export type RouteKeys = keyof typeof routes;
-export type Routes = Record<RouteKeys, string>;
 
 export type Pagination = {
   currentPage: number;

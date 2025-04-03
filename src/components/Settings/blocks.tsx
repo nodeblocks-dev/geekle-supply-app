@@ -9,9 +9,17 @@ export type ApplicationStatusModalProps = {
   title: string;
   label: string;
   onSubmit: (value: string) => void;
+  defaultValue: string;
 };
 
-export const SettingsCommonFieldModal = ({isOpen, onClose, title, label, onSubmit}: ApplicationStatusModalProps) => {
+export const SettingsCommonFieldModal = ({
+  isOpen,
+  onClose,
+  title,
+  label,
+  onSubmit,
+  defaultValue,
+}: ApplicationStatusModalProps) => {
   const [value, setValue] = useState('');
 
   const onChange = (value: string) => {
@@ -44,7 +52,7 @@ export const SettingsCommonFieldModal = ({isOpen, onClose, title, label, onSubmi
             textWeight: 'normal',
           },
           button1: {
-            label: '招待',
+            label: '保存',
             onClick: handleSubmit,
             variant: 'solid',
             colorType: 'primary',
@@ -55,7 +63,7 @@ export const SettingsCommonFieldModal = ({isOpen, onClose, title, label, onSubmi
         },
       ]}
       size="L"
-      content={<InputText label={label} onChange={onChange} />}
+      content={<InputText label={label} onChange={onChange} defaultValue={defaultValue} />}
     />
   );
 };

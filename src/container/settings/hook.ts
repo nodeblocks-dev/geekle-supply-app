@@ -43,10 +43,13 @@ export const useSettingsPage = (
       return;
     }
     const res = await middleware.onChangeEmail(email);
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.EMAIL_CHANGED);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      // todo: change error handling after backend error type is fixed
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      //@ts-ignore
+      toast.error(getErrorMessage([res.error.response.data]));
     }
   };
 

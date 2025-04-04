@@ -23,6 +23,14 @@ export const validateName = (value: string): ValidationResult => {
   return {isValid: true};
 };
 
+export const validateNumber = (value: string): ValidationResult => {
+  if (!value || !value.trim()) {
+    return {isValid: false, errorMessage: '数値を入力してください'};
+  }
+
+  return {isValid: true};
+};
+
 export const validateEmail = (value: string): ValidationResult => {
   // Empty check
   if (!value.trim()) {
@@ -142,9 +150,22 @@ export const validateSelectedOption = (value: string): ValidationResult => {
   return {isValid: true};
 };
 
+export const validateArray = (value: string[]): ValidationResult => {
+  // Empty check
+  if (!value) {
+    return {isValid: false, errorMessage: '選択してください'};
+  }
+
+  if (value.length === 0) {
+    return {isValid: false, errorMessage: '選択してください'};
+  }
+
+  return {isValid: true};
+};
+
 export const validateRequired = (value: string): ValidationResult => {
   // Empty check
-  if (!value || !value.trim()) {
+  if (!value || !value?.trim()) {
     return {isValid: false, errorMessage: `必須項目です`};
   }
 

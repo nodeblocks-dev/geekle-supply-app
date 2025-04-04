@@ -1,15 +1,3 @@
-import {AuditStatus} from '../types/organization';
-
-export const statuses: Record<AuditStatus, string> = {
-  [AuditStatus.WAITING_FOR_REVIEW]: '審査中',
-  [AuditStatus.APPROVED]: '承認済',
-  [AuditStatus.REJECTED]: '却下',
-  //no in use
-  [AuditStatus.IN_REVIEW]: '審査中',
-  [AuditStatus.CHANGE_REQUESTED]: '変更依頼中',
-  [AuditStatus.WAITING_FOR_CHANGE_REVIEW]: '変更依頼中',
-};
-
 export const errorMessages = {
   COMMON_ERROR: 'エラーが発生しました',
   ERROR_CREATING_INVITATION: 'メールアドレスはすでに存在します',
@@ -37,6 +25,7 @@ export const successMessages = {
   PHONE_CHANGED: '電話番号の変更が完了しました。',
   PASSWORD_CHANGED: 'パスワードの変更が完了しました。',
   PASSWORD_RESET_REQUESTED: '再設定用のURLを記載したメールを送信しました',
+  PRODUCT_CREATED: '求人の保存が完了しました。',
 };
 
 export const customMessages = {

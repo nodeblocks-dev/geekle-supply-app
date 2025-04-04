@@ -1,8 +1,10 @@
-import {Category} from '@nodeblocks/matching-app-domain';
-
-import {CustomProduct} from '../../types/product';
+import {Attribute, Category} from '../../types/common';
+import {CreateProduct} from '../../types/product';
 
 export type ProductCreatePageResultData = {
-  onCreate: (product: CustomProduct) => Promise<void>;
+  onCreate: (product: CreateProduct) => Promise<void>;
   categories: Category[];
+  attributes: Attribute[];
+  onUploadAttachment: (file: File[]) => Promise<string | undefined>;
+  onDeleteAttachment: () => Promise<boolean>;
 };

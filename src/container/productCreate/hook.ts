@@ -1,20 +1,64 @@
-import {AppMiddleware, AppState, UpdateState} from '../../types/common';
-import {CustomProduct} from '../../types/product';
+import {successMessages} from '../../constants';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {CreateProduct} from '../../types/product';
+import {getErrorMessage} from '../../utils/common';
 import {PageResult} from '../types';
 import {ProductCreatePageResultData} from './types';
 
 export const useProductCreatePage = (
   state: AppState,
   middleware: AppMiddleware,
-  updateState: UpdateState,
+  toast: Toast,
 ): PageResult<ProductCreatePageResultData> => {
+  const onCreate = async (data: CreateProduct) => {
+    if (!state.sessionState?.tenantId) {
+      return;
+    }
+    const res = await middleware.onCreateProduct(state.sessionState?.tenantId, data);
+    if (res.ok) {
+      toast.success(successMessages.PRODUCT_CREATED);
+      middleware.redirect(routes.productById(res.value.id));
+    } else {
+      //todo: fix error output
+      toast.error(getErrorMessage([res.error]));
+    }
+  };
+
+  const onUploadAttachment = async (file: File[]): Promise<string | undefined> => {
+    if (!state.sessionState?.tenantId) {
+      return undefined;
+    }
+    const mainFile = file[0];
+    const res = await middleware.onCreateProductAttachment(state.sessionState?.tenantId, mainFile);
+    if (!res.ok) {
+      //todo: fix error output
+      toast.error(getErrorMessage([res.error]));
+      return undefined;
+    }
+    return res.value.url;
+  };
+
+  const onDeleteAttachment = async (): Promise<boolean> => {
+    if (!state.sessionState?.tenantId || !state.productAttachment?.id) {
+      return false;
+    }
+    const res = await middleware.onDeleteProductAttachment(state.sessionState?.tenantId, state.productAttachment.id);
+    if (!res.ok) {
+      toast.error(getErrorMessage([res.error]));
+      return false;
+    }
+    return true;
+  };
+
   return {
     type: 'render',
     data: {
-      onCreate: async (product: CustomProduct) => {
-        console.log('onCreate', product);
-      },
+      onCreate,
       categories: state?.categories || [],
+      attributes: state?.attributes || [],
+      onUploadAttachment,
+      onDeleteAttachment,
     },
   };
 };

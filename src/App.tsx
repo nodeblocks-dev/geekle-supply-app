@@ -20,6 +20,7 @@ import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
 import {ProductCreatePageContainer} from './container/productCreate';
 import {ProductsPageContainer} from './container/productsPage';
 import {routes} from './routes';
+import {AppState} from './types/common';
 import type {OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
@@ -28,14 +29,18 @@ import {LoadingScreen} from './ui-kit/LoadingScreen';
 import {NavBar} from './ui-kit/NavBar';
 import cx from './utils/cx';
 
-const invertNavBar = ['home', 'supply_product_create'] as const;
+const invertNavBar = ['home', 'supply_product_create', 'supply_product'] as const;
 
 type InvertNavBarReturn = Partial<Record<(typeof invertNavBar)[number], {title: string; onClick: () => void}>>;
 
-const invertBackButtonData = (onRedirect: (path: string) => void): InvertNavBarReturn => {
+const invertBackButtonData = (onRedirect: (path: string) => void, state: AppState): InvertNavBarReturn => {
   return {
     supply_product_create: {
       title: '新規求人を作成',
+      onClick: () => onRedirect(routes.products),
+    },
+    supply_product: {
+      title: state.product?.name || '',
       onClick: () => onRedirect(routes.products),
     },
   };
@@ -115,7 +120,7 @@ function App() {
             break;
           }
           case 'supply_product_create': {
-            Page = ProductCreatePageContainer(state, middleware, updateState);
+            Page = ProductCreatePageContainer(state, middleware, toast);
             break;
           }
 
@@ -125,7 +130,7 @@ function App() {
         }
 
         const isLoggedIn = middleware.isLoggedIn();
-        const invertData = invertBackButtonData(middleware.redirect)[
+        const invertData = invertBackButtonData(middleware.redirect, state)[
           state.currentPage as (typeof invertNavBar)[number]
         ];
         const backButton =
@@ -174,7 +179,7 @@ function App() {
                   : 'main-container-default',
               )}
             >
-              {state.isLoading && <LoadingScreen />}
+              {state.isLoading || (state.currentPage === 'launch_screen' && <LoadingScreen />)}
               {Page}
             </main>
             <Footer />

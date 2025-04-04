@@ -15,4 +15,7 @@ export const routes = {
   members: '/members',
   settings: '/settings',
   logout: '/logout',
+
+  productById: (productId: string) => `/products/${productId}`,
+  productUpdate: (productId: string) => `/products/${productId}/update`,
 } as const;

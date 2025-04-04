@@ -19,6 +19,7 @@ import {
 import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
 import {ProductCreatePageContainer} from './container/productCreate';
 import {ProductsPageContainer} from './container/productsPage';
+import {VerifyEmailSuccessPageContainer} from './container/verifyEmailSuccess';
 import {routes} from './routes';
 import type {OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
@@ -28,7 +29,7 @@ import {LoadingScreen} from './ui-kit/LoadingScreen';
 import {NavBar} from './ui-kit/NavBar';
 import cx from './utils/cx';
 
-const invertNavBar = ['home', 'supply_product_create'] as const;
+const invertNavBar = ['home', 'supply_product_create', 'user_settings'] as const;
 
 type InvertNavBarReturn = Partial<Record<(typeof invertNavBar)[number], {title: string; onClick: () => void}>>;
 
@@ -37,6 +38,10 @@ const invertBackButtonData = (onRedirect: (path: string) => void): InvertNavBarR
     supply_product_create: {
       title: '新規求人を作成',
       onClick: () => onRedirect(routes.products),
+    },
+    user_settings: {
+      title: 'アカウント設定',
+      onClick: () => onRedirect(routes.home),
     },
   };
 };
@@ -118,7 +123,10 @@ function App() {
             Page = ProductCreatePageContainer(state, middleware, updateState);
             break;
           }
-
+          case 'verify_email_success': {
+            Page = VerifyEmailSuccessPageContainer(toast);
+            break;
+          }
           default:
             Page = <ErrorPage />;
             break;

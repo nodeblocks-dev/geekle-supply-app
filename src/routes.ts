@@ -15,4 +15,5 @@ export const routes = {
   members: '/members',
   settings: '/settings',
   logout: '/logout',
+  settingsVerifyChangeEmailSuccess: '/settings/verify-change-email-success/:verifyChangeEmailToken',
 } as const;

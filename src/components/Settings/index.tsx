@@ -40,6 +40,7 @@ export const SettingsPage = ({
   onPasswordChange,
 }: SettingsPageProps) => {
   const [isModalOpen, setIsModalOpen] = useState<ModalType | undefined>(undefined);
+  const [defaultModalValue, setDefaultModalValue] = useState<string>('');
 
   const onSubmitCommonField = (value: string) => {
     if (isModalOpen === 'name') {
@@ -69,17 +70,26 @@ export const SettingsPage = ({
           {
             icon: 'abc',
             title: 'プロフィール名',
-            onClick: () => setIsModalOpen('name'),
+            onClick: () => {
+              setDefaultModalValue(user.name);
+              setIsModalOpen('name');
+            },
           },
           {
             icon: 'abc',
             title: 'メールアドレス',
-            onClick: () => setIsModalOpen('email'),
+            onClick: () => {
+              setDefaultModalValue(user.email || '');
+              setIsModalOpen('email');
+            },
           },
           {
             icon: 'abc',
             title: '電話番号',
-            onClick: () => setIsModalOpen('phone'),
+            onClick: () => {
+              setDefaultModalValue(user.phoneNumber || '');
+              setIsModalOpen('phone');
+            },
           },
           {
             icon: 'abc',
@@ -114,6 +124,7 @@ export const SettingsPage = ({
         title={modalTexts.title[isModalOpen as keyof typeof modalTexts.title]}
         label={modalTexts.label[isModalOpen as keyof typeof modalTexts.label]}
         onSubmit={onSubmitCommonField}
+        defaultValue={defaultModalValue}
       />
       <SettingsChangePasswordModal
         isOpen={!!isModalOpen && isModalOpen === 'password'}

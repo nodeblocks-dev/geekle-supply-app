@@ -29,7 +29,7 @@ import {LoadingScreen} from './ui-kit/LoadingScreen';
 import {NavBar} from './ui-kit/NavBar';
 import cx from './utils/cx';
 
-const invertNavBar = ['home', 'supply_product_create', 'supply_product'] as const;
+const invertNavBar = ['home', 'supply_product_create', 'supply_product', 'user_settings'] as const;
 
 type InvertNavBarReturn = Partial<Record<(typeof invertNavBar)[number], {title: string; onClick: () => void}>>;
 
@@ -42,6 +42,10 @@ const invertBackButtonData = (onRedirect: (path: string) => void, state: AppStat
     supply_product: {
       title: state.product?.name || '',
       onClick: () => onRedirect(routes.products),
+    },
+    user_settings: {
+      title: 'アカウント設定',
+      onClick: () => onRedirect(routes.home),
     },
   };
 };

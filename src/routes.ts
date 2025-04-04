@@ -16,4 +16,7 @@ export const routes = {
   settings: '/settings',
   logout: '/logout',
   settingsVerifyChangeEmailSuccess: '/settings/verify-change-email-success/:verifyChangeEmailToken',
+
+  productById: (productId: string) => `/products/${productId}`,
+  productUpdate: (productId: string) => `/products/${productId}/update`,
 } as const;

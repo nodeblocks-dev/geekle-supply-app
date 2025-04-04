@@ -37,6 +37,7 @@ export const successMessages = {
   PHONE_CHANGED: '電話番号の変更が完了しました。',
   PASSWORD_CHANGED: 'パスワードの変更が完了しました。',
   PASSWORD_RESET_REQUESTED: '再設定用のURLを記載したメールを送信しました',
+  VERIFY_EMAIL_SUCCESS: 'メールアドレスの変更が完了しました。',
 };
 
 export const customMessages = {

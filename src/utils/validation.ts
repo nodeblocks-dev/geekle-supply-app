@@ -168,7 +168,7 @@ export const validateArray = (value: string[]): ValidationResult => {
 
 export const validateRequired = (value: string): ValidationResult => {
   // Empty check
-  if (!value || !value?.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: `必須項目です`};
   }
 

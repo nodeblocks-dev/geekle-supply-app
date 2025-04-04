@@ -15,7 +15,7 @@ export const useProductCreatePage = (
     if (!state.sessionState?.tenantId) {
       return;
     }
-    const res = await middleware.onCreateProduct(state.sessionState?.tenantId, data);
+    const res = await middleware.onCreateProduct(state.sessionState.tenantId, data);
     if (res.ok) {
       toast.success(successMessages.PRODUCT_CREATED);
       middleware.redirect(routes.productById(res.value.id));
@@ -30,7 +30,7 @@ export const useProductCreatePage = (
       return undefined;
     }
     const mainFile = file[0];
-    const res = await middleware.onCreateProductAttachment(state.sessionState?.tenantId, mainFile);
+    const res = await middleware.onCreateProductAttachment(state.sessionState.tenantId, mainFile);
     if (!res.ok) {
       //todo: fix error output
       toast.error(getErrorMessage([res.error]));
@@ -43,7 +43,7 @@ export const useProductCreatePage = (
     if (!state.sessionState?.tenantId || !state.productAttachment?.id) {
       return false;
     }
-    const res = await middleware.onDeleteProductAttachment(state.sessionState?.tenantId, state.productAttachment.id);
+    const res = await middleware.onDeleteProductAttachment(state.sessionState.tenantId, state.productAttachment.id);
     if (!res.ok) {
       toast.error(getErrorMessage([res.error]));
       return false;

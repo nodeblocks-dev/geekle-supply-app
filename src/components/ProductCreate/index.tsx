@@ -16,7 +16,7 @@ import {
   CreateProductMainInfo,
 } from '@nodeblocks/frontend-create-product-block';
 import {Category} from '@nodeblocks/matching-app-domain';
-import React, {useState} from 'react';
+import React, {useMemo, useState} from 'react';
 
 import {compensationAmountValues, compensationTypeValues, prefecturesOptions} from '../../constants';
 import {translations} from '../../translations';
@@ -109,36 +109,39 @@ export const ProductCreate = ({
     setIsUploading(false);
   };
 
-  const attributesSkills = attributes?.[0];
-
-  const categoriesOptions = categories.map(category => ({
-    label: translations.categories[category.name as keyof typeof translations.categories],
-    value: category.id,
-  }));
-
   const compensationAmountOptions = configData?.compensation_type
     ? compensationAmountValues[configData.compensation_type as keyof typeof compensationAmountValues]
     : [];
 
-  const category = categories.find(category => category.id === configData.categoryId);
+  const {categoriesOptions, attributeItemOptions, attributesSkills} = useMemo(() => {
+    const attributesSkills = attributes?.[0];
 
-  const attributeItemGroups = category
-    ? attributesSkills?.itemGroups
-        ?.filter(group => group.categoryIds?.includes(category.name))
-        ?.map(group => group.key) || []
-    : [];
+    const categoriesOptions = categories.map(category => ({
+      label: translations.categories[category.name as keyof typeof translations.categories],
+      value: category.id,
+    }));
 
-  const attributeItemOptions = attributeItemGroups?.map(group => ({
-    key: group,
-    label: translations.skillGroups[group as keyof typeof translations.skillGroups],
-    items:
-      attributesSkills?.items
-        ?.filter(skills => (skills?.groupName || '') === group)
-        ?.map(item => ({
-          key: item.key,
-          label: item.value,
-        })) || [],
-  }));
+    const category = categories.find(category => category.id === configData.categoryId);
+
+    const attributeItemGroups = category
+      ? attributesSkills?.itemGroups
+          ?.filter(group => group.categoryIds?.includes(category.name))
+          ?.map(group => group.key) || []
+      : [];
+
+    const attributeItemOptions = attributeItemGroups?.map(group => ({
+      key: group,
+      label: translations.skillGroups[group as keyof typeof translations.skillGroups],
+      items:
+        attributesSkills?.items
+          ?.filter(skills => (skills?.groupName || '') === group)
+          ?.map(item => ({
+            key: item.key,
+            label: item.value,
+          })) || [],
+    }));
+    return {categoriesOptions, attributeItemOptions, attributesSkills};
+  }, [categories, configData.categoryId, attributes]);
 
   return (
     <CreateProductBlock

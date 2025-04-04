@@ -51,8 +51,6 @@ export const ProductPage = ({product}: ProductPageProps) => {
       {} as Record<string, {label: string; value: string}[]>,
     );
 
-    console.log(skillsByGroup);
-
     return skillsByGroup;
   }, [product]);
 

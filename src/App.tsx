@@ -18,6 +18,7 @@ import {
 } from './container';
 import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
 import {ProductCreatePageContainer} from './container/productCreate';
+import {ProductPageContainer} from './container/productPage';
 import {ProductsPageContainer} from './container/productsPage';
 import {VerifyEmailSuccessPageContainer} from './container/verifyEmailSuccess';
 import {routes} from './routes';
@@ -126,6 +127,10 @@ function App() {
           }
           case 'supply_product_create': {
             Page = ProductCreatePageContainer(state, middleware, toast);
+            break;
+          }
+          case 'supply_product': {
+            Page = ProductPageContainer(state, middleware, toast);
             break;
           }
           case 'verify_email_success': {

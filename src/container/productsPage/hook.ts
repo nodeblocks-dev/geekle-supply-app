@@ -68,10 +68,7 @@ export const useProductsPage = (
       pagination: {
         currentPage: page,
         totalPages: getTotalPages(state.pagination?.products?.total || 0, state.pageSize?.productsList || 0),
-        onPageChange: (page: number) => {
-          console.log('onPageChange ->>>>>>>>', page);
-          middleware.redirect(`${routes.products}?page=${page}&tab=${tab}`);
-        },
+        onPageChange: (page: number) => middleware.redirect(`${routes.products}?page=${page}&tab=${tab}`),
       },
     },
   };

@@ -1,0 +1,65 @@
+    .organization-header-container {
+       display: flex;
+       flex-direction: column;
+
+       .organization-header-row {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            width: 100%;
+            padding: 48px 16px 0 16px;
+            align-items: center;
+
+            .organization-header-row-item {
+                display: flex;
+                flex-direction: column;
+            }
+       }
+       
+    }
+
+    .organization-status-block {
+        padding: 8px 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 296px;
+        height: 50px;
+        border-radius: 8px;
+        margin-top: 10px;
+    }
+
+    .organization-status-block.blue {
+        background-color: var(--color-primary-25);
+    }
+
+    .organization-status-block.gray {
+        background-color: var(--color-surface-secondary);
+    }
+
+    .organization-page-container {
+        width: 920px;
+        padding-bottom: 100px;
+
+        .nbb-view-organization {
+            span {
+                white-space: pre-wrap !important;
+            }
+        }
+    }
+
+    .nbb-descriptionn-detail-value {
+        padding-left: 24px;
+    }
+
+    .nbb-corp-tag {
+        font-size: 14px !important;
+    }
+
+    .nbb-corp-value {
+        font-size: 14px !important;
+    }
+
+    .nbb-descriptionn-detail-title {
+        font-size: 18px !important;
+    }

@@ -1,3 +1,5 @@
+import {errorMessages} from '../constants';
+
 export type ValidationResult = {
   isValid: boolean;
   errorMessage?: string;
@@ -11,7 +13,8 @@ export const validateName = (value: string): ValidationResult => {
 
   // Check for valid name characters (includes English, Japanese, and spaces)
   // This regex allows Japanese characters, English letters, and spaces
-  const nameRegex = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}a-zA-Z\s]+$/u;
+  // Maximum length of 35 characters
+  const nameRegex = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}a-zA-Z\s]{1,35}$/u;
 
   if (!nameRegex.test(value)) {
     return {
@@ -167,6 +170,35 @@ export const validateRequired = (value: string): ValidationResult => {
   // Empty check
   if (!value || !value?.trim()) {
     return {isValid: false, errorMessage: `必須項目です`};
+  }
+
+  return {isValid: true};
+};
+
+export const validatePassword = (value: string, repeatPassword?: string): ValidationResult => {
+  // Empty check
+  if (!value || !value.trim()) {
+    return {isValid: false, errorMessage: 'パスワードを入力してください'};
+  }
+
+  // Minimum length of 8 characters
+  if (value.length < 8) {
+    return {isValid: false, errorMessage: 'パスワードは8文字以上で入力してください'};
+  }
+
+  // Maximum length of 24 characters
+  if (value.length > 24) {
+    return {isValid: false, errorMessage: 'パスワードは24文字以内で入力してください'};
+  }
+
+  // Check if repeat password matches
+  if (repeatPassword && value !== repeatPassword) {
+    return {isValid: false, errorMessage: errorMessages.PASSWORD_NOT_MATCH};
+  }
+
+  // Check if password contains at least one lowercase letter, and one number
+  if (!/[a-z]/.test(value) || !/\d/.test(value)) {
+    return {isValid: false, errorMessage: 'パスワードは小文字と数字を含めてください'};
   }
 
   return {isValid: true};

@@ -19,6 +19,7 @@ import {
 import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
 import {ProductCreatePageContainer} from './container/productCreate';
 import {ProductsPageContainer} from './container/productsPage';
+import {VerifyEmailSuccessPageContainer} from './container/verifyEmailSuccess';
 import {routes} from './routes';
 import {AppState} from './types/common';
 import type {OrganizationCustomFields} from './types/organization';
@@ -127,7 +128,10 @@ function App() {
             Page = ProductCreatePageContainer(state, middleware, toast);
             break;
           }
-
+          case 'verify_email_success': {
+            Page = VerifyEmailSuccessPageContainer(toast);
+            break;
+          }
           default:
             Page = <ErrorPage />;
             break;

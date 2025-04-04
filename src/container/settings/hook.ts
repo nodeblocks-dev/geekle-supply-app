@@ -1,6 +1,7 @@
-import {errorMessages, successMessages} from '../../constants';
+import {successMessages} from '../../constants';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
+import {validateEmail, validateName, validatePassword, validatePhoneNumber} from '../../utils/validation';
 import {PageResult} from '../types';
 import {SettingsPageResultData} from './types';
 
@@ -20,6 +21,11 @@ export const useSettingsPage = (
   }
 
   const onNameChange = async (name: string) => {
+    const validationResult = validateName(name);
+    if (!validationResult.isValid) {
+      toast.error(validationResult.errorMessage || '');
+      return;
+    }
     const res = await middleware.onUpdateUser({
       name: name,
     });
@@ -31,15 +37,28 @@ export const useSettingsPage = (
   };
 
   const onEmailChange = async (email: string) => {
+    const validationResult = validateEmail(email);
+    if (!validationResult.isValid) {
+      toast.error(validationResult.errorMessage || '');
+      return;
+    }
     const res = await middleware.onChangeEmail(email);
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.EMAIL_CHANGED);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      // todo: change error handling after backend error type is fixed
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      //@ts-ignore
+      toast.error(getErrorMessage([res.error.response.data]));
     }
   };
 
   const onPhoneChange = async (phone: string) => {
+    const validationResult = validatePhoneNumber(phone);
+    if (!validationResult.isValid) {
+      toast.error(validationResult.errorMessage || '');
+      return;
+    }
     const res = await middleware.onUpdateUser({
       phoneNumber: phone,
     });
@@ -51,8 +70,9 @@ export const useSettingsPage = (
   };
 
   const onPasswordChange = async (password: string, newPassword: string, repeatPassword: string) => {
-    if (newPassword !== repeatPassword) {
-      toast.error(errorMessages.PASSWORD_NOT_MATCH);
+    const validationResult = validatePassword(newPassword, repeatPassword);
+    if (!validationResult.isValid) {
+      toast.error(validationResult.errorMessage || '');
       return;
     }
     const res = await middleware.onChangePassword({

@@ -6,22 +6,21 @@ import {useSettingsPage} from './hook';
 export const SettingsPageContainer = (state: AppState, middleware: AppMiddleware, toast: Toast) => {
   const settingsPage = useSettingsPage(state, middleware, toast);
 
-  if (settingsPage.type === 'render' && settingsPage.data.isLoading) {
-    return <LoadingScreen />;
+  if (settingsPage.type === 'render') {
+    if (settingsPage.data.isLoading) {
+      return <LoadingScreen />;
+    } else {
+      return (
+        <SettingsPage
+          onEmailChange={settingsPage.data.onEmailChange}
+          onNameChange={settingsPage.data.onNameChange}
+          onPhoneChange={settingsPage.data.onPhoneChange}
+          onPasswordChange={settingsPage.data.onPasswordChange}
+          user={settingsPage.data.user}
+        />
+      );
+    }
   }
 
-  if (settingsPage.type === 'render' && !settingsPage.data.isLoading) {
-    return (
-      <SettingsPage
-        onEmailChange={settingsPage.data.onEmailChange}
-        onNameChange={settingsPage.data.onNameChange}
-        onPhoneChange={settingsPage.data.onPhoneChange}
-        onPasswordChange={settingsPage.data.onPasswordChange}
-        user={settingsPage.data.user}
-      />
-    );
-  }
-  if (settingsPage.type === 'redirect') {
-    middleware.redirect(settingsPage.url);
-  }
+  middleware.redirect(settingsPage.url);
 };

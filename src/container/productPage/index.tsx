@@ -11,7 +11,12 @@ export const ProductPageContainer = (state: AppState, middleware: AppMiddleware,
     if (!productPage.data.product?.id) {
       return <LoadingScreen />;
     }
-    return <ProductPage product={productPage.data.product} />;
+    return (
+      <ProductPage
+        product={productPage.data.product}
+        onRedirectToProductPage={productPage.data.onRedirectToProductPage}
+      />
+    );
   }
   middleware.redirect(routes.notFound);
 };

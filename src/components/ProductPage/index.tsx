@@ -5,15 +5,16 @@ import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 import React, {useMemo} from 'react';
 
 import {compensationAmountValues, compensationTypeValues, NoImageUrl} from '../../constants';
-import {translations, translationsStatus} from '../../translations';
+import {translations} from '../../translations';
 import {CustomProduct} from '../../types/product';
 import {HeaderBlock, ImageBlock} from './blocks';
 
 export type ProductPageProps = {
   product: CustomProduct;
+  onRedirectToProductPage: () => void;
 };
 
-export const ProductPage = ({product}: ProductPageProps) => {
+export const ProductPage = ({product, onRedirectToProductPage}: ProductPageProps) => {
   const formatCompensation = useMemo(() => {
     if (!product?.customFields?.compensation_type || !product?.customFields?.compensation_amount) return {amount: '-'};
 
@@ -160,13 +161,14 @@ export const ProductPage = ({product}: ProductPageProps) => {
     <React.Fragment>
       <div className="product-page-container">
         <HeaderBlock
-          companyName={product.name}
-          companyStatus={translationsStatus[product.publication?.status]}
+          name={product.name}
+          status={product.publication.status}
           color={product.publication.status === 'ACTIVE' ? 'blue' : 'gray'}
           since={product.publication.since}
           until={product.publication.until}
           createdAt={product.createdAt}
           updatedAt={product.updatedAt}
+          onRedirectToProductPage={onRedirectToProductPage}
         />
         <ViewOrganization
           gap="6XS"

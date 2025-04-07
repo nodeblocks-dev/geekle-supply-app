@@ -64,7 +64,7 @@ export function ProductsList({
           onProductArchive={onProductArchive}
           createHref={routes.productCreate}
           title="求人"
-          updateRowHref={row => row.id}
+          updateRowHref={row => `${row.id}/update`}
           rowHref={row => row.id}
           onTabChange={onTabChange}
           currentTab={tab}

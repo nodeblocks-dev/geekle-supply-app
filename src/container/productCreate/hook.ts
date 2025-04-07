@@ -36,6 +36,7 @@ export const useProductCreatePage = (
       toast.error(getErrorMessage([res.error]));
       return undefined;
     }
+    toast.success(successMessages.IMAGE_UPLOADED);
     return res.value.url;
   };
 
@@ -48,6 +49,7 @@ export const useProductCreatePage = (
       toast.error(getErrorMessage([res.error]));
       return false;
     }
+    toast.success(successMessages.IMAGE_DELETED);
     return true;
   };
 

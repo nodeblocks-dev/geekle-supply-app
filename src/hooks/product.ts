@@ -45,15 +45,6 @@ export const useManageProductStatus = (
         },
       });
       updateProduct(modal.id, 'ARCHIVED');
-      toast.success(successMessages.PRODUCT_ARCHIVED);
-    }
-    if (modal?.type === 'unarchive') {
-      await middleware.onUpdateProduct(modal.id, {
-        publication: {
-          status: 'ACTIVE',
-        },
-      });
-      updateProduct(modal.id, 'ACTIVE');
     }
     if (modal?.type === 'private') {
       await middleware.onUpdateProduct(modal.id, {
@@ -78,8 +69,15 @@ export const useManageProductStatus = (
   };
 
   const onProductUnarchive = async (id: string) => {
-    setModal({type: 'unarchive', id});
+    await middleware.onUpdateProduct(id, {
+      publication: {
+        status: 'DRAFT',
+      },
+    });
+    updateProduct(id, 'DRAFT');
+    toast.success(successMessages.PRODUCT_ARCHIVED);
   };
+
   const onProductPrivate = async (id: string) => {
     setModal({type: 'private', id});
   };

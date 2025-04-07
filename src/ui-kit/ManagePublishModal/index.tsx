@@ -8,17 +8,15 @@ export type SubmitModalProps = {
   onSubmit: () => void;
 };
 
-export const ManagePublishModal = ({name, status, onClose, onSubmit}: SubmitModalProps) => {
-  const texts: Record<
+export type ManagePublishModalTexts = Partial<
+  Record<
     ManageProductStatusModal['type'],
     {title: string; description: string; buttonColor: 'primary' | 'danger'; buttonLabel: string}
-  > = {
-    unarchive: {
-      title: '公開解除',
-      description: '公開解除しますか？',
-      buttonColor: 'primary',
-      buttonLabel: '公開解除',
-    },
+  >
+>;
+
+export const ManagePublishModal = ({name, status, onClose, onSubmit}: SubmitModalProps) => {
+  const texts: ManagePublishModalTexts = {
     private: {
       title: '非公開',
       description: '非公開しますか？',
@@ -48,8 +46,8 @@ export const ManagePublishModal = ({name, status, onClose, onSubmit}: SubmitModa
   return (
     <Modal
       displayModal={!!status}
-      title={texts[status].title}
-      description2={texts[status].description}
+      title={texts?.[status]?.title}
+      description2={texts?.[status]?.description}
       contentFill="fill0"
       size="M"
       headerAlign="center"
@@ -68,10 +66,10 @@ export const ManagePublishModal = ({name, status, onClose, onSubmit}: SubmitModa
             textWeight: 'normal',
           },
           button1: {
-            label: texts[status].buttonLabel,
+            label: texts?.[status]?.buttonLabel,
             onClick: handleSubmit,
             variant: 'solid',
-            colorType: texts[status].buttonColor,
+            colorType: texts?.[status]?.buttonColor,
             size: 'M',
             textWeight: 'normal',
           },

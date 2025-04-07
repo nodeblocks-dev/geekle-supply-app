@@ -26,8 +26,8 @@ export const ProductPage = ({product, onRedirectToProductPage}: ProductPageProps
     ]?.find(amount => amount.value === product?.customFields?.compensation_amount)?.label;
 
     return {
-      amount: compensationAmount,
-      type: compensationType,
+      amount: compensationAmount ?? '-',
+      type: compensationType ?? '-',
     };
   }, [product?.customFields?.compensation_type, product?.customFields?.compensation_amount]);
 

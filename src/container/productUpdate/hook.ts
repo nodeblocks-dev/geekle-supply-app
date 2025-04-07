@@ -36,6 +36,7 @@ export const useProductUpdatePage = (
       toast.error(getErrorMessage([res.error]));
       return undefined;
     }
+    toast.success(successMessages.IMAGE_UPLOADED);
     //todo: fix return type of the api
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     //@ts-ignore
@@ -51,6 +52,7 @@ export const useProductUpdatePage = (
       toast.error(getErrorMessage([res.error]));
       return false;
     }
+    toast.success(successMessages.IMAGE_DELETED);
     return true;
   };
 

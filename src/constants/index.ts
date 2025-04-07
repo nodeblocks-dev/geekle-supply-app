@@ -32,6 +32,8 @@ export const successMessages = {
   VERIFY_EMAIL_SUCCESS: 'メールアドレスの変更が完了しました。',
   PRODUCT_CREATED: '求人の保存が完了しました。',
   PRODUCT_UPDATED: '変更内容を保存しました。',
+  IMAGE_UPLOADED: '画像の追加が完了しました。',
+  IMAGE_DELETED: '画像の削除が完了しました。',
 };
 
 export const customMessages = {

@@ -163,7 +163,9 @@ function App() {
             break;
           }
           case 'supply_products_list': {
-            Page = ProductsPageContainer(state, middleware);
+            Page = (
+              <ProductsPageContainer state={state} middleware={middleware} updateState={updateState} toast={toast} />
+            );
             break;
           }
           case 'supply_product_create': {
@@ -171,7 +173,9 @@ function App() {
             break;
           }
           case 'supply_product': {
-            Page = ProductPageContainer(state, middleware, toast);
+            Page = (
+              <ProductPageContainer state={state} middleware={middleware} updateState={updateState} toast={toast} />
+            );
             break;
           }
           case 'supply_product_update': {

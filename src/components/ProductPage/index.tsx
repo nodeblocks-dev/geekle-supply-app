@@ -7,14 +7,18 @@ import React, {useMemo} from 'react';
 import {compensationAmountValues, compensationTypeValues, NoImageUrl} from '../../constants';
 import {translations} from '../../translations';
 import {CustomProduct} from '../../types/product';
-import {HeaderBlock, ImageBlock} from './blocks';
+import {ApplicationPageFooter, HeaderBlock, ImageBlock} from './blocks';
 
 export type ProductPageProps = {
   product: CustomProduct;
   onRedirectToProductPage: () => void;
+  onProductUnarchive: (id: string) => void;
+  onProductPrivate: (id: string) => void;
+  onProductPublic: (id: string) => void;
+  onProductArchive: (id: string) => void;
 };
 
-export const ProductPage = ({product, onRedirectToProductPage}: ProductPageProps) => {
+export const ProductPage = ({product, onRedirectToProductPage, ...props}: ProductPageProps) => {
   const formatCompensation = useMemo(() => {
     if (!product?.customFields?.compensation_type || !product?.customFields?.compensation_amount) return {amount: '-'};
 
@@ -219,6 +223,7 @@ export const ProductPage = ({product, onRedirectToProductPage}: ProductPageProps
           }}
         </ViewOrganization>
       </div>
+      <ApplicationPageFooter {...props} product={product} />
     </React.Fragment>
   );
 };

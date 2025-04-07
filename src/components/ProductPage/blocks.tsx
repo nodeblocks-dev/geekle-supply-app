@@ -1,9 +1,75 @@
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
+import React, {useState} from 'react';
 
 import {translationsStatus} from '../../translations';
-import {CustomProduct} from '../../types/product';
+import {CustomProduct, PublicationStatus} from '../../types/product';
+import {SelectWithIcons} from '../../ui-kit/SelectWithIcons';
 import cx from '../../utils/cx';
 import {formatDate} from '../../utils/dateFormatter';
+
+export type ApplicationPageFooterProps = {
+  onProductUnarchive: (id: string) => void;
+  onProductPrivate: (id: string) => void;
+  onProductPublic: (id: string) => void;
+  onProductArchive: (id: string) => void;
+  product: CustomProduct;
+};
+
+export const ApplicationPageFooter = ({
+  onProductUnarchive,
+  onProductPrivate,
+  onProductPublic,
+  onProductArchive,
+  product,
+}: ApplicationPageFooterProps) => {
+  const [status, setStatus] = useState<PublicationStatus>(product.publication.status);
+
+  const onSubmit = () => {
+    if (status === 'ACTIVE') {
+      onProductPublic(product.id);
+    } else if (status === 'DRAFT') {
+      onProductPrivate(product.id);
+    } else if (status === 'ARCHIVED') {
+      onProductArchive(product.id);
+    }
+  };
+
+  const onUnarchive = () => {
+    onProductUnarchive(product.id);
+  };
+
+  return (
+    <form className="product-page-footer">
+      {product?.publication?.status !== 'ARCHIVED' ? (
+        <React.Fragment>
+          <Button width="XL" fill="fill0" icon="calendar_month">
+            公開期間を編集
+          </Button>
+          <SelectWithIcons
+            name="status"
+            style={{width: '296px'}}
+            prefixText="ステータス :"
+            value={status}
+            onChange={data => setStatus(data as PublicationStatus)}
+            options={[
+              {label: '公開', value: 'ACTIVE', icon: 'public'},
+              {label: '非公開', value: 'DRAFT', icon: 'public_off'},
+              {label: 'アーカイブ', value: 'ARCHIVED', icon: 'archive'},
+            ]}
+            position="top"
+          />
+          <Button width="XL" fill="fill" icon="task_alt" onClick={onSubmit}>
+            求人内容を編集
+          </Button>
+        </React.Fragment>
+      ) : (
+        <Button width="XL" fill="fill0" onClick={onUnarchive} icon="unarchive">
+          アーカイブから復元
+        </Button>
+      )}
+    </form>
+  );
+};
 
 export type HeaderBlockProps = {
   name: string;

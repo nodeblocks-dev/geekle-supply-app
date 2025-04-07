@@ -1,8 +1,20 @@
+import React from 'react';
+
 import {OrganizationUpdatePage} from '../../components/OrganizationUpdate';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useOrganizationUpdatePage} from './hook';
 
-export const OrganizationUpdatePageContainer = (state: AppState, middleware: AppMiddleware, toast: Toast) => {
+export type OrganizationUpdatePageContainerProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  toast: Toast;
+};
+
+export const OrganizationUpdatePageContainer: React.FC<OrganizationUpdatePageContainerProps> = ({
+  state,
+  middleware,
+  toast,
+}) => {
   const organizationUpdatePage = useOrganizationUpdatePage(state, middleware, toast);
 
   if (organizationUpdatePage.type === 'render') {
@@ -15,4 +27,5 @@ export const OrganizationUpdatePageContainer = (state: AppState, middleware: App
   }
 
   middleware.redirect(organizationUpdatePage.url);
+  return null;
 };

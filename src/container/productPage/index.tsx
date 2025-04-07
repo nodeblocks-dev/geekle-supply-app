@@ -15,7 +15,7 @@ export type ProductPageContainerProps = {
   toast: Toast;
 };
 
-export const ProductPageContainer = ({state, middleware, updateState, toast}: ProductPageContainerProps) => {
+export const ProductPageContainer: React.FC<ProductPageContainerProps> = ({state, middleware, updateState, toast}) => {
   const productPage = useProductPage(state);
 
   const {onProductUnarchive, onProductPrivate, onProductPublic, onProductArchive, onSubmitModal, onCloseModal, modal} =
@@ -51,4 +51,5 @@ export const ProductPageContainer = ({state, middleware, updateState, toast}: Pr
     );
   }
   middleware.redirect(routes.notFound);
+  return null;
 };

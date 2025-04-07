@@ -123,43 +123,50 @@ function App() {
 
         switch (state.currentPage) {
           case 'home': {
-            Page = HomePageContainer(middleware);
+            Page = <HomePageContainer middleware={middleware} />;
             break;
           }
           case 'login': {
-            Page = LoginPageContainer(state, middleware);
+            Page = <LoginPageContainer state={state} middleware={middleware} />;
             break;
           }
           case 'organization_signup': {
-            Page = OrganizationSignupPageContainer(middleware, toast);
+            Page = <OrganizationSignupPageContainer middleware={middleware} toast={toast} />;
             break;
           }
           case 'organization_signup_complete': {
-            Page = OrganizationSignupCompletePageContainer();
+            Page = <OrganizationSignupCompletePageContainer />;
             break;
           }
           case 'reset_password_request': {
-            Page = ResetPasswordRequestPageContainer(state, middleware, toast);
+            Page = <ResetPasswordRequestPageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_submit': {
-            Page = ResetPasswordSubmitPageContainer(state, middleware, toast);
+            Page = <ResetPasswordSubmitPageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_success': {
-            Page = ResetPasswordSuccessPageContainer(middleware);
+            Page = <ResetPasswordSuccessPageContainer middleware={middleware} />;
             break;
           }
           case 'accept_invitation': {
-            Page = AcceptInvitationPageContainer(state, middleware, updateState, toast);
+            Page = (
+              <AcceptInvitationPageContainer
+                state={state}
+                middleware={middleware}
+                updateState={updateState}
+                toast={toast}
+              />
+            );
             break;
           }
           case 'organization_registration': {
-            Page = OrganizationUpdatePageContainer(state, middleware, toast);
+            Page = <OrganizationUpdatePageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'user_settings': {
-            Page = SettingsPageContainer(state, middleware, toast);
+            Page = <SettingsPageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'supply_products_list': {
@@ -169,7 +176,7 @@ function App() {
             break;
           }
           case 'supply_product_create': {
-            Page = ProductCreatePageContainer(state, middleware, toast);
+            Page = <ProductCreatePageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'supply_product': {
@@ -179,11 +186,11 @@ function App() {
             break;
           }
           case 'supply_product_update': {
-            Page = ProductUpdatePageContainer(state, middleware, toast);
+            Page = <ProductUpdatePageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'verify_email_success': {
-            Page = VerifyEmailSuccessPageContainer(toast);
+            Page = <VerifyEmailSuccessPageContainer toast={toast} />;
             break;
           }
           default:

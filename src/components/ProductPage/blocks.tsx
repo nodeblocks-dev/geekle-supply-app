@@ -63,6 +63,9 @@ export const ApplicationPageFooter = ({
           </Button>
         </React.Fragment>
       ) : (
+        //todo: add type for this icon
+        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+        //@ts-ignore
         <Button width="XL" fill="fill0" onClick={onUnarchive} icon="unarchive">
           アーカイブから復元
         </Button>

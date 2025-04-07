@@ -1,9 +1,17 @@
+import React from 'react';
+
 import {ManageProduct} from '../../components/ManageProduct';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useProductCreatePage} from './hook';
 
-export const ProductCreatePageContainer = (state: AppState, middleware: AppMiddleware, toast: Toast) => {
+export type ProductCreatePageContainerProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  toast: Toast;
+};
+
+export const ProductCreatePageContainer: React.FC<ProductCreatePageContainerProps> = ({state, middleware, toast}) => {
   const createProductPage = useProductCreatePage(state, middleware, toast);
 
   if (createProductPage.type === 'render') {
@@ -18,4 +26,5 @@ export const ProductCreatePageContainer = (state: AppState, middleware: AppMiddl
     );
   }
   middleware.redirect(routes.notFound);
+  return null;
 };

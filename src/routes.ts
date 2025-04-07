@@ -1,3 +1,5 @@
+import {serviceEndpoints} from './constants/env';
+
 export const routes = {
   home: '/home',
   login: '/login',
@@ -16,7 +18,12 @@ export const routes = {
   settings: '/settings',
   logout: '/logout',
   settingsVerifyChangeEmailSuccess: '/settings/verify-change-email-success/:verifyChangeEmailToken',
+  myOrganization: '/my-organization',
 
   productById: (productId: string) => `/products/${productId}`,
   productUpdate: (productId: string) => `/products/${productId}/update`,
 } as const;
+
+export function organizationDemandUrl(id: string) {
+  return `${serviceEndpoints.additionalServices.demand}/organization/${id}`;
+}

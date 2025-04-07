@@ -1,0 +1,50 @@
+.view-organization-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+    align-items: start;
+    height: 100%;
+    width: 100vw;
+}
+
+.view-organization-page-container {
+    margin: 48px 16px;
+    width: 920px;
+    padding-bottom: 100px;
+
+    .nbb-view-organization {
+        span {
+            white-space: pre-wrap !important;
+        }
+    }
+}
+
+.organization-header-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+
+    .organization-header-button-container {
+        display: flex;
+        gap: 8px;
+    }
+ }
+
+.nbb-icon-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--color-primary-800);
+    margin-right: 8px;
+}
+
+.nbb-icon-container .Icon {
+    width: 20px;
+    height: 20px;
+} 

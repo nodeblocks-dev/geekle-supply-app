@@ -16,6 +16,7 @@ import {
   ResetPasswordSuccessPageContainer,
   SettingsPageContainer,
 } from './container';
+import {OrganizationShowPageContainer} from './container/organizationShow';
 import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
 import {ProductCreatePageContainer} from './container/productCreate';
 import {ProductsPageContainer} from './container/productsPage';
@@ -114,6 +115,10 @@ function App() {
           }
           case 'organization_registration': {
             Page = OrganizationUpdatePageContainer(state, middleware, toast);
+            break;
+          }
+          case 'organization_show_supply': {
+            Page = OrganizationShowPageContainer(state, middleware);
             break;
           }
           case 'user_settings': {

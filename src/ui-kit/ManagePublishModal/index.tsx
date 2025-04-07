@@ -18,10 +18,10 @@ export type ManagePublishModalTexts = Partial<
 export const ManagePublishModal = ({name, status, onClose, onSubmit}: SubmitModalProps) => {
   const texts: ManagePublishModalTexts = {
     private: {
-      title: '非公開',
-      description: '非公開しますか？',
+      title: '公開中の求人を非公開にしますか？',
+      description: '',
       buttonColor: 'primary',
-      buttonLabel: '非公開',
+      buttonLabel: '非公開にする',
     },
     public: {
       title: '公開',

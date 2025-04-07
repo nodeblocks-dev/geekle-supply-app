@@ -12,6 +12,7 @@ import {ApplicationPageFooter, HeaderBlock, ImageBlock} from './blocks';
 export type ProductPageProps = {
   product: CustomProduct;
   onRedirectToProductPage: () => void;
+  onRedirectToProductUpdatePage: () => void;
   onProductUnarchive: (id: string) => void;
   onProductPrivate: (id: string) => void;
   onProductPublic: (id: string) => void;

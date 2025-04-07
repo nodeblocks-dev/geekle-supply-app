@@ -16,7 +16,7 @@ export type ProductPageContainerProps = {
 };
 
 export const ProductPageContainer: React.FC<ProductPageContainerProps> = ({state, middleware, updateState, toast}) => {
-  const productPage = useProductPage(state);
+  const productPage = useProductPage(state, middleware);
 
   const {onProductUnarchive, onProductPrivate, onProductPublic, onProductArchive, onSubmitModal, onCloseModal, modal} =
     useManageProductStatus(state, middleware, updateState, toast);
@@ -42,6 +42,7 @@ export const ProductPageContainer: React.FC<ProductPageContainerProps> = ({state
         <ProductPage
           product={productPage.data.product}
           onRedirectToProductPage={productPage.data.onRedirectToProductPage}
+          onRedirectToProductUpdatePage={productPage.data.onRedirectToProductUpdatePage}
           onProductUnarchive={onProductUnarchive}
           onProductPrivate={onProductPrivate}
           onProductPublic={onProductPublic}

@@ -1,5 +1,5 @@
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 
 import {translationsStatus} from '../../translations';
 import {CustomProduct, PublicationStatus} from '../../types/product';
@@ -12,6 +12,7 @@ export type ApplicationPageFooterProps = {
   onProductPrivate: (id: string) => void;
   onProductPublic: (id: string) => void;
   onProductArchive: (id: string) => void;
+  onRedirectToProductUpdatePage: () => void;
   product: CustomProduct;
 };
 
@@ -20,11 +21,21 @@ export const ApplicationPageFooter = ({
   onProductPrivate,
   onProductPublic,
   onProductArchive,
+  onRedirectToProductUpdatePage,
   product,
 }: ApplicationPageFooterProps) => {
   const [status, setStatus] = useState<PublicationStatus>(product.publication.status);
 
-  const onSubmit = () => {
+  useEffect(() => {
+    setStatus(product.publication.status);
+  }, [product.publication.status]);
+
+  const onUnarchive = () => {
+    onProductUnarchive(product.id);
+  };
+
+  const handleChangeStatus = (status: string) => {
+    setStatus(status as PublicationStatus);
     if (status === 'ACTIVE') {
       onProductPublic(product.id);
     } else if (status === 'DRAFT') {
@@ -32,10 +43,6 @@ export const ApplicationPageFooter = ({
     } else if (status === 'ARCHIVED') {
       onProductArchive(product.id);
     }
-  };
-
-  const onUnarchive = () => {
-    onProductUnarchive(product.id);
   };
 
   return (
@@ -50,7 +57,7 @@ export const ApplicationPageFooter = ({
             style={{width: '296px'}}
             prefixText="ステータス :"
             value={status}
-            onChange={data => setStatus(data as PublicationStatus)}
+            onChange={handleChangeStatus}
             options={[
               {label: '公開', value: 'ACTIVE', icon: 'public'},
               {label: '非公開', value: 'DRAFT', icon: 'public_off'},
@@ -58,7 +65,7 @@ export const ApplicationPageFooter = ({
             ]}
             position="top"
           />
-          <Button width="XL" fill="fill" icon="task_alt" onClick={onSubmit}>
+          <Button width="XL" fill="fill" icon="task_alt" onClick={onRedirectToProductUpdatePage}>
             求人内容を編集
           </Button>
         </React.Fragment>

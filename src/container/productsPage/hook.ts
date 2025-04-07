@@ -14,7 +14,6 @@ export const useProductsPage = (
   const tab = (searchParams.get('tab') as PublicationStatus) || 'published';
 
   const onTabChange = (tab: string) => {
-    console.log('onTabChange ->>>>>>>>', tab);
     middleware.redirect(`${routes.products}?tab=${tab}`);
   };
 

@@ -1,0 +1,68 @@
+import {successMessages} from '../../constants';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {CreateProduct} from '../../types/product';
+import {getErrorMessage} from '../../utils/common';
+import {PageResult} from '../types';
+import {ProductUpdatePageResultData} from './types';
+
+export const useProductUpdatePage = (
+  state: AppState,
+  middleware: AppMiddleware,
+  toast: Toast,
+): PageResult<ProductUpdatePageResultData> => {
+  const onUpdate = async (data: CreateProduct) => {
+    if (!state.product?.id) {
+      return;
+    }
+    const res = await middleware.onUpdateProduct(state.product?.id, data);
+    if (res.ok) {
+      toast.success(successMessages.PRODUCT_CREATED);
+      middleware.redirect(routes.productById(res.value.id));
+    } else {
+      //todo: fix error output
+      toast.error(getErrorMessage([res.error]));
+    }
+  };
+
+  const onUploadAttachment = async (file: File[]) => {
+    if (!state.sessionState?.tenantId) {
+      return undefined;
+    }
+    const mainFile = file[0];
+    const res = await middleware.onCreateProductAttachment(state.sessionState.tenantId, mainFile);
+    if (!res.ok) {
+      //todo: fix error output
+      toast.error(getErrorMessage([res.error]));
+      return undefined;
+    }
+    //todo: fix return type of the api
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-ignore
+    return {url: res.value.url, id: res?.value?.id};
+  };
+
+  const onDeleteAttachment = async (): Promise<boolean> => {
+    if (!state.sessionState?.tenantId || !state.productAttachment?.id) {
+      return false;
+    }
+    const res = await middleware.onDeleteProductAttachment(state.sessionState.tenantId, state.productAttachment.id);
+    if (!res.ok) {
+      toast.error(getErrorMessage([res.error]));
+      return false;
+    }
+    return true;
+  };
+
+  return {
+    type: 'render',
+    data: {
+      product: state.product,
+      onUpdate,
+      categories: state?.categories || [],
+      attributes: state?.attributes || [],
+      onUploadAttachment,
+      onDeleteAttachment,
+    },
+  };
+};

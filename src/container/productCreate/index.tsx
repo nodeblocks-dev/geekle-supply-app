@@ -1,4 +1,4 @@
-import {ProductCreate} from '../../components/ProductCreate';
+import {ManageProduct} from '../../components/ManageProduct';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useProductCreatePage} from './hook';
@@ -8,10 +8,10 @@ export const ProductCreatePageContainer = (state: AppState, middleware: AppMiddl
 
   if (createProductPage.type === 'render') {
     return (
-      <ProductCreate
+      <ManageProduct
         categories={createProductPage.data.categories}
         attributes={createProductPage.data.attributes}
-        onCreate={createProductPage.data.onCreate}
+        onSubmit={createProductPage.data.onCreate}
         onUploadAttachment={createProductPage.data.onUploadAttachment}
         onDeleteAttachment={createProductPage.data.onDeleteAttachment}
       />

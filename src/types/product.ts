@@ -1,6 +1,6 @@
 import {api} from '@basaldev/blocks-frontend-sdk';
 
-type CompensationType = 'month' | 'year' | 'hour' | 'day';
+export type CompensationType = 'month' | 'year' | 'hour' | 'day';
 
 export type ProductCustomFields = {
   compensation_amount: string;

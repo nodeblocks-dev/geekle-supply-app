@@ -20,26 +20,67 @@ import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
 import {ProductCreatePageContainer} from './container/productCreate';
 import {ProductPageContainer} from './container/productPage';
 import {ProductsPageContainer} from './container/productsPage';
+import {ProductUpdatePageContainer} from './container/productUpdate';
 import {VerifyEmailSuccessPageContainer} from './container/verifyEmailSuccess';
 import {routes} from './routes';
-import {AppState} from './types/common';
+import {AppMiddleware, AppState} from './types/common';
 import type {OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
 import {Footer} from './ui-kit/Footer';
 import {LoadingScreen} from './ui-kit/LoadingScreen';
 import {NavBar} from './ui-kit/NavBar';
+import {WarningModal} from './ui-kit/WarningModal';
 import cx from './utils/cx';
 
-const invertNavBar = ['home', 'supply_product_create', 'supply_product', 'user_settings'] as const;
+const invertNavBar = [
+  'home',
+  'supply_product_create',
+  'supply_product',
+  'supply_product_update',
+  'user_settings',
+] as const;
 
-type InvertNavBarReturn = Partial<Record<(typeof invertNavBar)[number], {title: string; onClick: () => void}>>;
+type InvertNavBarReturn = Partial<
+  Record<
+    (typeof invertNavBar)[number],
+    {title: string; onClick: () => void; onModalClose?: () => void; onModalSubmit?: () => void}
+  >
+>;
 
-const invertBackButtonData = (onRedirect: (path: string) => void, state: AppState): InvertNavBarReturn => {
+type InvertBackButtonDataProps = {
+  onRedirect: (path: string) => void;
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+const invertBackButtonData = ({onRedirect, state, middleware}: InvertBackButtonDataProps): InvertNavBarReturn => {
   return {
     supply_product_create: {
       title: '新規求人を作成',
-      onClick: () => onRedirect(routes.products),
+      onClick: () => {
+        middleware.onActionToggleMenu(true);
+      },
+      onModalClose: () => {
+        middleware.onActionToggleMenu(false);
+      },
+      onModalSubmit: () => {
+        onRedirect(routes.products);
+        middleware.onActionToggleMenu(false);
+      },
+    },
+    supply_product_update: {
+      title: state.product?.name || '',
+      onClick: () => {
+        middleware.onActionToggleMenu(true);
+      },
+      onModalClose: () => {
+        middleware.onActionToggleMenu(false);
+      },
+      onModalSubmit: () => {
+        onRedirect(routes.products);
+        middleware.onActionToggleMenu(false);
+      },
     },
     supply_product: {
       title: state.product?.name || '',
@@ -133,6 +174,10 @@ function App() {
             Page = ProductPageContainer(state, middleware, toast);
             break;
           }
+          case 'supply_product_update': {
+            Page = ProductUpdatePageContainer(state, middleware, toast);
+            break;
+          }
           case 'verify_email_success': {
             Page = VerifyEmailSuccessPageContainer(toast);
             break;
@@ -143,7 +188,7 @@ function App() {
         }
 
         const isLoggedIn = middleware.isLoggedIn();
-        const invertData = invertBackButtonData(middleware.redirect, state)[
+        const invertData = invertBackButtonData({onRedirect: middleware.redirect, state, middleware})[
           state.currentPage as (typeof invertNavBar)[number]
         ];
         const backButton =
@@ -194,6 +239,9 @@ function App() {
             >
               {state.isLoading || (state.currentPage === 'launch_screen' && <LoadingScreen />)}
               {Page}
+              {backButton?.onModalClose && backButton?.onModalSubmit && state.isMenuOpen && (
+                <WarningModal onClose={backButton?.onModalClose} onSubmit={backButton?.onModalSubmit} />
+              )}
             </main>
             <Footer />
           </React.Fragment>

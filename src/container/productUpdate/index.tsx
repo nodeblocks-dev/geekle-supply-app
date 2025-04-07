@@ -1,0 +1,27 @@
+import {ManageProduct} from '../../components/ManageProduct';
+import {routes} from '../../routes';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {LoadingScreen} from '../../ui-kit/LoadingScreen';
+import {useProductUpdatePage} from './hook';
+
+export const ProductUpdatePageContainer = (state: AppState, middleware: AppMiddleware, toast: Toast) => {
+  const updateProductPage = useProductUpdatePage(state, middleware, toast);
+
+  if (updateProductPage.type === 'render' && !updateProductPage.data.product) {
+    return <LoadingScreen />;
+  }
+
+  if (updateProductPage.type === 'render') {
+    return (
+      <ManageProduct
+        product={updateProductPage.data.product}
+        categories={updateProductPage.data.categories}
+        attributes={updateProductPage.data.attributes}
+        onSubmit={updateProductPage.data.onUpdate}
+        onUploadAttachment={updateProductPage.data.onUploadAttachment}
+        onDeleteAttachment={updateProductPage.data.onDeleteAttachment}
+      />
+    );
+  }
+  middleware.redirect(routes.notFound);
+};

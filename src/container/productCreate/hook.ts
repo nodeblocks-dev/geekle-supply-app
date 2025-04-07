@@ -25,7 +25,7 @@ export const useProductCreatePage = (
     }
   };
 
-  const onUploadAttachment = async (file: File[]): Promise<string | undefined> => {
+  const onUploadAttachment = async (file: File[]) => {
     if (!state.sessionState?.tenantId) {
       return undefined;
     }
@@ -37,7 +37,10 @@ export const useProductCreatePage = (
       return undefined;
     }
     toast.success(successMessages.IMAGE_UPLOADED);
-    return res.value.url;
+    //todo: fix return type of the api
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-ignore
+    return {url: res.value.url, id: res?.value?.id};
   };
 
   const onDeleteAttachment = async (): Promise<boolean> => {

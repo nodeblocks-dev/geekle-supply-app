@@ -5,6 +5,6 @@ export type ProductCreatePageResultData = {
   onCreate: (product: CreateProduct) => Promise<void>;
   categories: Category[];
   attributes: Attribute[];
-  onUploadAttachment: (file: File[]) => Promise<string | undefined>;
+  onUploadAttachment: (file: File[]) => Promise<{url: string; id: string} | undefined>;
   onDeleteAttachment: () => Promise<boolean>;
 };

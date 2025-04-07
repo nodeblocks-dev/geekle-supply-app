@@ -1,3 +1,7 @@
+import NoImage from '../assets/no_image.png';
+
+export const NoImageUrl = NoImage;
+
 export const errorMessages = {
   COMMON_ERROR: 'エラーが発生しました',
   ERROR_CREATING_INVITATION: 'メールアドレスはすでに存在します',

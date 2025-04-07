@@ -1,3 +1,5 @@
+import {serviceEndpoints} from './constants/env';
+
 export const routes = {
   home: '/home',
   login: '/login',
@@ -19,4 +21,8 @@ export const routes = {
 
   productById: (productId: string) => `/products/${productId}`,
   productUpdate: (productId: string) => `/products/${productId}/update`,
+} as const;
+
+export const externalRoutes = {
+  productById: (productId: string) => `${serviceEndpoints.additionalServices.demand}/positions/${productId}`,
 } as const;

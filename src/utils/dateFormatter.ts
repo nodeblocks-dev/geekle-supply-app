@@ -1,4 +1,4 @@
-export const formatDate = (dateString?: string): string => {
+export const formatDate = (dateString?: string, withTime?: boolean): string => {
   if (!dateString) return '-';
 
   try {
@@ -13,8 +13,11 @@ export const formatDate = (dateString?: string): string => {
     // getMonth() returns 0-11, so add 1 to get 1-12
     const month = String(date.getMonth() + 1).padStart(2, '0');
     const day = String(date.getDate()).padStart(2, '0');
+    const time = withTime
+      ? ` ${date.getHours()?.toString().padStart(2, '0')}:${date.getMinutes()?.toString().padStart(2, '0')}`
+      : '';
 
-    return `${year}/${month}/${day}`;
+    return `${year}/${month}/${day}${time}`;
   } catch {
     return '-';
   }

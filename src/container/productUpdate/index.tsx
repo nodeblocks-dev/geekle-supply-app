@@ -1,10 +1,18 @@
+import React from 'react';
+
 import {ManageProduct} from '../../components/ManageProduct';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 import {useProductUpdatePage} from './hook';
 
-export const ProductUpdatePageContainer = (state: AppState, middleware: AppMiddleware, toast: Toast) => {
+export type ProductUpdatePageContainerProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  toast: Toast;
+};
+
+export const ProductUpdatePageContainer: React.FC<ProductUpdatePageContainerProps> = ({state, middleware, toast}) => {
   const updateProductPage = useProductUpdatePage(state, middleware, toast);
 
   if (updateProductPage.type === 'render' && !updateProductPage.data.product) {
@@ -24,4 +32,5 @@ export const ProductUpdatePageContainer = (state: AppState, middleware: AppMiddl
     );
   }
   middleware.redirect(routes.notFound);
+  return null;
 };

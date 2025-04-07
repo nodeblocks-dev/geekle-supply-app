@@ -1,13 +1,9 @@
 import {externalRoutes} from '../../routes';
-import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {AppState} from '../../types/common';
 import {PageResult} from '../types';
 import {ProductPageResultData} from './types';
 
-export const useProductPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-  toast: Toast,
-): PageResult<ProductPageResultData> => {
+export const useProductPage = (state: AppState): PageResult<ProductPageResultData> => {
   return {
     type: 'render',
     data: {

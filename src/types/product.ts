@@ -18,4 +18,6 @@ export type CustomProduct = api.ProductResponse<ProductCustomFields>;
 
 export type CreateProduct = api.CreateProductDto<ProductCustomFields>;
 
-export type PublicationStatus = 'archive' | 'beforePublication' | 'notPublished' | 'published' | 'publicationEnded';
+export type PublicationStatusTabs = 'archive' | 'beforePublication' | 'notPublished' | 'published' | 'publicationEnded';
+
+export type PublicationStatus = 'DRAFT' | 'ACTIVE' | 'ARCHIVED';

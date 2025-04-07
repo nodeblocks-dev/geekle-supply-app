@@ -1,10 +1,13 @@
-import {useEffect} from 'react';
-import {useRef} from 'react';
+import React, {useEffect, useRef} from 'react';
 
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 import {useVerifyEmailSuccessPage} from './hook';
 
-export const VerifyEmailSuccessPageContainer = (toast: {success: (message: string) => void}) => {
+export type VerifyEmailSuccessPageContainerProps = {
+  toast: {success: (message: string) => void};
+};
+
+export const VerifyEmailSuccessPageContainer: React.FC<VerifyEmailSuccessPageContainerProps> = ({toast}) => {
   const {
     data: {onSuccess},
   } = useVerifyEmailSuccessPage(toast);
@@ -12,7 +15,11 @@ export const VerifyEmailSuccessPageContainer = (toast: {success: (message: strin
   return <VerifyEmailSuccessPage onSuccess={onSuccess} />;
 };
 
-const VerifyEmailSuccessPage = ({onSuccess}: {onSuccess: () => void}) => {
+type VerifyEmailSuccessPageProps = {
+  onSuccess: () => void;
+};
+
+const VerifyEmailSuccessPage: React.FC<VerifyEmailSuccessPageProps> = ({onSuccess}) => {
   const onSuccessRef = useRef(onSuccess);
   useEffect(() => {
     onSuccessRef.current();

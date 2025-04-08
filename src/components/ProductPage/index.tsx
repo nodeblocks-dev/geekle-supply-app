@@ -17,6 +17,7 @@ export type ProductPageProps = {
   onProductPrivate: (id: string) => void;
   onProductPublic: (id: string) => void;
   onProductArchive: (id: string) => void;
+  onProductSchedule: (id: string) => void;
 };
 
 export const ProductPage = ({product, onRedirectToProductPage, ...props}: ProductPageProps) => {

@@ -12,6 +12,7 @@ export type ApplicationPageFooterProps = {
   onProductPrivate: (id: string) => void;
   onProductPublic: (id: string) => void;
   onProductArchive: (id: string) => void;
+  onProductSchedule: (id: string) => void;
   onRedirectToProductUpdatePage: () => void;
   product: CustomProduct;
 };
@@ -21,6 +22,7 @@ export const ApplicationPageFooter = ({
   onProductPrivate,
   onProductPublic,
   onProductArchive,
+  onProductSchedule,
   onRedirectToProductUpdatePage,
   product,
 }: ApplicationPageFooterProps) => {
@@ -32,6 +34,10 @@ export const ApplicationPageFooter = ({
 
   const onUnarchive = () => {
     onProductUnarchive(product.id);
+  };
+
+  const onSchedule = () => {
+    onProductSchedule(product.id);
   };
 
   const handleChangeStatus = (status: string) => {
@@ -49,7 +55,7 @@ export const ApplicationPageFooter = ({
     <form className="product-page-footer">
       {product?.publication?.status !== 'ARCHIVED' ? (
         <React.Fragment>
-          <Button width="XL" fill="fill0" icon="calendar_month">
+          <Button width="XL" fill="fill0" icon="calendar_month" onClick={onSchedule}>
             公開期間を編集
           </Button>
           <SelectWithIcons

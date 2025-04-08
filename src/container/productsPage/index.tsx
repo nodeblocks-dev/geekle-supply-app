@@ -27,19 +27,13 @@ export const ProductsPageContainer: React.FC<ProductsPageContainerProps> = ({
     data: {isLoading, products, isMenuOpen, onMenuOpen, tab, onTabChange, onRowClick, pagination},
   } = useProductsPage(state, middleware);
 
+  const product =
+    state.product?.id === modal?.id ? state.product : state.products?.find(product => product.id === modal?.id);
+
   return (
     <React.Fragment>
-      {modal && (
-        <ManagePublishModal
-          name={
-            state.product?.id === modal.id
-              ? state.product?.name
-              : state.products?.find(product => product.id === modal.id)?.name || ''
-          }
-          status={modal.type}
-          onClose={onCloseModal}
-          onSubmit={onSubmitModal}
-        />
+      {modal && product && (
+        <ManagePublishModal product={product} status={modal.type} onClose={onCloseModal} onSubmit={onSubmitModal} />
       )}
       <ProductsList
         isLoading={isLoading}

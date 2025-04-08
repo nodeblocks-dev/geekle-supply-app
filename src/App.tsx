@@ -23,7 +23,7 @@ import {ProductsPageContainer} from './container/productsPage';
 import {ProductUpdatePageContainer} from './container/productUpdate';
 import {VerifyEmailSuccessPageContainer} from './container/verifyEmailSuccess';
 import {routes} from './routes';
-import {AppMiddleware, AppState} from './types/common';
+import {AppMiddleware, AppState, UpdateState} from './types/common';
 import type {OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
@@ -52,9 +52,15 @@ type InvertBackButtonDataProps = {
   onRedirect: (path: string) => void;
   state: AppState;
   middleware: AppMiddleware;
+  updateState: UpdateState;
 };
 
-const invertBackButtonData = ({onRedirect, state, middleware}: InvertBackButtonDataProps): InvertNavBarReturn => {
+const invertBackButtonData = ({
+  onRedirect,
+  state,
+  middleware,
+  updateState,
+}: InvertBackButtonDataProps): InvertNavBarReturn => {
   return {
     supply_product_create: {
       title: '新規求人を作成',
@@ -84,7 +90,10 @@ const invertBackButtonData = ({onRedirect, state, middleware}: InvertBackButtonD
     },
     supply_product: {
       title: state.product?.name || '',
-      onClick: () => onRedirect(routes.products),
+      onClick: () => {
+        updateState('products', []);
+        onRedirect(routes.products);
+      },
     },
     user_settings: {
       title: 'アカウント設定',
@@ -199,7 +208,7 @@ function App() {
         }
 
         const isLoggedIn = middleware.isLoggedIn();
-        const invertData = invertBackButtonData({onRedirect: middleware.redirect, state, middleware})[
+        const invertData = invertBackButtonData({onRedirect: middleware.redirect, state, middleware, updateState})[
           state.currentPage as (typeof invertNavBar)[number]
         ];
         const backButton =

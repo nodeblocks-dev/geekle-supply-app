@@ -24,6 +24,7 @@
     "@nodeblocks/frontend-list-organization-block": "latest",
     "@nodeblocks/frontend-list-products-block": "file:../../nodeblocks-frontend-blocks/packages/list-products",
     "@nodeblocks/frontend-list-users-block": "latest",
+    "@nodeblocks/frontend-list-order-block": "file:../../nodeblocks-frontend-blocks/packages/list-order",
     "@nodeblocks/frontend-merits-block": "latest",
     "@nodeblocks/frontend-navbar-block": "latest",
     "@nodeblocks/frontend-reset-password-block": "latest",

@@ -40,13 +40,14 @@ export const ApplicationPageFooter = ({
     onProductSchedule(product.id);
   };
 
-  const handleChangeStatus = (status: string) => {
-    setStatus(status as PublicationStatus);
-    if (status === 'ACTIVE') {
+  const handleChangeStatus = (newStatus: string) => {
+    if (newStatus === status) return;
+    setStatus(newStatus as PublicationStatus);
+    if (newStatus === 'ACTIVE') {
       onProductPublic(product.id);
-    } else if (status === 'DRAFT') {
+    } else if (newStatus === 'DRAFT') {
       onProductPrivate(product.id);
-    } else if (status === 'ARCHIVED') {
+    } else if (newStatus === 'ARCHIVED') {
       onProductArchive(product.id);
     }
   };
@@ -62,7 +63,7 @@ export const ApplicationPageFooter = ({
             name="status"
             style={{width: '296px'}}
             prefixText="ステータス :"
-            value={status}
+            value={product.publication.status}
             onChange={handleChangeStatus}
             options={[
               {label: '公開', value: 'ACTIVE', icon: 'public'},

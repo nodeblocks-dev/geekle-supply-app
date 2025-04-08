@@ -6,7 +6,7 @@ import {useState} from 'react';
 import {ManageProductStatusModal} from '../../hooks/product';
 import {ScheduleTimeData} from '../../types/product';
 import {CustomProduct} from '../../types/product';
-import {formatDate} from '../../utils/dateFormatter';
+import {formatDate, getTime} from '../../utils/dateFormatter';
 export type BaseSubmitModalProps = {
   product: CustomProduct;
   onClose: () => void;
@@ -32,11 +32,15 @@ export type ManagePublishModalTexts = Partial<
 >;
 
 export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitModalProps) => {
+  console.log(product.publication);
+  const initialStartTime = getTime(product.publication.since);
+  const initialEndTime = getTime(product.publication.until);
+  console.log(initialStartTime, initialEndTime);
   const [time, setTime] = useState<ScheduleTimeData>({
-    start_date: '',
-    end_date: '',
-    start_time: '',
-    end_time: '',
+    start_date: initialStartTime.date,
+    end_date: initialEndTime.date,
+    start_time: initialStartTime.time,
+    end_time: initialEndTime.time,
   });
 
   const handleChange = (value: string | null, name?: string) => {

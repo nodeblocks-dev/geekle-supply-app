@@ -47,3 +47,12 @@ export const setTime = (date?: string, time?: string): string => {
   dateObj.setHours(hours, minutes, 0, 0);
   return `${dateObj.getFullYear()}-${dateObj.getMonth() + 1}-${dateObj.getDate()}T${dateObj.getHours()}:${dateObj.getMinutes()}:00.000Z`;
 };
+
+export const getTime = (date?: string): {date: string; time: string} => {
+  if (!date) return {date: '', time: ''};
+  const dateObj = new Date(date);
+  return {
+    date: `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`,
+    time: `${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}`,
+  };
+};

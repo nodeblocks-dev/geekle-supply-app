@@ -108,6 +108,7 @@ export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitM
               <InputTime
                 name="start_time"
                 label="公開開始時間"
+                timePicker="native"
                 value={time.start_date ? time.start_time : ''}
                 isDisabled={!time.start_date}
                 onChange={handleChange}
@@ -127,6 +128,7 @@ export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitM
               <InputTime
                 name="end_time"
                 label="公開終了時間"
+                timePicker="native"
                 value={time.end_date ? time.end_time : ''}
                 isDisabled={!time.end_date}
                 onChange={handleChange}

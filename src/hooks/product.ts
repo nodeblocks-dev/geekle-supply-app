@@ -2,10 +2,11 @@ import {useState} from 'react';
 
 import {successMessages} from '../constants';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../types/common';
-import {PublicationStatus} from '../types/product';
+import {PublicationStatus, ScheduleTimeData} from '../types/product';
+import {setTime} from '../utils/dateFormatter';
 
 export type ManageProductStatusModal = {
-  type: 'archive' | 'unarchive' | 'private' | 'public';
+  type: 'archive' | 'unarchive' | 'private' | 'public' | 'schedule';
   id: string;
 };
 
@@ -18,14 +19,15 @@ export const useManageProductStatus = (
   const [modal, setModal] = useState<ManageProductStatusModal | undefined>(undefined);
 
   //todo: this should be handled by the domain layer
-  const updateProduct = (id: string, status: PublicationStatus) => {
+  const updateProduct = (id: string, status?: PublicationStatus, data?: {since?: string; until?: string}) => {
     if (state.products?.find(product => product.id === id)) {
       if (state.product?.id === id) {
         updateState('product', {
           ...state.product,
           publication: {
             ...state.product.publication,
-            status,
+            status: status || state.product.publication.status,
+            ...(data && {since: data.since, until: data.until}),
           },
         });
       } else {
@@ -37,7 +39,7 @@ export const useManageProductStatus = (
     }
   };
 
-  const onSubmitModal = async () => {
+  const onSubmitModal = async (data?: ScheduleTimeData) => {
     if (modal?.type === 'archive') {
       await middleware.onUpdateProduct(modal.id, {
         publication: {
@@ -47,14 +49,6 @@ export const useManageProductStatus = (
       updateProduct(modal.id, 'ARCHIVED');
       toast.success(successMessages.PRODUCT_ARCHIVED);
     }
-    if (modal?.type === 'unarchive') {
-      await middleware.onUpdateProduct(modal.id, {
-        publication: {
-          status: 'ACTIVE',
-        },
-      });
-      updateProduct(modal.id, 'ACTIVE');
-    }
     if (modal?.type === 'private') {
       await middleware.onUpdateProduct(modal.id, {
         publication: {
@@ -62,6 +56,7 @@ export const useManageProductStatus = (
         },
       });
       updateProduct(modal.id, 'DRAFT');
+      toast.success(successMessages.PRODUCT_PRIVATE);
     }
     if (modal?.type === 'public') {
       await middleware.onUpdateProduct(modal.id, {
@@ -70,6 +65,19 @@ export const useManageProductStatus = (
         },
       });
       updateProduct(modal.id, 'ACTIVE');
+      toast.success(successMessages.PRODUCT_PUBLIC);
+    }
+    if (modal?.type === 'schedule' && data) {
+      const start = setTime(data.start_date, data.start_time);
+      const end = setTime(data.end_date, data.end_time);
+      await middleware.onUpdateProduct(modal.id, {
+        publication: {
+          since: start,
+          until: end,
+        },
+      });
+      toast.success(successMessages.PRODUCT_SCHEDULED);
+      updateProduct(modal.id, undefined, {since: start, until: end});
     }
   };
 
@@ -78,16 +86,29 @@ export const useManageProductStatus = (
   };
 
   const onProductUnarchive = async (id: string) => {
-    setModal({type: 'unarchive', id});
+    await middleware.onUpdateProduct(id, {
+      publication: {
+        status: 'DRAFT',
+      },
+    });
+    updateProduct(id, 'DRAFT');
+    toast.success(successMessages.PRODUCT_UNARCHIVED);
   };
+
   const onProductPrivate = async (id: string) => {
     setModal({type: 'private', id});
   };
+
   const onProductPublic = async (id: string) => {
     setModal({type: 'public', id});
   };
+
   const onProductArchive = async (id: string) => {
     setModal({type: 'archive', id});
+  };
+
+  const onProductSchedule = async (id: string) => {
+    setModal({type: 'schedule', id});
   };
 
   return {
@@ -96,6 +117,7 @@ export const useManageProductStatus = (
     onProductPublic,
     onProductArchive,
     onSubmitModal,
+    onProductSchedule,
     onCloseModal,
     modal,
   };

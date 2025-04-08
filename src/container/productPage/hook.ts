@@ -1,9 +1,9 @@
-import {externalRoutes} from '../../routes';
-import {AppState} from '../../types/common';
+import {externalRoutes, routes} from '../../routes';
+import {AppMiddleware, AppState} from '../../types/common';
 import {PageResult} from '../types';
 import {ProductPageResultData} from './types';
 
-export const useProductPage = (state: AppState): PageResult<ProductPageResultData> => {
+export const useProductPage = (state: AppState, middleware: AppMiddleware): PageResult<ProductPageResultData> => {
   return {
     type: 'render',
     data: {
@@ -13,6 +13,12 @@ export const useProductPage = (state: AppState): PageResult<ProductPageResultDat
           return;
         }
         window.open(externalRoutes.productById(state?.product?.id), '_blank');
+      },
+      onRedirectToProductUpdatePage: () => {
+        if (!state?.product?.id) {
+          return;
+        }
+        middleware.redirect(routes.productUpdate(state?.product?.id));
       },
     },
   };

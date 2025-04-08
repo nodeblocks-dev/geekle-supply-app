@@ -35,6 +35,10 @@ export const successMessages = {
   IMAGE_UPLOADED: '画像の追加が完了しました。',
   IMAGE_DELETED: '画像の削除が完了しました。',
   PRODUCT_ARCHIVED: '求人をアーカイブしました。',
+  PRODUCT_UNARCHIVED: '求人を復元しました。',
+  PRODUCT_SCHEDULED: '公開期間の設定が完了しました',
+  PRODUCT_PRIVATE: '求人を非公開にしました。',
+  PRODUCT_PUBLIC: '求人の公開日時の設定が完了しました。',
 };
 
 export const customMessages = {

@@ -16,36 +16,41 @@ export type ProductPageContainerProps = {
 };
 
 export const ProductPageContainer: React.FC<ProductPageContainerProps> = ({state, middleware, updateState, toast}) => {
-  const productPage = useProductPage(state);
+  const productPage = useProductPage(state, middleware);
 
-  const {onProductUnarchive, onProductPrivate, onProductPublic, onProductArchive, onSubmitModal, onCloseModal, modal} =
-    useManageProductStatus(state, middleware, updateState, toast);
+  const {
+    onProductUnarchive,
+    onProductPrivate,
+    onProductPublic,
+    onProductArchive,
+    onProductSchedule,
+    onSubmitModal,
+    onCloseModal,
+    modal,
+  } = useManageProductStatus(state, middleware, updateState, toast);
 
   if (productPage.type === 'render') {
     if (!productPage.data.product?.id) {
       return <LoadingScreen />;
     }
+
+    const product =
+      state.product?.id === modal?.id ? state.product : state.products?.find(product => product.id === modal?.id);
+
     return (
       <React.Fragment>
-        {modal && (
-          <ManagePublishModal
-            name={
-              state.product?.id === modal.id
-                ? state.product?.name
-                : state.products?.find(product => product.id === modal.id)?.name || ''
-            }
-            status={modal.type}
-            onClose={onCloseModal}
-            onSubmit={onSubmitModal}
-          />
+        {modal && product && (
+          <ManagePublishModal product={product} status={modal.type} onClose={onCloseModal} onSubmit={onSubmitModal} />
         )}
         <ProductPage
           product={productPage.data.product}
           onRedirectToProductPage={productPage.data.onRedirectToProductPage}
+          onRedirectToProductUpdatePage={productPage.data.onRedirectToProductUpdatePage}
           onProductUnarchive={onProductUnarchive}
           onProductPrivate={onProductPrivate}
           onProductPublic={onProductPublic}
           onProductArchive={onProductArchive}
+          onProductSchedule={onProductSchedule}
         />
       </React.Fragment>
     );

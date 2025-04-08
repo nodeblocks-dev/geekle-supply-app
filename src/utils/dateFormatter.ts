@@ -39,3 +39,11 @@ export const isTheSameDay = (date1: string, date2: string): boolean => {
 
   return date1Obj.toDateString() === date2Obj.toDateString();
 };
+
+export const setTime = (date?: string, time?: string): string => {
+  if (!date || !time) return '';
+  const dateObj = new Date(date);
+  const [hours, minutes] = time.split(':').map(Number);
+  dateObj.setHours(hours, minutes, 0, 0);
+  return `${dateObj.getFullYear()}-${dateObj.getMonth() + 1}-${dateObj.getDate()}T${dateObj.getHours()}:${dateObj.getMinutes()}:00.000Z`;
+};

@@ -12,10 +12,12 @@ import {ApplicationPageFooter, HeaderBlock, ImageBlock} from './blocks';
 export type ProductPageProps = {
   product: CustomProduct;
   onRedirectToProductPage: () => void;
+  onRedirectToProductUpdatePage: () => void;
   onProductUnarchive: (id: string) => void;
   onProductPrivate: (id: string) => void;
   onProductPublic: (id: string) => void;
   onProductArchive: (id: string) => void;
+  onProductSchedule: (id: string) => void;
 };
 
 export const ProductPage = ({product, onRedirectToProductPage, ...props}: ProductPageProps) => {

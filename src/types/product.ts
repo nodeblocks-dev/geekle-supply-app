@@ -21,3 +21,10 @@ export type CreateProduct = api.CreateProductDto<ProductCustomFields>;
 export type PublicationStatusTabs = 'archive' | 'beforePublication' | 'notPublished' | 'published' | 'publicationEnded';
 
 export type PublicationStatus = 'DRAFT' | 'ACTIVE' | 'ARCHIVED';
+
+export type ScheduleTimeData = {
+  start_date: string;
+  end_date: string;
+  start_time: string;
+  end_time: string;
+};

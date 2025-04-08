@@ -1,5 +1,5 @@
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 
 import {translationsStatus} from '../../translations';
 import {CustomProduct, PublicationStatus} from '../../types/product';
@@ -12,6 +12,8 @@ export type ApplicationPageFooterProps = {
   onProductPrivate: (id: string) => void;
   onProductPublic: (id: string) => void;
   onProductArchive: (id: string) => void;
+  onProductSchedule: (id: string) => void;
+  onRedirectToProductUpdatePage: () => void;
   product: CustomProduct;
 };
 
@@ -20,37 +22,49 @@ export const ApplicationPageFooter = ({
   onProductPrivate,
   onProductPublic,
   onProductArchive,
+  onProductSchedule,
+  onRedirectToProductUpdatePage,
   product,
 }: ApplicationPageFooterProps) => {
   const [status, setStatus] = useState<PublicationStatus>(product.publication.status);
 
-  const onSubmit = () => {
-    if (status === 'ACTIVE') {
-      onProductPublic(product.id);
-    } else if (status === 'DRAFT') {
-      onProductPrivate(product.id);
-    } else if (status === 'ARCHIVED') {
-      onProductArchive(product.id);
-    }
-  };
+  useEffect(() => {
+    setStatus(product.publication.status);
+  }, [product.publication.status]);
 
   const onUnarchive = () => {
     onProductUnarchive(product.id);
+  };
+
+  const onSchedule = () => {
+    onProductSchedule(product.id);
+  };
+
+  const handleChangeStatus = (newStatus: string) => {
+    if (newStatus === status) return;
+    setStatus(newStatus as PublicationStatus);
+    if (newStatus === 'ACTIVE') {
+      onProductPublic(product.id);
+    } else if (newStatus === 'DRAFT') {
+      onProductPrivate(product.id);
+    } else if (newStatus === 'ARCHIVED') {
+      onProductArchive(product.id);
+    }
   };
 
   return (
     <form className="product-page-footer">
       {product?.publication?.status !== 'ARCHIVED' ? (
         <React.Fragment>
-          <Button width="XL" fill="fill0" icon="calendar_month">
+          <Button width="XL" fill="fill0" icon="calendar_month" onClick={onSchedule}>
             公開期間を編集
           </Button>
           <SelectWithIcons
             name="status"
             style={{width: '296px'}}
             prefixText="ステータス :"
-            value={status}
-            onChange={data => setStatus(data as PublicationStatus)}
+            value={product.publication.status}
+            onChange={handleChangeStatus}
             options={[
               {label: '公開', value: 'ACTIVE', icon: 'public'},
               {label: '非公開', value: 'DRAFT', icon: 'public_off'},
@@ -58,7 +72,7 @@ export const ApplicationPageFooter = ({
             ]}
             position="top"
           />
-          <Button width="XL" fill="fill" icon="task_alt" onClick={onSubmit}>
+          <Button width="XL" fill="fill" icon="task_alt" onClick={onRedirectToProductUpdatePage}>
             求人内容を編集
           </Button>
         </React.Fragment>

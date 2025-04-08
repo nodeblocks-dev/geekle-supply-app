@@ -1,11 +1,4 @@
-import {
-  CheckboxField,
-  InputText,
-  ReactFormInputTime,
-  Select,
-  Spacing,
-  Typography,
-} from '@basaldev/blocks-frontend-framework';
+import {CheckboxField, InputText, InputTime, Select, Spacing, Typography} from '@basaldev/blocks-frontend-framework';
 import {
   CreateProductAdditionalInfo,
   CreateProductBasicInfo,
@@ -357,12 +350,12 @@ export const AdditionalInfoBlock = ({
             worktime: (
               <Spacing direction="row" gapSize="M">
                 <div style={styleWithWidth}>
-                  <ReactFormInputTime
+                  <InputTime
                     name={'work_start_time'}
                     label={'勤務開始時間'}
                     isRequired
-                    control={control}
-                    defaultValue={configData.work_start_time}
+                    value={configData.work_start_time}
+                    onChange={handleChangeConfig('work_start_time')}
                   />
                   {error.field === 'work_start_time' && (
                     <Typography type="paragraph" weight="bold" color="error" size="S">
@@ -371,13 +364,13 @@ export const AdditionalInfoBlock = ({
                   )}
                 </div>
                 <div style={styleWithWidth}>
-                  <ReactFormInputTime
+                  <InputTime
                     name={'work_end_time'}
                     label={'勤務終了時間'}
                     isRequired
-                    control={control}
                     errorText={error.field === 'work_end_time' ? error.message : ''}
-                    defaultValue={configData.work_end_time}
+                    value={configData.work_end_time}
+                    onChange={handleChangeConfig('work_end_time')}
                   />
                   {error.field === 'work_end_time' && (
                     <Typography type="paragraph" weight="bold" color="error" size="S">

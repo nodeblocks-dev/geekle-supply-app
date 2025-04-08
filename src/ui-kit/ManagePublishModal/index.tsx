@@ -32,10 +32,8 @@ export type ManagePublishModalTexts = Partial<
 >;
 
 export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitModalProps) => {
-  console.log(product.publication);
   const initialStartTime = getTime(product.publication.since);
   const initialEndTime = getTime(product.publication.until);
-  console.log(initialStartTime, initialEndTime);
   const [time, setTime] = useState<ScheduleTimeData>({
     start_date: initialStartTime.date,
     end_date: initialEndTime.date,

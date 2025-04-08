@@ -186,7 +186,7 @@ export const ManageProduct = ({
             ...defaultBlocks,
             mainInfo: (
               <MainInfoBlock
-                control={control}
+                control={control as never}
                 isUploading={isUploading}
                 handleDeleteAttachment={handleDeleteAttachment}
                 handleUploadAttachment={handleUploadAttachment}
@@ -197,7 +197,7 @@ export const ManageProduct = ({
             ),
             basicInfo: (
               <BasicInfoBlock
-                control={control}
+                control={control as never}
                 configData={configData}
                 error={error}
                 categories={categories}
@@ -208,7 +208,7 @@ export const ManageProduct = ({
             ),
             additionalInfo: (
               <AdditionalInfoBlock
-                control={control}
+                control={control as never}
                 configData={configData}
                 error={error}
                 handleChangeConfig={handleChangeConfig}

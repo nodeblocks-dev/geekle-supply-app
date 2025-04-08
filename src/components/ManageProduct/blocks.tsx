@@ -12,7 +12,6 @@ import {
   CreateProductMainInfo,
 } from '@nodeblocks/frontend-create-product-block';
 import React, {useMemo} from 'react';
-import {Control} from 'react-hook-form';
 
 import {compensationAmountValues, compensationTypeValues, prefecturesOptions} from '../../constants';
 import {translations} from '../../translations';
@@ -20,10 +19,9 @@ import {Attribute, Category} from '../../types/common';
 import {ConfigDataT} from './index';
 
 export type MainInfoBlockProps = {
-  control: Control<ConfigDataT>;
+  control: never;
   isUploading: boolean;
   configData: ConfigDataT;
-
   error: {field: string; message: string};
   handleChangeConfig: (key: keyof ConfigDataT) => (value: string | null) => void;
   handleDeleteAttachment: () => void;
@@ -86,7 +84,7 @@ export const MainInfoBlock = ({
 };
 
 export type BasicInfoBlockProps = {
-  control: Control<ConfigDataT>;
+  control: never;
   configData: ConfigDataT;
   error: {field: string; message: string};
   categories: Category[];
@@ -277,7 +275,7 @@ export const BasicInfoBlock = ({
 };
 
 export type AdditionalInfoBlockProps = {
-  control: Control<ConfigDataT>;
+  control: never;
   configData: ConfigDataT;
   error: {field: string; message: string};
   handleChangeConfig: (key: keyof ConfigDataT) => (value: string | null) => void;

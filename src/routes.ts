@@ -22,6 +22,7 @@ export const routes = {
 
   productById: (productId: string) => `/products/${productId}`,
   productUpdate: (productId: string) => `/products/${productId}/update`,
+  organizationEdit: (organizationId: string) => `/organization/${organizationId}/edit`,
 } as const;
 
 export function organizationDemandUrl(id: string) {

@@ -5,6 +5,7 @@ export type OrganizationShowResultData = {
   onRedirect: (url: string) => void;
   isMenuOpen: boolean;
   onMenuOpen: (isOpen: boolean) => void;
+  onEditOrganization: () => void;
   info: {
     key: string;
     value: string;

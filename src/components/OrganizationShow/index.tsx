@@ -18,15 +18,22 @@ export type OrganizationShowPageProps = {
     key: string;
     value: string;
   }[];
+  onEditOrganization: () => void;
 };
 
-export const OrganizationShowPage = ({organization, isMenuOpen, onMenuOpen, info}: OrganizationShowPageProps) => {
+export const OrganizationShowPage = ({
+  organization,
+  isMenuOpen,
+  onMenuOpen,
+  info,
+  onEditOrganization,
+}: OrganizationShowPageProps) => {
   const onViewOrganization = () => {
     if (!organization.id) return;
     window.open(organizationDemandUrl(organization.id), '_blank');
   };
 
-  const headerBlock = <HeaderBlock onViewOrganization={onViewOrganization} onEditOrganization={() => {}} />;
+  const headerBlock = <HeaderBlock onViewOrganization={onViewOrganization} onEditOrganization={onEditOrganization} />;
 
   return (
     <div className="view-organization-wrapper">

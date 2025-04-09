@@ -5,7 +5,7 @@ import {useOrganizationShowPage} from './hook';
 
 export const OrganizationShowPageContainer = (state: AppState, middleware: AppMiddleware) => {
   const {
-    data: {organization, organizationProductsCount, onRedirect, isMenuOpen, onMenuOpen, info},
+    data: {organization, organizationProductsCount, onRedirect, isMenuOpen, onMenuOpen, info, onEditOrganization},
   } = useOrganizationShowPage(state, middleware);
 
   if (!organization) {
@@ -20,6 +20,7 @@ export const OrganizationShowPageContainer = (state: AppState, middleware: AppMi
       onRedirect={onRedirect}
       isMenuOpen={isMenuOpen}
       onMenuOpen={onMenuOpen}
+      onEditOrganization={onEditOrganization}
     />
   );
 };

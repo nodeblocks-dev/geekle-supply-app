@@ -1,3 +1,4 @@
+import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
 import {formatDateWithKangi} from '../../utils/dateFormatter';
 import {formatCapitalRange} from '../../utils/textFormatter';
@@ -18,18 +19,11 @@ export const useOrganizationShowPage = (
         onRedirect: () => {},
         isMenuOpen: false,
         onMenuOpen: () => {},
+        onEditOrganization: () => {},
       },
     };
   }
   const info = [
-    // {
-    //   key: 'ロゴ',
-    //   value: organization.logoImageUri || '未登録',
-    // },
-    // {
-    //   key: '会社名',
-    //   value: organization.name || '-',
-    // },
     {
       key: '本社所在地',
       value: `${organization.addressLine3 || ''} ${organization.addressLine2 || ''} ${organization.addressLine1 || ''}`,
@@ -72,11 +66,17 @@ export const useOrganizationShowPage = (
     },
   ];
 
+  const onEditOrganization = () => {
+    if (!state.sessionState?.tenantId) return;
+    middleware.redirect(routes.organizationEdit(state.sessionState.tenantId));
+  };
+
   return {
     type: 'render',
     data: {
       organization,
       info,
+      onEditOrganization,
       organizationProductsCount: state.organizationProductsCount,
       onRedirect: middleware.redirect,
       isMenuOpen: state.isMenuOpen,

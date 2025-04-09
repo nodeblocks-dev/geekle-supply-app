@@ -1,6 +1,7 @@
 import {api} from '@basaldev/blocks-frontend-sdk';
 import {Middleware, State} from '@nodeblocks/matching-app-domain/dist/types';
 
+import {CustomOrder} from './order';
 import {OrganizationCustomFields} from './organization';
 import {ProductCustomFields} from './product';
 import {UserCustomFields} from './user';
@@ -20,7 +21,7 @@ export type Pagination = {
   onPageChange: (page: number) => void;
 };
 export type AppMiddleware = Middleware<
-  unknown,
+  CustomOrder,
   OrganizationCustomFields,
   ProductCustomFields,
   unknown,
@@ -32,9 +33,9 @@ export type Toast = {
   error: (message: string) => void;
 };
 
-export type AppState = State<unknown, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>;
+export type AppState = State<CustomOrder, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>;
 
 export type UpdateState = (
-  property: keyof State<unknown, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>,
-  value: State<unknown, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>[typeof property],
+  property: keyof State<CustomOrder, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>,
+  value: State<CustomOrder, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>[typeof property],
 ) => void;

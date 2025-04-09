@@ -5,7 +5,7 @@ import * as ListProducts from '@nodeblocks/frontend-list-products-block';
 import {customMessages} from '../../constants';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
-import {CustomProduct, PublicationStatus} from '../../types/product';
+import {CustomProduct, PublicationStatusTabs} from '../../types/product';
 import {AsideBar} from '../../ui-kit/AsideBar';
 
 export interface ApplicationsListProps {
@@ -18,8 +18,8 @@ export interface ApplicationsListProps {
     totalPages: number;
     onPageChange: (page: number) => void;
   };
-  tab: PublicationStatus;
-  onTabChange: (tab: PublicationStatus) => void;
+  tab: PublicationStatusTabs;
+  onTabChange: (tab: PublicationStatusTabs) => void;
   onRowClick: (id: string) => void;
   onProductUnarchive: (id: string) => Promise<void>;
   onProductPrivate: (id: string) => Promise<void>;
@@ -64,7 +64,7 @@ export function ProductsList({
           onProductArchive={onProductArchive}
           createHref={routes.productCreate}
           title="求人"
-          updateRowHref={row => row.id}
+          updateRowHref={row => `${row.id}/update`}
           rowHref={row => row.id}
           onTabChange={onTabChange}
           currentTab={tab}

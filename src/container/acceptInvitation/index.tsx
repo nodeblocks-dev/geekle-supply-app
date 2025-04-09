@@ -1,15 +1,24 @@
+import React from 'react';
+
 import {AcceptInvitationPage} from '../../components/AcceptInvitation';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
 import {useAcceptInvitationPage} from './hook';
 
-export const AcceptInvitationPageContainer = (
-  state: AppState,
-  middleware: AppMiddleware,
-  updateState: UpdateState,
-  toast: Toast,
-) => {
+export type AcceptInvitationPageContainerProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  updateState: UpdateState;
+  toast: Toast;
+};
+
+export const AcceptInvitationPageContainer: React.FC<AcceptInvitationPageContainerProps> = ({
+  state,
+  middleware,
+  updateState,
+  toast,
+}) => {
   const acceptInvitationPage = useAcceptInvitationPage(state, middleware, updateState, toast);
 
   if (acceptInvitationPage.type === 'render') {
@@ -23,4 +32,5 @@ export const AcceptInvitationPageContainer = (
   }
   toast.error(getErrorMessage(state.errors));
   middleware.redirect(routes.notFound);
+  return null;
 };

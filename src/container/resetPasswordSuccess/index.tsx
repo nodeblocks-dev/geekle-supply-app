@@ -1,8 +1,14 @@
+import React from 'react';
+
 import {ResetPasswordSuccessPage} from '../../components/ResetPasswordSuccess';
 import {AppMiddleware} from '../../types/common';
 import {useResetPasswordSuccessPage} from './hook';
 
-export const ResetPasswordSuccessPageContainer = (middleware: AppMiddleware) => {
+export type ResetPasswordSuccessPageContainerProps = {
+  middleware: AppMiddleware;
+};
+
+export const ResetPasswordSuccessPageContainer: React.FC<ResetPasswordSuccessPageContainerProps> = ({middleware}) => {
   const resetPasswordSuccessPage = useResetPasswordSuccessPage(middleware);
 
   if (resetPasswordSuccessPage.type === 'render') {
@@ -10,4 +16,5 @@ export const ResetPasswordSuccessPageContainer = (middleware: AppMiddleware) => 
   }
 
   middleware.redirect(resetPasswordSuccessPage.url);
+  return null;
 };

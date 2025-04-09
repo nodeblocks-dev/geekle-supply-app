@@ -27,7 +27,7 @@ export const validateName = (value: string): ValidationResult => {
 };
 
 export const validateNumber = (value: string): ValidationResult => {
-  if (!value || !value.trim()) {
+  if (!value || isNaN(Number(value))) {
     return {isValid: false, errorMessage: '数値を入力してください'};
   }
 

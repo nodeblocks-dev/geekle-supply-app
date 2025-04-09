@@ -1,0 +1,82 @@
+.select-with-icons-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.select-with-icons-selected {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--color-border-mid-emphasis);
+  border-radius: 8px;
+  padding: 13px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+  width: 100%;
+  &:hover {
+    background-color: var(--color-surface-secondary);
+  }
+}
+
+
+.select-with-icons-selected.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.select-with-icons-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.select-with-icons-prefix-text {
+  white-space: nowrap;
+  color: var(--color-text-mid-emphasis);
+}
+
+.select-with-icons-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  min-width: 150px;
+  margin-top: 4px;
+  background-color: white;
+  border: 1px solid var(--color-border-mid-emphasis);
+  border-radius: 8px;
+  box-shadow: 0px 8px 10px 0px #0217421F;
+  z-index: 10;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.select-with-icons-dropdown.top {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.select-with-icons-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border-bottom: 1px solid var(--color-border-low-emphasis);
+
+  &:hover {
+    background-color: var(--color-surface-secondary);
+  }
+}
+
+
+.select-with-icons-option.selected {
+  background-color: var(--color-surface-secondary);
+}
+
+

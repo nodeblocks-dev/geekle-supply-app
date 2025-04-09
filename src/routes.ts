@@ -28,3 +28,6 @@ export const routes = {
 export function organizationDemandUrl(id: string) {
   return `${serviceEndpoints.additionalServices.demand}/organization/${id}`;
 }
+export const externalRoutes = {
+  productById: (productId: string) => `${serviceEndpoints.additionalServices.demand}/positions/${productId}`,
+} as const;

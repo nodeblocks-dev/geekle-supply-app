@@ -1,0 +1,33 @@
+.publish-input-date {
+  width: 100%;
+}
+
+.publish-input-date-container {
+  width: 100%;
+
+  input {
+    width: 100%;
+  }
+
+  [name='start_date'] {
+    padding-right: 10px;
+  }
+
+  [name='end_date'] {
+    padding-right: 10px;
+  }
+
+  [name='start_time'] {
+    padding-right: 10px;
+  }
+
+  [name='end_time'] {
+    padding-right: 10px;
+  }
+}
+
+.publish-modal-content {
+  span {
+    white-space: nowrap;
+  }
+}

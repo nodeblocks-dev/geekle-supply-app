@@ -9,27 +9,32 @@ import {
   AcceptInvitationPageContainer,
   HomePageContainer,
   LoginPageContainer,
+  OrdersPageContainer,
   OrganizationSignupCompletePageContainer,
   OrganizationSignupPageContainer,
+  OrganizationUpdatePageContainer,
+  ProductCreatePageContainer,
+  ProductPageContainer,
+  ProductsPageContainer,
+  ProductUpdatePageContainer,
   ResetPasswordRequestPageContainer,
   ResetPasswordSubmitPageContainer,
   ResetPasswordSuccessPageContainer,
   SettingsPageContainer,
+  VerifyEmailSuccessPageContainer,
 } from './container';
 import {OrganizationEditPageContainer} from './container/organizationEdit';
 import {OrganizationShowPageContainer} from './container/organizationShow';
-import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
-import {ProductCreatePageContainer} from './container/productCreate';
-import {ProductsPageContainer} from './container/productsPage';
-import {VerifyEmailSuccessPageContainer} from './container/verifyEmailSuccess';
 import {routes} from './routes';
-import {AppState} from './types/common';
+import {AppMiddleware, AppState, UpdateState} from './types/common';
+import {CustomOrder} from './types/order';
 import type {OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
 import {Footer} from './ui-kit/Footer';
 import {LoadingScreen} from './ui-kit/LoadingScreen';
 import {NavBar} from './ui-kit/NavBar';
+import {WarningModal} from './ui-kit/WarningModal';
 import cx from './utils/cx';
 
 const invertNavBar = [
@@ -39,19 +44,63 @@ const invertNavBar = [
   'user_settings',
   'organization_update',
   'organization_show_supply',
+  'supply_product_update',
+  'user_settings',
 ] as const;
 
-type InvertNavBarReturn = Partial<Record<(typeof invertNavBar)[number], {title: string; onClick: () => void}>>;
+type InvertNavBarReturn = Partial<
+  Record<
+    (typeof invertNavBar)[number],
+    {title: string; onClick: () => void; onModalClose?: () => void; onModalSubmit?: () => void}
+  >
+>;
 
-const invertBackButtonData = (onRedirect: (path: string) => void, state: AppState): InvertNavBarReturn => {
+type InvertBackButtonDataProps = {
+  onRedirect: (path: string) => void;
+  state: AppState;
+  middleware: AppMiddleware;
+  updateState: UpdateState;
+};
+
+const invertBackButtonData = ({
+  onRedirect,
+  state,
+  middleware,
+  updateState,
+}: InvertBackButtonDataProps): InvertNavBarReturn => {
   return {
     supply_product_create: {
       title: '新規求人を作成',
-      onClick: () => onRedirect(routes.products),
+      onClick: () => {
+        middleware.onActionToggleMenu(true);
+      },
+      onModalClose: () => {
+        middleware.onActionToggleMenu(false);
+      },
+      onModalSubmit: () => {
+        onRedirect(routes.products);
+        middleware.onActionToggleMenu(false);
+      },
+    },
+    supply_product_update: {
+      title: state.product?.name || '',
+      onClick: () => {
+        middleware.onActionToggleMenu(true);
+      },
+      onModalClose: () => {
+        middleware.onActionToggleMenu(false);
+      },
+      onModalSubmit: () => {
+        onRedirect(routes.products);
+        middleware.onActionToggleMenu(false);
+      },
     },
     supply_product: {
       title: state.product?.name || '',
-      onClick: () => onRedirect(routes.products),
+      onClick: () => {
+        updateState('products', []);
+        onRedirect(routes.products);
+      },
     },
     user_settings: {
       title: 'アカウント設定',
@@ -75,7 +124,7 @@ const hideNavLinksPaths = [
 
 function App() {
   return (
-    <MatchingAppDomain<unknown, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
+    <MatchingAppDomain<CustomOrder, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
       applicationType={['supply']}
       serviceEndpoints={serviceEndpoints.domain}
       logoutRedirectUrl={routes.login}
@@ -94,39 +143,46 @@ function App() {
 
         switch (state.currentPage) {
           case 'home': {
-            Page = HomePageContainer(middleware);
+            Page = <HomePageContainer middleware={middleware} />;
             break;
           }
           case 'login': {
-            Page = LoginPageContainer(state, middleware);
+            Page = <LoginPageContainer state={state} middleware={middleware} />;
             break;
           }
           case 'organization_signup': {
-            Page = OrganizationSignupPageContainer(middleware, toast);
+            Page = <OrganizationSignupPageContainer middleware={middleware} toast={toast} />;
             break;
           }
           case 'organization_signup_complete': {
-            Page = OrganizationSignupCompletePageContainer();
+            Page = <OrganizationSignupCompletePageContainer />;
             break;
           }
           case 'reset_password_request': {
-            Page = ResetPasswordRequestPageContainer(state, middleware, toast);
+            Page = <ResetPasswordRequestPageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_submit': {
-            Page = ResetPasswordSubmitPageContainer(state, middleware, toast);
+            Page = <ResetPasswordSubmitPageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_success': {
-            Page = ResetPasswordSuccessPageContainer(middleware);
+            Page = <ResetPasswordSuccessPageContainer middleware={middleware} />;
             break;
           }
           case 'accept_invitation': {
-            Page = AcceptInvitationPageContainer(state, middleware, updateState, toast);
+            Page = (
+              <AcceptInvitationPageContainer
+                state={state}
+                middleware={middleware}
+                updateState={updateState}
+                toast={toast}
+              />
+            );
             break;
           }
           case 'organization_registration': {
-            Page = OrganizationUpdatePageContainer(state, middleware, toast);
+            Page = <OrganizationUpdatePageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'organization_update': {
@@ -138,19 +194,35 @@ function App() {
             break;
           }
           case 'user_settings': {
-            Page = SettingsPageContainer(state, middleware, toast);
+            Page = <SettingsPageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'supply_products_list': {
-            Page = ProductsPageContainer(state, middleware);
+            Page = (
+              <ProductsPageContainer state={state} middleware={middleware} updateState={updateState} toast={toast} />
+            );
             break;
           }
           case 'supply_product_create': {
-            Page = ProductCreatePageContainer(state, middleware, toast);
+            Page = <ProductCreatePageContainer state={state} middleware={middleware} toast={toast} />;
+            break;
+          }
+          case 'supply_product': {
+            Page = (
+              <ProductPageContainer state={state} middleware={middleware} updateState={updateState} toast={toast} />
+            );
+            break;
+          }
+          case 'supply_product_update': {
+            Page = <ProductUpdatePageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'verify_email_success': {
-            Page = VerifyEmailSuccessPageContainer(toast);
+            Page = <VerifyEmailSuccessPageContainer toast={toast} />;
+            break;
+          }
+          case 'orders': {
+            Page = <OrdersPageContainer state={state} middleware={middleware} />;
             break;
           }
           default:
@@ -159,9 +231,10 @@ function App() {
         }
 
         const isLoggedIn = middleware.isLoggedIn();
-        const invertData = invertBackButtonData(middleware.redirect, state)[
+        const invertData = invertBackButtonData({onRedirect: middleware.redirect, state, middleware, updateState})[
           state.currentPage as (typeof invertNavBar)[number]
         ];
+
         const backButton =
           invertNavBar.includes(state.currentPage as (typeof invertNavBar)[number]) && invertData
             ? {
@@ -210,6 +283,9 @@ function App() {
             >
               {state.isLoading || (state.currentPage === 'launch_screen' && <LoadingScreen />)}
               {Page}
+              {backButton?.onModalClose && backButton?.onModalSubmit && state.isMenuOpen && (
+                <WarningModal onClose={backButton?.onModalClose} onSubmit={backButton?.onModalSubmit} />
+              )}
             </main>
             <Footer />
           </React.Fragment>

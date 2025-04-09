@@ -1,3 +1,7 @@
+import NoImage from '../assets/no_image.png';
+
+export const NoImageUrl = NoImage;
+
 export const errorMessages = {
   COMMON_ERROR: 'エラーが発生しました',
   ERROR_CREATING_INVITATION: 'メールアドレスはすでに存在します',
@@ -27,10 +31,19 @@ export const successMessages = {
   PASSWORD_RESET_REQUESTED: '再設定用のURLを記載したメールを送信しました',
   VERIFY_EMAIL_SUCCESS: 'メールアドレスの変更が完了しました。',
   PRODUCT_CREATED: '求人の保存が完了しました。',
+  PRODUCT_UPDATED: '変更内容を保存しました。',
+  IMAGE_UPLOADED: '画像の追加が完了しました。',
+  IMAGE_DELETED: '画像の削除が完了しました。',
+  PRODUCT_ARCHIVED: '求人をアーカイブしました。',
+  PRODUCT_UNARCHIVED: '求人を復元しました。',
+  PRODUCT_SCHEDULED: '公開期間の設定が完了しました',
+  PRODUCT_PRIVATE: '求人を非公開にしました。',
+  PRODUCT_PUBLIC: '求人の公開日時の設定が完了しました。',
 };
 
 export const customMessages = {
   NO_PRODUCTS: '求人はまだ登録されていません',
+  NO_ORDERS: '応募はまだありません',
 };
 
 export const pageSize = {

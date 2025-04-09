@@ -1,21 +1,30 @@
-import {ProductCreate} from '../../components/ProductCreate';
+import React from 'react';
+
+import {ManageProduct} from '../../components/ManageProduct';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useProductCreatePage} from './hook';
 
-export const ProductCreatePageContainer = (state: AppState, middleware: AppMiddleware, toast: Toast) => {
+export type ProductCreatePageContainerProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  toast: Toast;
+};
+
+export const ProductCreatePageContainer: React.FC<ProductCreatePageContainerProps> = ({state, middleware, toast}) => {
   const createProductPage = useProductCreatePage(state, middleware, toast);
 
   if (createProductPage.type === 'render') {
     return (
-      <ProductCreate
+      <ManageProduct
         categories={createProductPage.data.categories}
         attributes={createProductPage.data.attributes}
-        onCreate={createProductPage.data.onCreate}
+        onSubmit={createProductPage.data.onCreate}
         onUploadAttachment={createProductPage.data.onUploadAttachment}
         onDeleteAttachment={createProductPage.data.onDeleteAttachment}
       />
     );
   }
   middleware.redirect(routes.notFound);
+  return null;
 };

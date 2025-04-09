@@ -1,8 +1,14 @@
+import React from 'react';
+
 import {HomePage} from '../../components/Home';
 import {AppMiddleware} from '../../types/common';
 import {useHomePage} from './hook';
 
-export const HomePageContainer = (middleware: AppMiddleware) => {
+export type HomePageContainerProps = {
+  middleware: AppMiddleware;
+};
+
+export const HomePageContainer: React.FC<HomePageContainerProps> = ({middleware}) => {
   const homePage = useHomePage(middleware);
 
   if (homePage.type === 'render') {
@@ -10,4 +16,5 @@ export const HomePageContainer = (middleware: AppMiddleware) => {
   }
 
   middleware.redirect(homePage.url);
+  return null;
 };

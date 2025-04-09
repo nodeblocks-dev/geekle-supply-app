@@ -1,8 +1,15 @@
+import React from 'react';
+
 import {SigninPage} from '../../components/Signin';
 import {AppMiddleware, AppState} from '../../types/common';
 import {useLoginPage} from './hook';
 
-export const LoginPageContainer = (state: AppState, middleware: AppMiddleware) => {
+export type LoginPageContainerProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+};
+
+export const LoginPageContainer: React.FC<LoginPageContainerProps> = ({state, middleware}) => {
   const loginPage = useLoginPage(state, middleware);
 
   if (loginPage.type === 'render') {
@@ -12,4 +19,5 @@ export const LoginPageContainer = (state: AppState, middleware: AppMiddleware) =
   }
 
   middleware.redirect(loginPage.url);
+  return null;
 };

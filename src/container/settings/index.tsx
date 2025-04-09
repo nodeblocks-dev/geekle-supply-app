@@ -1,9 +1,17 @@
+import React from 'react';
+
 import {SettingsPage} from '../../components/Settings';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 import {useSettingsPage} from './hook';
 
-export const SettingsPageContainer = (state: AppState, middleware: AppMiddleware, toast: Toast) => {
+export type SettingsPageContainerProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  toast: Toast;
+};
+
+export const SettingsPageContainer: React.FC<SettingsPageContainerProps> = ({state, middleware, toast}) => {
   const settingsPage = useSettingsPage(state, middleware, toast);
 
   if (settingsPage.type === 'render') {
@@ -23,4 +31,5 @@ export const SettingsPageContainer = (state: AppState, middleware: AppMiddleware
   }
 
   middleware.redirect(settingsPage.url);
+  return null;
 };

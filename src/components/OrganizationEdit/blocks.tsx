@@ -1,0 +1,107 @@
+import {
+  InputDate,
+  InputDateProps,
+  InputText,
+  InputTextProps,
+  Select,
+  SelectProps,
+  Typography,
+} from '@basaldev/blocks-frontend-framework';
+
+type FileProps = {
+  onChange: (file: File[]) => void;
+};
+export function IconImage(props: {fieldOptions: FileProps}) {
+  function onChange(e: React.ChangeEvent<HTMLInputElement>) {
+    props.fieldOptions.onChange(Array.from(e.target.files || []));
+  }
+  return <input type="file" accept="image/*" onChange={onChange} />;
+}
+export function LogoImage(props: {fieldOptions: FileProps}) {
+  function onChange(e: React.ChangeEvent<HTMLInputElement>) {
+    props.fieldOptions.onChange(Array.from(e.target.files || []));
+  }
+  return <input type="file" accept="image/*" onChange={onChange} />;
+}
+
+export function CompanyName(props: {fieldOptions: InputTextProps}) {
+  return (
+    <div className="company-name-block">
+      <Typography weight="bold" size="L" type="heading">
+        会社名
+      </Typography>
+      <Typography>{props.fieldOptions.defaultValue}</Typography>
+    </div>
+  );
+}
+
+export function IndustryCategory(props: {fieldOptions: SelectProps}) {
+  return <Select {...props.fieldOptions} />;
+}
+
+export function Industry(props: {fieldOptions: SelectProps}) {
+  return <Select {...props.fieldOptions} />;
+}
+export function HomePageUrl(props: {fieldOptions: InputTextProps}) {
+  return <InputText {...props.fieldOptions} />;
+}
+export function CustomDescription(props: {fieldOptions: InputTextProps}) {
+  return <InputText {...props.fieldOptions} inputType="multiline" />;
+}
+
+export function CustomSummary(props: {fieldOptions: InputTextProps}) {
+  return <InputText {...props.fieldOptions} inputType="multiline" />;
+}
+
+export function EstablishmentDate(props: {fieldOptions: InputDateProps}) {
+  return (
+    <InputDate
+      {...props.fieldOptions}
+      datePicker="manual"
+      maxDate={new Date().toISOString().split('T')[0]}
+      showTodayButton={false}
+    />
+  );
+}
+
+export function RepresentativePersonName(props: {fieldOptions: InputTextProps}) {
+  return <InputText {...props.fieldOptions} />;
+}
+
+type ICompanyInformation = {
+  PostCode: InputTextProps;
+  Prefecture: SelectProps;
+  City: InputTextProps;
+  TownAddress: InputTextProps;
+  RepresentativeContact: InputTextProps;
+  CompanyCapital: SelectProps;
+  CompanySize: SelectProps;
+};
+
+export const CompanyInformation = ({
+  fieldOptions: {PostCode, Prefecture, City, TownAddress, RepresentativeContact, CompanyCapital, CompanySize},
+}: {
+  fieldOptions: ICompanyInformation;
+}) => {
+  return (
+    <div className="company-information-block">
+      <Typography weight="bold" size="L" type="heading">
+        本社所在地
+      </Typography>
+
+      <InputText {...PostCode} />
+
+      <Select {...Prefecture} />
+
+      <InputText {...City} />
+
+      <InputText {...TownAddress} />
+
+      <InputText {...RepresentativeContact} />
+
+      <Select {...CompanyCapital} />
+
+      <Select {...CompanySize} />
+    </div>
+  );
+};

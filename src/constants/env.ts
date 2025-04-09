@@ -14,3 +14,6 @@ export const serviceEndpoints = {
     demand: 'https://geekle-demand-app-u4q6fb7vaq-an.a.run.app',
   },
 };
+
+export const STRIPE_PORTAL_URL =
+  import.meta.env.VITE_STRIPE_PORTAL_URL || 'https://billing.stripe.com/p/login/test_aEU5kI8oadZCdm83cc';

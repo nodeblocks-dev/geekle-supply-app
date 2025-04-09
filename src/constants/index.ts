@@ -43,6 +43,7 @@ export const successMessages = {
 
 export const customMessages = {
   NO_PRODUCTS: '求人はまだ登録されていません',
+  NO_ORDERS: '応募はまだありません',
 };
 
 export const pageSize = {

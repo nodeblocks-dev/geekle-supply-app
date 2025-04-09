@@ -17,7 +17,7 @@ export const AsideBar = ({isMenuOpen, onMenuOpen}: AsideBarProps) => {
           <span className="material-symbols-outlined">person</span>
           <span className="nbb-hidden-when-closed">求人</span>
         </a>
-        <a className="side-navigation-item" href={routes.products}>
+        <a className="side-navigation-item" href={routes.applications}>
           <span className="material-symbols-outlined">front_hand</span>
           <span className="nbb-hidden-when-closed">応募</span>
         </a>

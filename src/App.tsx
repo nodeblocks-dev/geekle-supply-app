@@ -9,21 +9,23 @@ import {
   AcceptInvitationPageContainer,
   HomePageContainer,
   LoginPageContainer,
+  OrdersPageContainer,
   OrganizationSignupCompletePageContainer,
   OrganizationSignupPageContainer,
+  OrganizationUpdatePageContainer,
+  ProductCreatePageContainer,
+  ProductPageContainer,
+  ProductsPageContainer,
+  ProductUpdatePageContainer,
   ResetPasswordRequestPageContainer,
   ResetPasswordSubmitPageContainer,
   ResetPasswordSuccessPageContainer,
   SettingsPageContainer,
+  VerifyEmailSuccessPageContainer,
 } from './container';
-import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
-import {ProductCreatePageContainer} from './container/productCreate';
-import {ProductPageContainer} from './container/productPage';
-import {ProductsPageContainer} from './container/productsPage';
-import {ProductUpdatePageContainer} from './container/productUpdate';
-import {VerifyEmailSuccessPageContainer} from './container/verifyEmailSuccess';
 import {routes} from './routes';
 import {AppMiddleware, AppState, UpdateState} from './types/common';
+import {CustomOrder} from './types/order';
 import type {OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
@@ -113,7 +115,7 @@ const hideNavLinksPaths = [
 
 function App() {
   return (
-    <MatchingAppDomain<unknown, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
+    <MatchingAppDomain<CustomOrder, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
       applicationType={['supply']}
       serviceEndpoints={serviceEndpoints.domain}
       logoutRedirectUrl={routes.login}
@@ -202,6 +204,10 @@ function App() {
             Page = <VerifyEmailSuccessPageContainer toast={toast} />;
             break;
           }
+          case 'orders': {
+            Page = <OrdersPageContainer state={state} middleware={middleware} />;
+            break;
+          }
           default:
             Page = <ErrorPage />;
             break;
@@ -211,6 +217,7 @@ function App() {
         const invertData = invertBackButtonData({onRedirect: middleware.redirect, state, middleware, updateState})[
           state.currentPage as (typeof invertNavBar)[number]
         ];
+
         const backButton =
           invertNavBar.includes(state.currentPage as (typeof invertNavBar)[number]) && invertData
             ? {

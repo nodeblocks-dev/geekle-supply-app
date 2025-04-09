@@ -11,12 +11,10 @@ export type PaymentPageContainerProps = {
 export const PaymentPageContainer: React.FC<PaymentPageContainerProps> = ({state}) => {
   const paymentPage = usePaymentPage(state);
 
-  if (paymentPage.type === 'render') {
-    if (paymentPage.data.isLoading) {
-      return <LoadingScreen />;
-    } else {
-      return <PaymentRequired {...paymentPage.data} />;
-    }
+  if (paymentPage.data.isLoading) {
+    return <LoadingScreen />;
+  } else {
+    return <PaymentRequired {...paymentPage.data} />;
   }
 
   return null;

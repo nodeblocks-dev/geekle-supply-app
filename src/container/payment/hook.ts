@@ -1,19 +1,10 @@
 import {AppState} from '../../types/common';
 import {PaymentDashboardData} from '../../types/organization';
-import {PageResult} from '../types';
+import {ResultRender} from '../types';
 import {PaymentPageResultData} from './types';
 
-export const usePaymentPage = (state: AppState): PageResult<PaymentPageResultData> => {
+export const usePaymentPage = (state: AppState): ResultRender<PaymentPageResultData> => {
   const paymentDashboardData = state.paymentDashboardUrl as unknown as PaymentDashboardData;
-
-  if (!paymentDashboardData) {
-    return {
-      type: 'render',
-      data: {
-        isLoading: true,
-      },
-    };
-  }
 
   return {
     type: 'render',

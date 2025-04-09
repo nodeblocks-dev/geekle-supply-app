@@ -1,0 +1,56 @@
+.nbb-create-organization {
+    background-color: var(--color-surface-primary);
+    border-radius: 12px;
+    margin-top: 32px;
+    margin-bottom: 32px;
+    padding: 48px 40px;
+
+    max-width: 720px;
+    width: 100%;
+
+    .container-title {
+        text-align: center;
+    }
+
+    .container-description {
+        text-align: center;
+    }
+
+    .nbb-create-organization-form {
+        > :nth-child(1) > :nth-child(2) {
+            flex-direction: column;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .MuiInput-root {
+            width: 100%;
+        }
+
+        input {
+            width: 100%;
+            padding-right: 10px;
+        }
+
+        textarea::placeholder {
+            color: var(--color-text-placeholder);
+        }
+    }
+}
+.company-name-block {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface-secondary);
+    padding: 16px;
+    border-radius: 8px;
+    gap: 8px;
+}
+.company-information-block {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.company-information-block label{
+    font-weight: 300;
+
+}

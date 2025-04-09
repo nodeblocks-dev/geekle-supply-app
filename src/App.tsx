@@ -16,6 +16,7 @@ import {
   ResetPasswordSuccessPageContainer,
   SettingsPageContainer,
 } from './container';
+import {OrganizationEditPageContainer} from './container/organizationEdit';
 import {OrganizationShowPageContainer} from './container/organizationShow';
 import {OrganizationUpdatePageContainer} from './container/organizationUpdate';
 import {ProductCreatePageContainer} from './container/productCreate';
@@ -31,7 +32,14 @@ import {LoadingScreen} from './ui-kit/LoadingScreen';
 import {NavBar} from './ui-kit/NavBar';
 import cx from './utils/cx';
 
-const invertNavBar = ['home', 'supply_product_create', 'supply_product', 'user_settings'] as const;
+const invertNavBar = [
+  'home',
+  'supply_product_create',
+  'supply_product',
+  'user_settings',
+  'organization_update',
+  'organization_show_supply',
+] as const;
 
 type InvertNavBarReturn = Partial<Record<(typeof invertNavBar)[number], {title: string; onClick: () => void}>>;
 
@@ -47,6 +55,10 @@ const invertBackButtonData = (onRedirect: (path: string) => void, state: AppStat
     },
     user_settings: {
       title: 'アカウント設定',
+      onClick: () => onRedirect(routes.home),
+    },
+    organization_update: {
+      title: '会社情報を編集',
       onClick: () => onRedirect(routes.home),
     },
   };
@@ -115,6 +127,10 @@ function App() {
           }
           case 'organization_registration': {
             Page = OrganizationUpdatePageContainer(state, middleware, toast);
+            break;
+          }
+          case 'organization_update': {
+            Page = OrganizationEditPageContainer(state, middleware, toast);
             break;
           }
           case 'organization_show_supply': {

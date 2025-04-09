@@ -25,7 +25,7 @@ export const AsideBar = ({isMenuOpen, onMenuOpen}: AsideBarProps) => {
           <span className="material-symbols-outlined">mail</span>
           <span className="nbb-hidden-when-closed">メッセージ</span>
         </a>
-        <a className="side-navigation-item" target="_blank" href={routes.myOrganization}>
+        <a className="side-navigation-item" href={routes.myOrganization}>
           <span className="material-symbols-outlined">maps_home_work</span>
           <span className="nbb-hidden-when-closed">会社情報</span>
         </a>

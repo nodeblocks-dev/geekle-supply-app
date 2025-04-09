@@ -30,7 +30,7 @@ export const formatDateWithKangi = (dateString?: string): string => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
-  return `応募日 : ${year}年${month}月${day}日`;
+  return `${year}年${month}月${day}日`;
 };
 
 export const isTheSameDay = (date1: string, date2: string): boolean => {

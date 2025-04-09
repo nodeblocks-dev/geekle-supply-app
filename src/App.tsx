@@ -23,6 +23,8 @@ import {
   SettingsPageContainer,
   VerifyEmailSuccessPageContainer,
 } from './container';
+import {OrganizationEditPageContainer} from './container/organizationEdit';
+import {OrganizationShowPageContainer} from './container/organizationShow';
 import {routes} from './routes';
 import {AppMiddleware, AppState, UpdateState} from './types/common';
 import {CustomOrder} from './types/order';
@@ -39,6 +41,9 @@ const invertNavBar = [
   'home',
   'supply_product_create',
   'supply_product',
+  'user_settings',
+  'organization_update',
+  'organization_show_supply',
   'supply_product_update',
   'user_settings',
 ] as const;
@@ -99,6 +104,10 @@ const invertBackButtonData = ({
     },
     user_settings: {
       title: 'アカウント設定',
+      onClick: () => onRedirect(routes.home),
+    },
+    organization_update: {
+      title: '会社情報を編集',
       onClick: () => onRedirect(routes.home),
     },
   };
@@ -174,6 +183,14 @@ function App() {
           }
           case 'organization_registration': {
             Page = <OrganizationUpdatePageContainer state={state} middleware={middleware} toast={toast} />;
+            break;
+          }
+          case 'organization_update': {
+            Page = OrganizationEditPageContainer(state, middleware, toast);
+            break;
+          }
+          case 'organization_show_supply': {
+            Page = OrganizationShowPageContainer(state, middleware);
             break;
           }
           case 'user_settings': {

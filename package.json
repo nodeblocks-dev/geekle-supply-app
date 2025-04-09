@@ -20,7 +20,7 @@
     "@nodeblocks/frontend-faq-block": "latest",
     "@nodeblocks/frontend-footer-block": "latest",
     "@nodeblocks/frontend-hero-block": "latest",
-    "@nodeblocks/frontend-how-to-use-block": "latest",
+    "@nodeblocks/frontend-how-to-use-block": "0.0.4",
     "@nodeblocks/frontend-list-organization-block": "latest",
     "@nodeblocks/frontend-list-products-block": "file:../../nodeblocks-frontend-blocks/packages/list-products",
     "@nodeblocks/frontend-list-users-block": "latest",

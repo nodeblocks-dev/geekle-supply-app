@@ -203,3 +203,25 @@ export const validatePassword = (value: string, repeatPassword?: string): Valida
 
   return {isValid: true};
 };
+
+export const validateDescription = (value: string): ValidationResult => {
+  if (!value || !value.trim()) {
+    return {isValid: false, errorMessage: '説明を入力してください'};
+  }
+
+  return {isValid: true};
+};
+export const validateSummary = (value: string): ValidationResult => {
+  if (!value || !value.trim()) {
+    return {isValid: false, errorMessage: '概要を入力してください'};
+  }
+
+  return {isValid: true};
+};
+export const validateDate = (value: string): ValidationResult => {
+  if (!value || !value.trim()) {
+    return {isValid: false, errorMessage: '日付を入力してください'};
+  }
+
+  return {isValid: true};
+};

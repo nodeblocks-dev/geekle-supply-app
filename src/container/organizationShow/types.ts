@@ -6,9 +6,5 @@ export type OrganizationShowResultData = {
   isMenuOpen: boolean;
   onMenuOpen: (isOpen: boolean) => void;
   onEditOrganization: () => void;
-  info: {
-    key: string;
-    value: string;
-  }[];
   organization?: CustomOrganization;
 };

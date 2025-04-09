@@ -10,18 +10,6 @@ export const useOrganizationUpdatePage = (
   middleware: AppMiddleware,
   toast: Toast,
 ): PageResult<OrganizationUpdatePageResultData> => {
-  if (state.currentPage === 'launch_screen') {
-    return {
-      type: 'render',
-      data: {
-        organization: {},
-        onUpdate: async () => false,
-        onUploadAttachment: async () => ({url: '', id: ''}),
-        onDeleteAttachment: async () => false,
-        onRedirect: () => middleware.redirect(routes.products),
-      },
-    };
-  }
   if (!state.sessionState?.tenantId) {
     return {
       type: 'redirect',

@@ -130,7 +130,6 @@ function App() {
       logoutRedirectUrl={routes.login}
       notLoggedInRedirect={routes.login}
       loggedInRedirectUrl={routes.products}
-      needsPaymentSetupRedirect={routes.settingsPayment}
       sessionType="local_storage"
       pageSize={pageSize}
     >

@@ -168,7 +168,7 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
           },
           CompanyName: {
             name: 'name',
-            label: '会社名*',
+            label: '会社名',
             isRequired: true,
             placeholder: '会社名を入力',
             onChange: validateHandler('name', validatorMap.name),

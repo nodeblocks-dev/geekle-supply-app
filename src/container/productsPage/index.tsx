@@ -6,7 +6,6 @@ import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {ManagePublishModal} from '../../ui-kit/ManagePublishModal';
 import {useProductsPage} from './hook';
 
-// Convert to a proper React component with props
 type ProductsPageContainerProps = {
   state: AppState;
   middleware: AppMiddleware;

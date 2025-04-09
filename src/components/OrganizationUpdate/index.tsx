@@ -190,7 +190,6 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
               IndustryCategory: IndustryCategory,
               Industry: Industry,
             },
-            // I removed all the other fields in the form
             blockOrder: ['CustomDescription', 'CustomSummary', 'EstablishmentDate', 'IndustryCategory', 'Industry'],
             fieldOptions,
             fieldOrder,

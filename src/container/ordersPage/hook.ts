@@ -8,7 +8,7 @@ import {OrdersPageResultData} from './types';
 export const useOrdersPage = (state: AppState, middleware: AppMiddleware): ResultRender<OrdersPageResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
   const page = searchParams.get('page') ? Number(searchParams.get('page')) : 1;
-  const tab = (searchParams.get('tab') as OrdersListTabs) || 'pending';
+  const tab = (searchParams.get('tab') as OrdersListTabs) || 'unread';
 
   const onTabChange = (tab: string) => {
     middleware.redirect(`${routes.applications}?tab=${tab}`);

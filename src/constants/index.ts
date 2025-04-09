@@ -39,6 +39,7 @@ export const successMessages = {
   PRODUCT_SCHEDULED: '公開期間の設定が完了しました',
   PRODUCT_PRIVATE: '求人を非公開にしました。',
   PRODUCT_PUBLIC: '求人の公開日時の設定が完了しました。',
+  PAYMENT_COMPLETE: 'クレジットカードの登録が完了しました。',
 };
 
 export const customMessages = {

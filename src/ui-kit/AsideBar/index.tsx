@@ -2,6 +2,7 @@ import './styles.css';
 
 import {SideNavigation} from '@nodeblocks/frontend-side-navigation-block';
 
+import {STRIPE_PORTAL_URL} from '../../constants/env';
 import {routes} from '../../routes';
 
 export type AsideBarProps = {
@@ -29,7 +30,7 @@ export const AsideBar = ({isMenuOpen, onMenuOpen}: AsideBarProps) => {
           <span className="material-symbols-outlined">maps_home_work</span>
           <span className="nbb-hidden-when-closed">会社情報</span>
         </a>
-        <a className="side-navigation-item" href={routes.products}>
+        <a className="side-navigation-item" href={STRIPE_PORTAL_URL}>
           <span className="material-symbols-outlined">payments</span>
           <span className="nbb-hidden-when-closed">請求・支払い管理</span>
         </a>

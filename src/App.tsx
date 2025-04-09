@@ -25,6 +25,7 @@ import {
 } from './container';
 import {OrganizationEditPageContainer} from './container/organizationEdit';
 import {OrganizationShowPageContainer} from './container/organizationShow';
+import {PaymentPageContainer} from './container/payment';
 import {routes} from './routes';
 import {AppMiddleware, AppState, UpdateState} from './types/common';
 import {CustomOrder} from './types/order';
@@ -112,7 +113,6 @@ const invertBackButtonData = ({
     },
   };
 };
-
 const hideNavLinksPaths = [
   'login',
   'organization_signup',
@@ -130,6 +130,7 @@ function App() {
       logoutRedirectUrl={routes.login}
       notLoggedInRedirect={routes.login}
       loggedInRedirectUrl={routes.products}
+      needsPaymentSetupRedirect={routes.payment}
       sessionType="local_storage"
       pageSize={pageSize}
     >
@@ -195,6 +196,10 @@ function App() {
           }
           case 'user_settings': {
             Page = <SettingsPageContainer state={state} middleware={middleware} toast={toast} />;
+            break;
+          }
+          case 'settings_payment': {
+            Page = <PaymentPageContainer state={state} />;
             break;
           }
           case 'supply_products_list': {

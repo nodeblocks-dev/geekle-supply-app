@@ -109,7 +109,16 @@ const invertBackButtonData = ({
     },
     organization_update: {
       title: '会社情報を編集',
-      onClick: () => onRedirect(routes.home),
+      onClick: () => {
+        middleware.onActionToggleMenu(true);
+      },
+      onModalClose: () => {
+        middleware.onActionToggleMenu(false);
+      },
+      onModalSubmit: () => {
+        onRedirect(routes.myOrganization);
+        middleware.onActionToggleMenu(false);
+      },
     },
   };
 };

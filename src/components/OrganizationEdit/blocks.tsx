@@ -1,4 +1,5 @@
 import {
+  Button,
   InputDate,
   InputDateProps,
   InputText,
@@ -7,21 +8,41 @@ import {
   SelectProps,
   Typography,
 } from '@basaldev/blocks-frontend-framework';
-
+import {useRef} from 'react';
 type FileProps = {
+  label: string;
+  url: string;
   onChange: (file: File[]) => void;
+  buttonLabel: string;
+  size?: 'small' | 'large';
 };
-export function IconImage(props: {fieldOptions: FileProps}) {
+export function Image(props: {fieldOptions: FileProps}) {
+  const ref = useRef<HTMLInputElement>(null);
+
   function onChange(e: React.ChangeEvent<HTMLInputElement>) {
     props.fieldOptions.onChange(Array.from(e.target.files || []));
   }
-  return <input type="file" accept="image/*" onChange={onChange} />;
-}
-export function LogoImage(props: {fieldOptions: FileProps}) {
-  function onChange(e: React.ChangeEvent<HTMLInputElement>) {
-    props.fieldOptions.onChange(Array.from(e.target.files || []));
-  }
-  return <input type="file" accept="image/*" onChange={onChange} />;
+
+  const handleClick = () => {
+    ref.current?.click();
+  };
+
+  return (
+    <div className="image-block-container">
+      <div className="image-info">
+        <Typography>{props.fieldOptions.label || 'Label'}</Typography>
+        {props.fieldOptions.url ? (
+          <img src={props.fieldOptions.url} className={props.fieldOptions.size} alt="icon" />
+        ) : (
+          <Typography>未登録</Typography>
+        )}
+      </div>
+      <input ref={ref} hidden type="file" accept="image/*" onChange={onChange} />
+      <Button size="XS" onClick={handleClick}>
+        {props.fieldOptions.buttonLabel || 'Button'}
+      </Button>
+    </div>
+  );
 }
 
 export function CompanyName(props: {fieldOptions: InputTextProps}) {

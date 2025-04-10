@@ -44,3 +44,5 @@ export enum AuditStatus {
 }
 
 export type CustomOrganization = api.OrganizationResponse<OrganizationCustomFields>;
+
+export type UpdateOrganizationInput = api.UpdateOrganizationInput<OrganizationCustomFields>;

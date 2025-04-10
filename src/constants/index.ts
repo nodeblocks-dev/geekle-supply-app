@@ -1,5 +1,8 @@
 import NoImage from '../assets/no_image.png';
 
+export const MAX_IMAGE_SIZE_BASE64 = 70;
+export const MIN_IMAGE_WIDTH = 80;
+
 export const NoImageUrl = NoImage;
 
 export const errorMessages = {
@@ -15,6 +18,8 @@ export const errorMessages = {
   ERROR_EMAIL_CHANGE: 'メールアドレスの変更に失敗しました',
   ERROR_NAME_CHANGE: 'プロフィール名の変更に失敗しました',
   ALREADY_EXISTS: `メールアドレスはすでに存在します。`,
+  FILE_SIZE_TOO_LARGE: 'ファイルサイズが大きすぎます',
+  FILE_WIDTH_HEIGHT_TOO_SMALL: `画像サイズが小さすぎます\n（横幅${MIN_IMAGE_WIDTH}px以上が必要です）`,
 };
 
 export const successMessages = {
@@ -40,6 +45,7 @@ export const successMessages = {
   PRODUCT_PRIVATE: '求人を非公開にしました。',
   PRODUCT_PUBLIC: '求人の公開日時の設定が完了しました。',
   PAYMENT_COMPLETE: 'クレジットカードの登録が完了しました。',
+  ORGANIZATION_UPDATED: '会社情報を保存しました。',
 };
 
 export const customMessages = {

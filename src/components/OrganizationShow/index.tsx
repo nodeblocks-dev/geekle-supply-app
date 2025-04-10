@@ -106,7 +106,7 @@ export const OrganizationShowPage = ({
                 ...defaultBlocks,
                 header: headerBlock,
                 logo: <OrganizationLogoBlock logoUri={organization.logoImageUri} />,
-                name: <OrganizationNameBlock name={organization.name} iconUri={organization.logoImageUri} />,
+                name: <OrganizationNameBlock name={organization.name} iconUri={organization.iconImageUri} />,
                 corporateInformation,
               },
               blockOrder,

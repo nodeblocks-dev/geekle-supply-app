@@ -31,10 +31,7 @@ export const useOrdersPage = (state: AppState, middleware: AppMiddleware): Resul
       pagination: {
         currentPage: page,
         totalPages: getTotalPages(state.pagination?.products?.total || 0, state.pageSize?.productsList || 0),
-        onPageChange: (page: number) => {
-          console.log('page', page);
-          middleware.redirect(`${routes.applications}?page=${page}&tab=${tab}`);
-        },
+        onPageChange: (page: number) => middleware.redirect(`${routes.applications}?page=${page}&tab=${tab}`),
       },
     },
   };

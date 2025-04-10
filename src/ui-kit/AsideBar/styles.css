@@ -1,11 +1,14 @@
-.shrink-icon {
-    span {
-     margin-left: 15px;
-    }
- }
-
  .nbb-side-navigation {
     z-index: 9 !important;
+    overflow: hidden;
+
+    button {
+        padding: 16px;
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        padding-left: 24px;
+     }
  }
  
  .nbb-side-navigation > .element-container {
@@ -23,6 +26,9 @@
              font-size: 22px;
              font-weight: 400;
              color: var(--color-text-mid-emphasis);
+            padding-left: 8px;
          }
+
+         
      }
  }

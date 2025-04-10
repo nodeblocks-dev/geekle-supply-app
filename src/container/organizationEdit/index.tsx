@@ -7,11 +7,19 @@ export const OrganizationEditPageContainer = (state: AppState, middleware: AppMi
   const organizationUpdatePage = useOrganizationUpdatePage(state, middleware, toast);
 
   if (organizationUpdatePage.type === 'render') {
-    if (!organizationUpdatePage.data.organization.id) {
+    const organization = organizationUpdatePage.data.organization;
+    if (!organization?.id) {
       return <LoadingScreen />;
     }
 
-    return <OrganizationEditPage {...organizationUpdatePage.data} />;
+    return (
+      <OrganizationEditPage
+        organization={organization}
+        onRedirect={organizationUpdatePage.data.onRedirect}
+        onUpdate={organizationUpdatePage.data.onUpdate}
+        onCreateFile={organizationUpdatePage.data.onCreateFile}
+      />
+    );
   }
 
   middleware.redirect(organizationUpdatePage.url);

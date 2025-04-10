@@ -1,6 +1,6 @@
 import './styles.css';
 
-import {Icon, Typography} from '@basaldev/blocks-frontend-framework';
+import {Typography} from '@basaldev/blocks-frontend-framework';
 import {CreateOrganization} from '@nodeblocks/frontend-create-organization-block';
 import React, {useState} from 'react';
 
@@ -11,7 +11,7 @@ import {
   industryCategoryOptions,
   prefecturesOptions,
 } from '../../constants';
-import {OrganizationUpdatePageResultData} from '../../container/organizationEdit/types';
+import {CustomOrganization, UpdateOrganizationInput} from '../../types/organization';
 import {
   validateAddress,
   validateDate,
@@ -31,10 +31,9 @@ import {
   CustomSummary,
   EstablishmentDate,
   HomePageUrl,
-  IconImage,
+  Image,
   Industry,
   IndustryCategory,
-  LogoImage,
   RepresentativePersonName,
 } from './blocks';
 
@@ -54,7 +53,7 @@ export type keys =
   | 'size'
   | 'url';
 
-const validatorMap: Record<keys, (data: never) => ValidationResult> = {
+const validatorMap: Record<keys, (data: string) => ValidationResult> = {
   description: validateDescription,
   organization_summary: validateSummary,
   industry_category: validateSelectedOption,
@@ -71,22 +70,50 @@ const validatorMap: Record<keys, (data: never) => ValidationResult> = {
   url: validateUrl,
 };
 
-export const OrganizationEditPage = ({
-  organization,
-  onUploadAttachment,
-  onDeleteAttachment,
-  onUpdate,
-}: OrganizationUpdatePageResultData) => {
+export type OrganizationEditPageProps = {
+  organization: CustomOrganization;
+  onUpdate: (data: UpdateOrganizationInput['payload']) => Promise<boolean>;
+  onCreateFile: (
+    file: File,
+    type: 'iconImage' | 'logoImage',
+  ) => Promise<{file: File; localUrl: string; base64: string} | undefined>;
+  onRedirect: () => void;
+};
+
+type Files = {
+  logoImage: {
+    file: File | null;
+    base64: string;
+    localUrl: string;
+  };
+  iconImage: {
+    file: File | null;
+    base64: string;
+    localUrl: string;
+  };
+};
+
+export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRedirect}: OrganizationEditPageProps) => {
   const [formErrors, setFormErrors] = useState<Partial<Record<keys, string>>>({});
   const [establishmentDate, setEstablishmentDate] = useState<string>(
-    organization.establishmentDate || new Date().toISOString().split('T')[0],
+    organization.customFields?.establishment_date || new Date().toISOString().split('T')[0],
   );
-  const [iconImageUri, setIconImageUri] = useState<string>(organization.iconImageUri || '');
-  const [logoImageUri, setLogoImageUri] = useState<string>(organization.logoImageUri || '');
+  const [files, setFiles] = useState<Files>({
+    logoImage: {
+      file: null,
+      base64: '',
+      localUrl: organization.logoImageUri || '',
+    },
+    iconImage: {
+      file: null,
+      base64: '',
+      localUrl: organization.iconImageUri || '',
+    },
+  });
 
-  const validateHandler = (name: keys, validator: (data: never) => ValidationResult) => (value: unknown) => {
+  const validateHandler = (name: keys, validator: (data: string) => ValidationResult) => (value: string | null) => {
     if (value === null) return false;
-    const result = validator(value as never);
+    const result = validator(value);
     setFormErrors(prev => {
       if (!result.isValid) {
         return {...prev, [name]: result.errorMessage || ''};
@@ -99,19 +126,10 @@ export const OrganizationEditPage = ({
     return result.isValid;
   };
 
-  const handleUploadIconImage = async (file: File[]) => {
-    const result = await onUploadAttachment(file);
-    if (result) {
-      setIconImageUri(result.url);
-    }
-  };
-
-  const handleUploadLogoImage = async (file: File[]) => {
-    const result = await onUploadAttachment(file);
-    if (result) {
-      setLogoImageUri(result.url);
-    }
-    onDeleteAttachment();
+  const handleUploadFile = (type: 'iconImage' | 'logoImage') => async (file: File[]) => {
+    const result = await onCreateFile(file[0], type);
+    if (!result) return;
+    setFiles(prev => ({...prev, [type]: {...result}}));
   };
 
   return (
@@ -125,7 +143,27 @@ export const OrganizationEditPage = ({
           });
           if (!isAllValid) return;
 
-          await onUpdate({iconImageUri, logoImageUri, ...data});
+          const result = await onUpdate({
+            postalCode: data.postcode,
+            addressLine1: data.addressLine1,
+            addressLine2: data.addressLine2,
+            addressLine3: data.addressLine3,
+            phoneNumber: data.phoneNumber,
+            size: data.size,
+            url: data.url,
+            description: data.description,
+            customFields: {
+              capital_range: data.capital_range,
+              industry_category: data.industry_category,
+              industry: data.industry,
+              organization_summary: data.organization_summary,
+              establishment_date: new Date(data.establishment_date).toISOString().split('T')[0],
+              representative_person_name: data.representative_person_name,
+            },
+            ...(files.iconImage.file && {iconImageData: files.iconImage.base64}),
+            ...(files.logoImage.file && {logoImageData: files.logoImage.base64}),
+          });
+          if (result) onRedirect();
         }}
         fieldOptions={{
           CompanyName: {
@@ -134,10 +172,18 @@ export const OrganizationEditPage = ({
             defaultValue: organization.name,
           },
           IconImage: {
-            onChange: handleUploadIconImage,
+            label: 'アイコン画像',
+            buttonLabel: 'アイコンを追加',
+            url: files.iconImage.localUrl,
+            size: 'small',
+            onChange: handleUploadFile('iconImage'),
           },
           LogoImage: {
-            onChange: handleUploadLogoImage,
+            label: 'ロゴ',
+            buttonLabel: 'ロゴを追加',
+            url: files.logoImage.localUrl,
+            size: 'large',
+            onChange: handleUploadFile('logoImage'),
           },
           CompanyInformation: {
             SectionTitle: {children: '本社所在地'},
@@ -155,7 +201,7 @@ export const OrganizationEditPage = ({
               name: 'addressLine1',
               selectOptionValues: prefecturesOptions,
               isRequired: true,
-              defaultValue: organization.prefecture,
+              defaultValue: organization.addressLine1,
               onChange: validateHandler('addressLine1', validatorMap.addressLine1),
               errorText: formErrors.addressLine1,
             },
@@ -163,7 +209,7 @@ export const OrganizationEditPage = ({
               label: '市区町村',
               name: 'addressLine2',
               isRequired: true,
-              defaultValue: organization.city,
+              defaultValue: organization.addressLine2,
               onChange: validateHandler('addressLine2', validatorMap.addressLine2),
               errorText: formErrors.addressLine2,
             },
@@ -171,7 +217,7 @@ export const OrganizationEditPage = ({
               label: '町名・番地',
               name: 'addressLine3',
               isRequired: true,
-              defaultValue: organization.townAddress,
+              defaultValue: organization.addressLine3,
               onChange: validateHandler('addressLine3', validatorMap.addressLine3),
               errorText: formErrors.addressLine3,
             },
@@ -190,7 +236,7 @@ export const OrganizationEditPage = ({
               placeholder: '資本金を入力',
               isRequired: true,
               postfixText: '円',
-              defaultValue: organization.capitalRange,
+              defaultValue: organization.customFields?.capital_range,
               onChange: validateHandler('capital_range', validatorMap.capital_range),
               errorText: formErrors.capital_range,
             },
@@ -214,7 +260,7 @@ export const OrganizationEditPage = ({
             selectOptionValues: industryCategoryOptions,
             onChange: validateHandler('industry_category', validatorMap.industry_category),
             errorText: formErrors.industry_category,
-            defaultValue: organization.industryCategory,
+            defaultValue: organization.customFields?.industry_category,
           },
           Industry: {
             name: 'industry',
@@ -224,7 +270,7 @@ export const OrganizationEditPage = ({
             selectOptionValues: industriesOptions,
             onChange: validateHandler('industry', validatorMap.industry),
             errorText: formErrors.industry,
-            defaultValue: organization.industry,
+            defaultValue: organization.customFields?.industry,
           },
           HomePageUrl: {
             name: 'url',
@@ -251,7 +297,7 @@ export const OrganizationEditPage = ({
             placeholder: `例 : 当社は、Eコマースプラットフォームの開発と運営を主軸に事業を展開しています。オンラインショッピングのユーザー体験を向上させるためのデザインと技術に注力。また、AIを活用した顧客分析やマーケティングツールも提供し、企業の売上増加と顧客満足度向上を実現しています。`,
             isRequired: true,
             inputType: 'multiline',
-            defaultValue: organization.organizationSummary,
+            defaultValue: organization.customFields?.organization_summary,
             onChange: validateHandler('organization_summary', validatorMap.organization_summary),
             errorText: formErrors.organization_summary,
           },
@@ -272,17 +318,13 @@ export const OrganizationEditPage = ({
             label: '代表者名',
             placeholder: '代表者名を入力',
             isRequired: true,
-            defaultValue: organization.representativePersonName,
+            defaultValue: organization.customFields?.representative_person_name,
             onChange: validateHandler('representative_person_name', validatorMap.representative_person_name),
             errorText: formErrors.representative_person_name,
           },
           SubmitButton: {
-            label: (
-              <Typography color="text-on-primary">
-                <Icon icon="check_circle" />
-                保存
-              </Typography>
-            ),
+            icon: 'check_circle',
+            label: <Typography color="text-on-primary">保存</Typography>,
             disable: !!Object.keys(formErrors).length,
           },
         }}
@@ -292,8 +334,8 @@ export const OrganizationEditPage = ({
             blocks: {
               ...defaultBlocks,
               CompanyName,
-              IconImage,
-              LogoImage,
+              IconImage: Image,
+              LogoImage: Image,
               CompanyInformation,
               IndustryCategory,
               Industry,

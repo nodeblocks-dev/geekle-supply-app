@@ -43,7 +43,8 @@ export const useOrganizationUpdatePage = (
       toast.error(errorMessages.FILE_SIZE_TOO_LARGE);
       return undefined;
     }
-    if (type === 'logoImage' && !checkFileWidth(file)) {
+    const isWidthValid = await checkFileWidth(file);
+    if (type === 'logoImage' && !isWidthValid) {
       toast.error(errorMessages.FILE_WIDTH_HEIGHT_TOO_SMALL);
       return undefined;
     }

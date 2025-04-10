@@ -22,8 +22,23 @@ export const checkMaxSizeBase64 = (base64: string, kb = MAX_IMAGE_SIZE_BASE64) =
   return base64Size <= kb * 1024;
 };
 
-export const checkFileWidth = (file: File, width = MIN_IMAGE_WIDTH) => {
-  const image = new Image();
-  image.src = URL.createObjectURL(file);
-  return image.width >= width;
+export const checkFileWidth = async (file: File, width = MIN_IMAGE_WIDTH) => {
+  return new Promise((resolve, reject) => {
+    const objectUrl = URL.createObjectURL(file);
+
+    const img = new Image();
+
+    img.onload = () => {
+      URL.revokeObjectURL(objectUrl);
+      resolve(img.width >= width);
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      reject(new Error('Failed to load image'));
+    };
+
+    // Start loading the image
+    img.src = objectUrl;
+  });
 };

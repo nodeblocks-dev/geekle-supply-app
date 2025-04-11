@@ -4,6 +4,7 @@ import {CustomOrder, OrderAction} from '../../types/order';
 export type OrderPageResultData = {
   attributes: Attribute[];
   categories: Category[];
+  isLoading: boolean;
   onOrderProcess: OrderAction;
   onOrderAccept: OrderAction;
   onOrderReject: OrderAction;

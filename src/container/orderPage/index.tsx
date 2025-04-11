@@ -17,12 +17,13 @@ export const OrderPageContainer: React.FC<OrderPageContainerProps> = ({state, mi
   const orderPage = useOrderPage(state, middleware, updateState, toast);
 
   if (orderPage.type === 'render') {
-    if (!orderPage.data.order?.id) {
+    const {order, isLoading, attributes, categories, onOrderProcess, onOrderAccept, onOrderReject, onOrderUnprocess} =
+      orderPage.data;
+
+    if (!order?.id || isLoading) {
       return <LoadingScreen />;
     }
 
-    const {order, attributes, categories, onOrderProcess, onOrderAccept, onOrderReject, onOrderUnprocess} =
-      orderPage.data;
 
     return (
       <React.Fragment>

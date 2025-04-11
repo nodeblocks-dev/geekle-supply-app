@@ -12,7 +12,7 @@ export type CustomOrder = Omit<api.Order<OrderCustomFields, UserCustomFields, Pr
   organization: api.OrganizationResponse<OrganizationCustomFields>;
 };
 
-export type OrdersListTabs = 'accepted' | 'closed' | 'pending' | 'processing';
+export type OrdersListTabs = 'accepted' | 'canceled' | 'pending' | 'processing';
 
 export enum OrderStatus {
   PENDING = 'PENDING',

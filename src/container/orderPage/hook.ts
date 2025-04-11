@@ -59,6 +59,7 @@ export const useOrderPage = (
     type: 'render',
     data: {
       order,
+      isLoading: state.isLoading,
       attributes: state.attributes || [],
       categories: state.homeCategories || [],
       onOrderProcess,

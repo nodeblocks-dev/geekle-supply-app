@@ -34,6 +34,7 @@
     "@nodeblocks/frontend-signup-block": "latest",
     "@nodeblocks/frontend-view-organization-block": "file:../../nodeblocks-frontend-blocks/packages/view-organization ",
     "@nodeblocks/frontend-view-product-block": "latest",
+    "@nodeblocks/frontend-chat-block": "file:../../nodeblocks-frontend-blocks/packages/chat",
     "@nodeblocks/matching-app-domain": "file:../../nodeblocks-frontend-domain-matching-app",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

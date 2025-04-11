@@ -1,6 +1,11 @@
  .nbb-side-navigation {
     z-index: 9 !important;
     overflow: hidden;
+    min-height: calc(100dvh - var(--navbar-height) - var(--footer-height));
+    max-height: 100dvh;
+    height: 100%;
+    flex-grow: 1 0 auto;
+    align-self: flex-start; 
 
     button {
         padding: 16px;

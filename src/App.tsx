@@ -23,11 +23,12 @@ import {
   SettingsPageContainer,
   VerifyEmailSuccessPageContainer,
 } from './container';
+import {MessagesPageContainer} from './container/messages';
 import {OrganizationEditPageContainer} from './container/organizationEdit';
 import {OrganizationShowPageContainer} from './container/organizationShow';
 import {PaymentPageContainer} from './container/payment';
 import {routes} from './routes';
-import {AppMiddleware, AppState, UpdateState} from './types/common';
+import {AppMiddleware, AppState, TopicCustomFields, UpdateState} from './types/common';
 import {CustomOrder} from './types/order';
 import type {OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
@@ -124,7 +125,7 @@ const hideNavLinksPaths = [
 
 function App() {
   return (
-    <MatchingAppDomain<CustomOrder, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
+    <MatchingAppDomain<CustomOrder, OrganizationCustomFields, ProductCustomFields, TopicCustomFields, UserCustomFields>
       applicationType={['supply']}
       serviceEndpoints={serviceEndpoints.domain}
       logoutRedirectUrl={routes.login}
@@ -228,6 +229,10 @@ function App() {
           }
           case 'orders': {
             Page = <OrdersPageContainer state={state} middleware={middleware} />;
+            break;
+          }
+          case 'topics_and_messages_list': {
+            Page = <MessagesPageContainer state={state} middleware={middleware} updateState={updateState} />;
             break;
           }
           default:

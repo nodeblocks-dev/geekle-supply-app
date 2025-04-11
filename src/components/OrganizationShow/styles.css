@@ -6,6 +6,8 @@
     align-items: start;
     height: 100%;
     width: 100vw;
+    min-height: 0;
+    flex: 1;
 }
 
 .view-organization-page-container {

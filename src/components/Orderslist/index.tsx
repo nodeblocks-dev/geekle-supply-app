@@ -8,6 +8,7 @@ import {routes} from '../../routes';
 import {Pagination} from '../../types/common';
 import {CustomOrder, OrdersListTabs} from '../../types/order';
 import {AsideBar} from '../../ui-kit/AsideBar';
+import {Table} from './blocks';
 
 export type OrdersListProps = {
   applications: CustomOrder[];
@@ -37,6 +38,29 @@ export const OrdersList = ({
     id: application.id,
     status: application.status,
   }));
+  const labels = {
+    headerRow: {
+      createdAt: '応募日',
+      title: 'タイトル',
+      productName: '求人名',
+    },
+    rowActions: {
+      accepted: '承認',
+      rejection: '不採用',
+      underReview: '検討中',
+    },
+    tabs: {
+      accepted: '選考通過',
+      rejection: '不採用',
+      underReview: '検討中',
+      unread: '未対応',
+    },
+    unsetDateMessage: customMessages.NO_ORDERS,
+    emptyStateMessage: customMessages.NO_ORDERS,
+    actions: {
+      headerAction: 'フィルター',
+    },
+  };
 
   return (
     <React.Fragment>
@@ -49,29 +73,7 @@ export const OrdersList = ({
           pagination={pagination}
           currentTab={tab}
           onTabChange={onTabChange}
-          labels={{
-            headerRow: {
-              createdAt: '応募日',
-              title: 'タイトル',
-              productName: '求人名',
-            },
-            rowActions: {
-              accepted: '承認',
-              rejection: '不採用',
-              underReview: '検討中',
-            },
-            tabs: {
-              accepted: '選考通過',
-              rejection: '不採用',
-              underReview: '検討中',
-              unread: '未対応',
-            },
-            unsetDateMessage: customMessages.NO_ORDERS,
-            emptyStateMessage: customMessages.NO_ORDERS,
-            actions: {
-              headerAction: 'フィルター',
-            },
-          }}
+          labels={labels}
           onNavigate={onRowClick}
           onOrderAccepted={() => {}}
           onOrderRejected={() => {}}
@@ -82,7 +84,23 @@ export const OrdersList = ({
         >
           {({defaultBlocks}) => {
             return {
-              blocks: {...defaultBlocks, action: null},
+              blocks: {
+                ...defaultBlocks,
+                action: null,
+                table: (
+                  <Table
+                    onOrderAccepted={() => {}}
+                    onOrderRejected={() => {}}
+                    onOrderUnderReview={() => {}}
+                    isLoading={isLoading}
+                    rowData={data}
+                    rowHref={row => row.id}
+                    pagination={pagination}
+                    onNavigate={onRowClick}
+                    labels={labels}
+                  />
+                ),
+              },
             };
           }}
         </ListOrderTable>

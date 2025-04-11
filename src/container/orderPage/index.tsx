@@ -24,7 +24,6 @@ export const OrderPageContainer: React.FC<OrderPageContainerProps> = ({state, mi
       return <LoadingScreen />;
     }
 
-
     return (
       <React.Fragment>
         <OrderPage

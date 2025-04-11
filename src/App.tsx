@@ -228,7 +228,9 @@ function App() {
             break;
           }
           case 'orders': {
-            Page = <OrdersPageContainer state={state} middleware={middleware} />;
+            Page = (
+              <OrdersPageContainer state={state} middleware={middleware} updateState={updateState} toast={toast} />
+            );
             break;
           }
           case 'order_by_id': {

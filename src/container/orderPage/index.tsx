@@ -1,6 +1,7 @@
 import React from 'react';
 
 import {OrderPage} from '../../components/OrderPage';
+import {useManageOrderStatus} from '../../hooks/order';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
@@ -14,11 +15,27 @@ export type OrderPageContainerProps = {
 };
 
 export const OrderPageContainer: React.FC<OrderPageContainerProps> = ({state, middleware, updateState, toast}) => {
-  const orderPage = useOrderPage(state, middleware, updateState, toast);
+  const orderPage = useOrderPage(state);
+  const {
+    onOrderProcess,
+    onOrderAccept,
+    onOrderReject,
+    onOrderUnprocess,
+    modal,
+    onCloseModal,
+    onOrderModalAccept,
+    onOrderModalReject,
+    onChatOpen,
+  } = useManageOrderStatus(
+    state,
+    middleware,
+    updateState,
+    toast,
+    orderPage.type === 'render' ? orderPage.data.order : undefined,
+  );
 
   if (orderPage.type === 'render') {
-    const {order, isLoading, attributes, categories, onOrderProcess, onOrderAccept, onOrderReject, onOrderUnprocess} =
-      orderPage.data;
+    const {order, isLoading, attributes, categories} = orderPage.data;
 
     if (!order?.id || isLoading) {
       return <LoadingScreen />;
@@ -34,6 +51,11 @@ export const OrderPageContainer: React.FC<OrderPageContainerProps> = ({state, mi
           onOrderAccept={onOrderAccept}
           onOrderReject={onOrderReject}
           onOrderUnprocess={onOrderUnprocess}
+          modal={modal}
+          onCloseModal={onCloseModal}
+          onOrderModalAccept={onOrderModalAccept}
+          onOrderModalReject={onOrderModalReject}
+          onChatOpen={onChatOpen}
         />
       </React.Fragment>
     );

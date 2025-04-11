@@ -11,11 +11,14 @@ type TableProps = {
   onOrderAccepted: (id: string, title: string) => void;
   onOrderRejected: (id: string, title: string) => void;
   onOrderUnderReview: (id: string, title: string) => void;
+  onOrderUnread: (id: string, title: string) => void;
+  onChatOpen: (id: string, title: string) => void;
   isLoading: boolean;
   rowData: ListOrderTableRowData[];
   rowHref: (row: ListOrderTableRowData) => string;
   onNavigate: (to: string) => void;
   pagination: PaginationProps;
+  currentTab: string;
   labels: {
     emptyStateMessage: string;
     headerRow: {
@@ -27,6 +30,7 @@ type TableProps = {
       rejection: string;
       underReview: string;
       accepted: string;
+      unread: string;
     };
   };
 };
@@ -43,37 +47,51 @@ export const Table: React.FC<TableProps> = ({
   onOrderAccepted,
   onOrderRejected,
   onOrderUnderReview,
+  onOrderUnread,
+  onChatOpen,
   isLoading,
   rowData,
   rowHref,
   onNavigate,
   pagination,
   labels,
+  currentTab,
 }) => {
   const createDropdownMenu = (cell: ListOrderTableRowData): Array<Omit<MenuItemProps, 'onNavigate'>> => {
-    return [
-      {
-        icon: 'check_circle_outline',
-        onClick: () => {
-          onOrderAccepted(cell.id, cell.title);
+    if (currentTab === 'underReview' || currentTab === 'unread') {
+      return [
+        {
+          icon: 'check_circle_outline',
+          onClick: () => {
+            onOrderAccepted(cell.id, cell.title);
+          },
+          text: labels.rowActions.accepted,
         },
-        text: labels.rowActions.accepted,
-      },
-      {
-        icon: 'cancel',
-        onClick: () => {
-          onOrderRejected(cell.id, cell.title);
+        {
+          icon: 'cancel',
+          onClick: () => {
+            onOrderRejected(cell.id, cell.title);
+          },
+          text: labels.rowActions.rejection,
         },
-        text: labels.rowActions.rejection,
-      },
-      {
-        icon: 'bookmark_add',
-        onClick: () => {
-          onOrderUnderReview(cell.id, cell.title);
+        {
+          icon: currentTab === 'unread' ? 'bookmark_add' : 'bookmark_remove',
+          onClick: () =>
+            currentTab === 'unread' ? onOrderUnderReview(cell.id, cell.title) : onOrderUnread(cell.id, cell.title),
+          text: currentTab === 'underReview' ? labels.rowActions.underReview : labels.rowActions.unread,
         },
-        text: labels.rowActions.underReview,
-      },
-    ];
+      ];
+    }
+    if (currentTab === 'accepted') {
+      return [
+        {
+          icon: 'mail',
+          onClick: () => onChatOpen(cell.id, cell.title),
+          text: 'メッセージを送る',
+        },
+      ];
+    }
+    return [];
   };
 
   const columns: Column[] = [
@@ -99,7 +117,7 @@ export const Table: React.FC<TableProps> = ({
   return (
     <TableBase
       columns={columns}
-      dropdownMenuItems={createDropdownMenu}
+      dropdownMenuItems={cell => createDropdownMenu(cell)}
       initialState={{}}
       emptyState={{
         icon: 'person',

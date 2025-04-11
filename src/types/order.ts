@@ -22,4 +22,4 @@ export enum OrderStatus {
   CANCELED = 'CANCELED',
 }
 
-export type OrderAction = (id: string, organizationId: string, userName: string) => void;
+export type OrderAction = () => void;

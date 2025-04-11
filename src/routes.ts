@@ -25,6 +25,7 @@ export const routes = {
   productUpdate: (productId: string) => `/products/${productId}/update`,
   organizationEdit: (organizationId: string) => `/organization/${organizationId}/edit`,
   applicationById: (applicationId: string) => `/job-applications/${applicationId}`,
+  chatByTopicId: (topicId: string) => `/messages?topicId=${topicId}`,
 } as const;
 
 export const externalRoutes = {

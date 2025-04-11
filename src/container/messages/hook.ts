@@ -34,23 +34,21 @@ export const useMessagesPage = (
 
   useEffect(() => {
     const updateMessages = (messages: Message) => {
-      console.log('messages', messages);
       updateState('messages', [...state.messages, messages]);
     };
 
     const subscribe = async () => {
-      if (!selectedTopic?.ownerIds[0]) {
+      if (!state.sessionState?.tenantId) {
         return;
       }
-      await middleware.onSocketSubscribeToUserId(selectedTopic.ownerIds[0], () => {}, updateMessages);
+      await middleware.onSocketSubscribeToOrganizationId(state.sessionState?.tenantId, console.log, updateMessages);
       return () => {
-        console.log('unsubscribe', selectedTopic.ownerIds[0]);
-        middleware.onSocketUnSubscribeToUserId(selectedTopic.ownerIds[0]);
+        middleware.onSocketUnSubscribeToOrganizationId(state.sessionState?.tenantId);
       };
     };
 
     subscribe();
-  }, [middleware, selectedTopic?.ownerIds, state.messages, updateState]);
+  }, [middleware, state.messages, state.sessionState?.tenantId, updateState]);
 
   return {
     type: 'render',

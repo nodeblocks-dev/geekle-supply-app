@@ -33,6 +33,7 @@ button {
     justify-content: start;
     align-items: center;
     background-color: var(--color-surface-primary);
+    min-height: calc(100dvh - var(--navbar-height) - var(--footer-height));
     
     @media screen and (min-width: 1280px) {
         background-color: var(--color-surface-secondary);

@@ -43,7 +43,7 @@ export const useManageOrderStatus = ({
       status: OrderStatus.PROCESSING,
     });
     if (result.ok) {
-      updateState('order', order ? {...order, status: OrderStatus.PROCESSING} : undefined);
+      updateState('order', {...order, status: OrderStatus.PROCESSING});
       updateState(
         'ordersList',
         ordersList.filter(order => order.id !== id),
@@ -61,7 +61,7 @@ export const useManageOrderStatus = ({
       status: OrderStatus.PENDING,
     });
     if (result.ok) {
-      updateState('order', order ? {...order, status: OrderStatus.PENDING} : undefined);
+      updateState('order', {...order, status: OrderStatus.PENDING});
       updateState(
         'ordersList',
         ordersList.filter(order => order.id !== id),
@@ -80,7 +80,7 @@ export const useManageOrderStatus = ({
       status: OrderStatus.ACCEPTED,
     });
     if (result.ok) {
-      updateState('order', order ? {...order, status: OrderStatus.ACCEPTED} : undefined);
+      updateState('order', {...order, status: OrderStatus.ACCEPTED});
       updateState(
         'ordersList',
         ordersList.filter(order => order.id !== id),
@@ -99,7 +99,7 @@ export const useManageOrderStatus = ({
       status: OrderStatus.CANCELED,
     });
     if (result.ok) {
-      updateState('order', order ? {...order, status: OrderStatus.CANCELED} : undefined);
+      updateState('order', {...order, status: OrderStatus.CANCELED});
       updateState(
         'ordersList',
         ordersList.filter(order => order.id !== id),

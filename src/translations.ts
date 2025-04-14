@@ -1,3 +1,4 @@
+import {OrderStatus} from './types/order';
 import {CustomProduct} from './types/product';
 
 export const translations = {
@@ -29,4 +30,12 @@ export const translationsStatus: Record<CustomProduct['publication']['status'], 
   ACTIVE: '公開中',
   ARCHIVED: 'アーカイブ',
   DRAFT: '非公開',
+};
+
+export const translationsOrderStatus: Record<OrderStatus, string> = {
+  [OrderStatus.PENDING]: '未応募',
+  [OrderStatus.ACCEPTED]: '選考通過',
+  [OrderStatus.CLOSED]: '不採用',
+  [OrderStatus.PROCESSING]: '検討中',
+  [OrderStatus.CANCELED]: '不採用',
 };

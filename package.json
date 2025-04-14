@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "typecheck": "npx tsc --build",
     "lint": "eslint .",
     "preview": "vite preview",
     "start": "vite preview",
@@ -33,6 +34,7 @@
     "@nodeblocks/frontend-signin-block": "latest",
     "@nodeblocks/frontend-signup-block": "latest",
     "@nodeblocks/frontend-view-organization-block": "file:../../nodeblocks-frontend-blocks/packages/view-organization ",
+    "@nodeblocks/frontend-view-order-block": "file:../../nodeblocks-frontend-blocks/packages/view-order",
     "@nodeblocks/frontend-view-product-block": "latest",
     "@nodeblocks/frontend-chat-block": "file:../../nodeblocks-frontend-blocks/packages/chat",
     "@nodeblocks/matching-app-domain": "file:../../nodeblocks-frontend-domain-matching-app",

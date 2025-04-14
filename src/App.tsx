@@ -24,12 +24,13 @@ import {
   VerifyEmailSuccessPageContainer,
 } from './container';
 import {MessagesPageContainer} from './container/messages';
+import {OrderPageContainer} from './container/orderPage';
 import {OrganizationEditPageContainer} from './container/organizationEdit';
 import {OrganizationShowPageContainer} from './container/organizationShow';
 import {PaymentPageContainer} from './container/payment';
 import {routes} from './routes';
-import {AppMiddleware, AppState, TopicCustomFields, UpdateState} from './types/common';
-import {CustomOrder} from './types/order';
+import {type AppMiddleware, type AppState, type TopicCustomFields, type UpdateState} from './types/common';
+import {type OrderCustomFields} from './types/order';
 import type {OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
@@ -48,6 +49,7 @@ const invertNavBar = [
   'organization_show_supply',
   'supply_product_update',
   'user_settings',
+  'order_by_id',
 ] as const;
 
 type InvertNavBarReturn = Partial<
@@ -110,7 +112,20 @@ const invertBackButtonData = ({
     },
     organization_update: {
       title: '会社情報を編集',
-      onClick: () => onRedirect(routes.home),
+      onClick: () => {
+        middleware.onActionToggleMenu(true);
+      },
+      onModalClose: () => {
+        middleware.onActionToggleMenu(false);
+      },
+      onModalSubmit: () => {
+        onRedirect(routes.myOrganization);
+        middleware.onActionToggleMenu(false);
+      },
+    },
+    order_by_id: {
+      title: state.order?.customer?.name || '',
+      onClick: () => onRedirect(routes.applications),
     },
   };
 };
@@ -125,7 +140,13 @@ const hideNavLinksPaths = [
 
 function App() {
   return (
-    <MatchingAppDomain<CustomOrder, OrganizationCustomFields, ProductCustomFields, TopicCustomFields, UserCustomFields>
+    <MatchingAppDomain<
+      OrderCustomFields,
+      OrganizationCustomFields,
+      ProductCustomFields,
+      TopicCustomFields,
+      UserCustomFields
+    >
       applicationType={['supply']}
       serviceEndpoints={serviceEndpoints.domain}
       logoutRedirectUrl={routes.login}
@@ -228,7 +249,13 @@ function App() {
             break;
           }
           case 'orders': {
-            Page = <OrdersPageContainer state={state} middleware={middleware} />;
+            Page = (
+              <OrdersPageContainer state={state} middleware={middleware} updateState={updateState} toast={toast} />
+            );
+            break;
+          }
+          case 'order_by_id': {
+            Page = <OrderPageContainer state={state} middleware={middleware} updateState={updateState} toast={toast} />;
             break;
           }
           case 'topics_and_messages_list': {

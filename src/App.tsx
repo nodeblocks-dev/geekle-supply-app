@@ -23,12 +23,13 @@ import {
   SettingsPageContainer,
   VerifyEmailSuccessPageContainer,
 } from './container';
+import {OrderPageContainer} from './container/orderPage';
 import {OrganizationEditPageContainer} from './container/organizationEdit';
 import {OrganizationShowPageContainer} from './container/organizationShow';
 import {PaymentPageContainer} from './container/payment';
 import {routes} from './routes';
 import {AppMiddleware, AppState, UpdateState} from './types/common';
-import {CustomOrder} from './types/order';
+import {OrderCustomFields} from './types/order';
 import type {OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
@@ -47,6 +48,7 @@ const invertNavBar = [
   'organization_show_supply',
   'supply_product_update',
   'user_settings',
+  'order_by_id',
 ] as const;
 
 type InvertNavBarReturn = Partial<
@@ -120,6 +122,10 @@ const invertBackButtonData = ({
         middleware.onActionToggleMenu(false);
       },
     },
+    order_by_id: {
+      title: state.order?.customer?.name || '',
+      onClick: () => onRedirect(routes.jobApplications),
+    },
   };
 };
 const hideNavLinksPaths = [
@@ -133,7 +139,7 @@ const hideNavLinksPaths = [
 
 function App() {
   return (
-    <MatchingAppDomain<CustomOrder, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
+    <MatchingAppDomain<OrderCustomFields, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
       applicationType={['supply']}
       serviceEndpoints={serviceEndpoints.domain}
       logoutRedirectUrl={routes.login}
@@ -236,7 +242,13 @@ function App() {
             break;
           }
           case 'orders': {
-            Page = <OrdersPageContainer state={state} middleware={middleware} />;
+            Page = (
+              <OrdersPageContainer state={state} middleware={middleware} updateState={updateState} toast={toast} />
+            );
+            break;
+          }
+          case 'order_by_id': {
+            Page = <OrderPageContainer state={state} middleware={middleware} updateState={updateState} toast={toast} />;
             break;
           }
           default:

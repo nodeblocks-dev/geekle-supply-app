@@ -6,8 +6,9 @@ import React from 'react';
 import {customMessages} from '../../constants';
 import {routes} from '../../routes';
 import {Pagination} from '../../types/common';
-import {CustomOrder, OrdersListTabs} from '../../types/order';
+import {CustomOrder, OrderAction, OrdersListTabs} from '../../types/order';
 import {AsideBar} from '../../ui-kit/AsideBar';
+import {Table} from './blocks';
 
 export type OrdersListProps = {
   applications: CustomOrder[];
@@ -18,6 +19,36 @@ export type OrdersListProps = {
   onTabChange: (tab: string) => void;
   onRowClick: (id: string) => void;
   pagination: Pagination;
+  onOrderProcess: OrderAction;
+  onOrderUnprocess: OrderAction;
+  onOrderModalAccept: OrderAction;
+  onOrderModalReject: OrderAction;
+  onChatOpen: OrderAction;
+};
+
+const labels = {
+  headerRow: {
+    createdAt: '応募日',
+    title: 'タイトル',
+    productName: '求人名',
+  },
+  rowActions: {
+    accepted: '承認',
+    canceled: '不採用',
+    processing: '検討中',
+    pending: '未対応',
+  },
+  tabs: {
+    accepted: '選考通過',
+    canceled: '不採用',
+    processing: '検討中',
+    pending: '未対応',
+  },
+  unsetDateMessage: customMessages.NO_ORDERS,
+  emptyStateMessage: customMessages.NO_ORDERS,
+  actions: {
+    headerAction: 'フィルター',
+  },
 };
 
 export const OrdersList = ({
@@ -29,6 +60,11 @@ export const OrdersList = ({
   onTabChange,
   onRowClick,
   pagination,
+  onOrderProcess,
+  onOrderUnprocess,
+  onOrderModalAccept,
+  onOrderModalReject,
+  onChatOpen,
 }: OrdersListProps) => {
   const data = applications?.map(application => ({
     createdAt: application.createdAt,
@@ -37,6 +73,36 @@ export const OrdersList = ({
     id: application.id,
     status: application.status,
   }));
+
+  function findOrder(id: string) {
+    return applications.find(application => application.id === id);
+  }
+
+  function onOrderAccepted(id: string) {
+    const order = findOrder(id);
+    if (!order) return;
+    onOrderModalAccept(order);
+  }
+  function onOrderRejected(id: string) {
+    const order = findOrder(id);
+    if (!order) return;
+    onOrderModalReject(order);
+  }
+  function onOrderProcessing(id: string) {
+    const order = findOrder(id);
+    if (!order) return;
+    onOrderProcess(order);
+  }
+  function onOrderPending(id: string) {
+    const order = findOrder(id);
+    if (!order) return;
+    onOrderUnprocess(order);
+  }
+  function onChatOpenClick(id: string) {
+    const order = findOrder(id);
+    if (!order) return;
+    onChatOpen(order);
+  }
 
   return (
     <React.Fragment>
@@ -49,40 +115,37 @@ export const OrdersList = ({
           pagination={pagination}
           currentTab={tab}
           onTabChange={onTabChange}
-          labels={{
-            headerRow: {
-              createdAt: '応募日',
-              title: 'タイトル',
-              productName: '求人名',
-            },
-            rowActions: {
-              accepted: '承認',
-              rejection: '不採用',
-              underReview: '検討中',
-            },
-            tabs: {
-              accepted: '選考通過',
-              rejection: '不採用',
-              underReview: '検討中',
-              unread: '未対応',
-            },
-            unsetDateMessage: customMessages.NO_ORDERS,
-            emptyStateMessage: customMessages.NO_ORDERS,
-            actions: {
-              headerAction: 'フィルター',
-            },
-          }}
+          labels={labels}
           onNavigate={onRowClick}
           onOrderAccepted={() => {}}
           onOrderRejected={() => {}}
-          onOrderUnderReview={() => {}}
+          onOrderProcessing={() => {}}
           rowHref={row => row.id}
           createHref={routes.applications}
           updateRowHref={row => `${row.id}/update`}
         >
           {({defaultBlocks}) => {
             return {
-              blocks: {...defaultBlocks, action: null},
+              blocks: {
+                ...defaultBlocks,
+                action: null,
+                table: (
+                  <Table
+                    onOrderAccepted={onOrderAccepted}
+                    onOrderRejected={onOrderRejected}
+                    onOrderProcessing={onOrderProcessing}
+                    onOrderPending={onOrderPending}
+                    onChatOpen={onChatOpenClick}
+                    isLoading={isLoading}
+                    rowData={data}
+                    rowHref={row => row.id}
+                    pagination={pagination}
+                    onNavigate={onRowClick}
+                    labels={labels}
+                    currentTab={tab}
+                  />
+                ),
+              },
             };
           }}
         </ListOrderTable>

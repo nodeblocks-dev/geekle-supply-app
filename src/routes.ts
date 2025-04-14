@@ -20,10 +20,13 @@ export const routes = {
   logout: '/logout',
   settingsVerifyChangeEmailSuccess: '/settings/verify-change-email-success/:verifyChangeEmailToken',
   myOrganization: '/my-organization',
+  jobApplications: '/job-applications',
 
   productById: (productId: string) => `/products/${productId}`,
   productUpdate: (productId: string) => `/products/${productId}/update`,
   organizationEdit: (organizationId: string) => `/organization/${organizationId}/edit`,
+  applicationById: (applicationId: string) => `/job-applications/${applicationId}`,
+  chatByTopicId: (topicId: string) => `/messages?topicId=${topicId}`,
 } as const;
 
 export const externalRoutes = {

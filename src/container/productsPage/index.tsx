@@ -1,6 +1,7 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 
 import {ProductsList} from '../../components/ProductList';
+import {successMessages} from '../../constants';
 import {useManageProductStatus} from '../../hooks/product';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {ManagePublishModal} from '../../ui-kit/ManagePublishModal';
@@ -19,6 +20,16 @@ export const ProductsPageContainer: React.FC<ProductsPageContainerProps> = ({
   updateState,
   toast,
 }) => {
+  const searchParams = new URLSearchParams(window.location.search);
+  const isPaid = !!searchParams.get('paid');
+
+  //check if the payment is complete, this url is used for the stripe payment callback
+  useEffect(() => {
+    if (isPaid) {
+      toast.success(successMessages.PAYMENT_COMPLETE);
+    }
+  }, [isPaid, toast]);
+
   const {onProductUnarchive, onProductPrivate, onProductPublic, onProductArchive, onSubmitModal, onCloseModal, modal} =
     useManageProductStatus(state, middleware, updateState, toast);
 

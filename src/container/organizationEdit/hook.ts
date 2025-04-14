@@ -1,7 +1,10 @@
+import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
-import {CustomOrganization} from '../../types/organization';
+import {UpdateOrganizationInput} from '../../types/organization';
 import {getErrorMessage} from '../../utils/common';
+import {checkFileWidth, checkMaxSizeBase64} from '../../utils/fileFormatter';
+import {fileToBase64} from '../../utils/fileFormatter';
 import {PageResult} from '../types';
 import {OrganizationUpdatePageResultData} from './types';
 
@@ -16,20 +19,8 @@ export const useOrganizationUpdatePage = (
       url: routes.products,
     };
   }
-  if (!state.organization) {
-    return {
-      type: 'render',
-      data: {
-        organization: {},
-        onUpdate: async () => false,
-        onUploadAttachment: async () => ({url: '', id: ''}),
-        onDeleteAttachment: async () => false,
-        onRedirect: () => middleware.redirect(routes.products),
-      },
-    };
-  }
 
-  const onUpdate = async (data: CustomOrganization) => {
+  const onUpdate = async (data: UpdateOrganizationInput['payload']) => {
     if (!state.organization?.id) {
       toast.error(getErrorMessage(state.errors));
       return false;
@@ -38,92 +29,36 @@ export const useOrganizationUpdatePage = (
       orgId: state.organization.id,
       payload: data,
     });
-    if (result.ok) return true;
+    if (result.ok) {
+      toast.success(successMessages.ORGANIZATION_UPDATED);
+      return true;
+    }
     toast.error(getErrorMessage([result.error]));
     return false;
   };
 
-  const onUploadAttachment = async (file: File[]) => {
-    if (!state.sessionState?.tenantId) {
+  const onCreateFile = async (file: File, type: 'iconImage' | 'logoImage') => {
+    const base64 = await fileToBase64(file);
+    if (!checkMaxSizeBase64(base64)) {
+      toast.error(errorMessages.FILE_SIZE_TOO_LARGE);
       return undefined;
     }
-    const mainFile = file[0];
-    const res = await middleware.onCreateProductAttachment(state.sessionState.tenantId, mainFile);
-    if (!res.ok) {
-      //todo: fix error output
-      toast.error(getErrorMessage([res.error]));
+    const isWidthValid = await checkFileWidth(file);
+    if (type === 'logoImage' && !isWidthValid) {
+      toast.error(errorMessages.FILE_WIDTH_HEIGHT_TOO_SMALL);
       return undefined;
     }
-    toast.success('success upload attachment');
-    //todo: fix return type of the api
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    //@ts-ignore
-    return {url: res.value.url, id: res?.value?.id};
+    const localUrl = URL.createObjectURL(file);
+    return {file, base64, localUrl};
   };
-
-  const onDeleteAttachment = async (): Promise<boolean> => {
-    if (!state.sessionState?.tenantId || !state.productAttachment?.id) {
-      return false;
-    }
-    const res = await middleware.onDeleteProductAttachment(state.sessionState.tenantId, state.productAttachment.id);
-    if (!res.ok) {
-      toast.error(getErrorMessage([res.error]));
-      return false;
-    }
-    return true;
-  };
-
-  const {
-    id,
-    name,
-    iconImageUri,
-    logoImageUri,
-    postalCode,
-    addressLine1: prefecture,
-    addressLine2: city,
-    addressLine3: townAddress,
-    customFields,
-    phoneNumber,
-    size,
-    url,
-    description,
-  } = state.organization;
-  const {
-    capital_range: capitalRange,
-    industry,
-    industry_category: industryCategory,
-    representative_person_name: representativePersonName,
-    organization_summary: organizationSummary,
-    establishment_date: establishmentDate,
-  } = customFields || {};
 
   return {
     type: 'render',
     data: {
-      organization: {
-        id,
-        name,
-        iconImageUri,
-        logoImageUri,
-        postalCode,
-        prefecture,
-        city,
-        townAddress,
-        phoneNumber,
-        capitalRange,
-        size,
-        industry,
-        industryCategory,
-        url,
-        description,
-        organizationSummary,
-        representativePersonName,
-        establishmentDate: establishmentDate ? new Date(establishmentDate).toISOString().split('T')[0] : '',
-      },
+      organization: state.organization,
       onUpdate,
-      onUploadAttachment,
-      onDeleteAttachment,
-      onRedirect: () => middleware.redirect(routes.products),
+      onRedirect: () => middleware.redirect(routes.myOrganization),
+      onCreateFile,
     },
   };
 };

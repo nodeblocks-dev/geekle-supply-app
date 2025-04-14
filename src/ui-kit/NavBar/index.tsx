@@ -2,7 +2,10 @@ import './styles.css';
 
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import {Navbar as NavbarBlock} from '@nodeblocks/frontend-navbar-block';
+import {useEffect} from 'react';
+import {toast} from 'react-toastify';
 
+import {successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {NavMenu} from './blocks';
 
@@ -31,6 +34,12 @@ export const NavBar = ({
   const handleRedirect = (path: string) => () => {
     onRedirect(path);
   };
+
+  useEffect(() => {
+    if (window && window.location.pathname.includes('settings/verify-change-email-success')) {
+      toast.success(successMessages.VERIFY_EMAIL_SUCCESS);
+    }
+  }, []);
 
   return (
     <NavbarBlock backgroundColor={backButton?.title ? 'secondary' : 'primary'}>

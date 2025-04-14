@@ -1,5 +1,8 @@
 import NoImage from '../assets/no_image.png';
 
+export const MAX_IMAGE_SIZE_BASE64 = 70;
+export const MIN_IMAGE_WIDTH = 80;
+
 export const NoImageUrl = NoImage;
 
 export const errorMessages = {
@@ -20,6 +23,8 @@ export const errorMessages = {
   ORDER_ACCEPT_ERROR: '採用にできませんでした',
   ORDER_PROCESS_ERROR: '検討中にできませんでした',
   ORDER_UNPROCESS_ERROR: '未対応にできませんでした',
+  FILE_SIZE_TOO_LARGE: 'ファイルサイズが大きすぎます',
+  FILE_WIDTH_HEIGHT_TOO_SMALL: `画像サイズが小さすぎます\n（横幅${MIN_IMAGE_WIDTH}px以上が必要です）`,
 };
 
 export const successMessages = {

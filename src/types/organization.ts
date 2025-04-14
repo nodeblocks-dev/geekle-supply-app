@@ -24,6 +24,16 @@ export type OrganizationCustomFields = {
   application_approval_date?: string;
 };
 
+export type PaymentDashboardData = {
+  billingCycleDay: number;
+  createdAt: number;
+  nextBillingDate: number;
+  priceAmount: number;
+  priceCurrency: string;
+  returnURL: string;
+  url: string;
+};
+
 export enum AuditStatus {
   WAITING_FOR_REVIEW = 'waiting_for_review',
   APPROVED = 'approved',
@@ -34,3 +44,5 @@ export enum AuditStatus {
 }
 
 export type CustomOrganization = api.OrganizationResponse<OrganizationCustomFields>;
+
+export type UpdateOrganizationInput = api.UpdateOrganizationInput<OrganizationCustomFields>;

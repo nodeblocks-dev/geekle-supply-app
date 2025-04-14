@@ -55,20 +55,18 @@ export const OrganizationNameBlock = ({name, iconUri}: IOrganizationNameBlockPro
   return (
     <DescriptionDetailBlock
       value={
-        <Spacing gapSize="none" className="nbb-corp-details" direction="row">
+        <Spacing alignItems="center" gapSize="none" className="nbb-corp-details" direction="row">
           <Typography className="nbb-corp-tag" weight="bold">
             会社名
           </Typography>
-          <Typography className="nbb-corp-value">
-            <span className="nbb-icon-container">
-              {iconUri ? (
-                <img className="nbb-icon-image" src={iconUri} />
-              ) : (
-                <Icon icon="business" color="surface-primary" />
-              )}
-            </span>
-            {name || '-'}
-          </Typography>
+          <span className="nbb-icon-container">
+            {iconUri ? (
+              <img className="nbb-icon-image" src={iconUri} />
+            ) : (
+              <Icon icon="business" color="surface-primary" />
+            )}
+          </span>
+          <Typography className="nbb-corp-value">{name || '-'}</Typography>
         </Spacing>
       }
     />

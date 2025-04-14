@@ -16,6 +16,7 @@ export const routes = {
   notFound: '/not-found',
   members: '/members',
   settings: '/settings',
+  payment: '/settings/payment',
   logout: '/logout',
   settingsVerifyChangeEmailSuccess: '/settings/verify-change-email-success/:verifyChangeEmailToken',
   myOrganization: '/my-organization',

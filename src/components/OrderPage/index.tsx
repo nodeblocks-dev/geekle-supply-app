@@ -4,40 +4,31 @@ import {ViewOrder} from '@nodeblocks/frontend-view-order-block';
 import React, {useMemo} from 'react';
 
 import {compensationAmountValues, compensationTypeValues, NoImageUrl} from '../../constants';
-import {ManageOrderModalType} from '../../hooks/order';
 import {routes} from '../../routes';
 import {translationsOrderStatus} from '../../translations';
 import {Attribute, Category} from '../../types/common';
 import {CustomOrder, OrderAction} from '../../types/order';
-import {ManageOrderModal} from '../../ui-kit/ManageOrderModal';
 import {parseOrderStatus} from '../../utils/orderFormatter';
 import {ErrorPage} from '../Error';
 import {ApplicationPageFooter} from './blocks';
+
 export type OrderPageProps = {
   order: CustomOrder;
   attributes: Attribute[];
   categories: Category[];
-  onOrderReject: OrderAction;
-  onOrderAccept: OrderAction;
   onOrderProcess: OrderAction;
   onOrderUnprocess: OrderAction;
-  onCloseModal: () => void;
-  onOrderModalAccept: () => void;
-  onOrderModalReject: () => void;
-  onChatOpen: () => void;
-  modal?: ManageOrderModalType;
+  onOrderModalAccept: OrderAction;
+  onOrderModalReject: OrderAction;
+  onChatOpen: OrderAction;
 };
 
 export const OrderPage = ({
   order,
   attributes,
   categories,
-  onOrderReject,
-  onOrderAccept,
   onOrderProcess,
   onOrderUnprocess,
-  modal,
-  onCloseModal,
   onOrderModalAccept,
   onOrderModalReject,
   onChatOpen,
@@ -212,13 +203,6 @@ export const OrderPage = ({
         onOrderUnprocess={onOrderUnprocess}
         onChatOpen={onChatOpen}
       />
-      {modal && (
-        <ManageOrderModal
-          modal={modal}
-          onCancel={onCloseModal}
-          onSubmit={modal.type === 'accept' ? onOrderAccept : onOrderReject}
-        />
-      )}
     </React.Fragment>
   );
 };

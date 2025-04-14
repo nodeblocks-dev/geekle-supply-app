@@ -5,14 +5,13 @@
     flex-direction: row;
     justify-content: start;
     align-items: start;
-    height: 100%;
     width: 100%;
     min-height: 0;
     flex: 1;
+    background-color: var(--color-surface-primary);
 
     .nbb-list-product-table-container {
         background-color: var(--color-surface-primary);
-        height: 100%;
         flex: 1;
         width: 0;
         min-height: 0;

@@ -4,12 +4,10 @@ import {ListOrderTable} from '@nodeblocks/frontend-list-order-block';
 import React from 'react';
 
 import {customMessages} from '../../constants';
-import {ManageOrderModalType} from '../../hooks/order';
 import {routes} from '../../routes';
 import {Pagination} from '../../types/common';
 import {CustomOrder, OrderAction, OrdersListTabs} from '../../types/order';
 import {AsideBar} from '../../ui-kit/AsideBar';
-import {ManageOrderModal} from '../../ui-kit/ManageOrderModal';
 import {Table} from './blocks';
 
 export type OrdersListProps = {
@@ -21,17 +19,36 @@ export type OrdersListProps = {
   onTabChange: (tab: string) => void;
   onRowClick: (id: string) => void;
   pagination: Pagination;
-  setActiveApplication: (application?: CustomOrder) => void;
-  activeApplication?: CustomOrder;
-  onOrderReject: OrderAction;
-  onOrderAccept: OrderAction;
   onOrderProcess: OrderAction;
   onOrderUnprocess: OrderAction;
-  onCloseModal: () => void;
-  onOrderModalAccept: () => void;
-  onOrderModalReject: () => void;
+  onOrderModalAccept: OrderAction;
+  onOrderModalReject: OrderAction;
   onChatOpen: OrderAction;
-  modal?: ManageOrderModalType;
+};
+
+const labels = {
+  headerRow: {
+    createdAt: '応募日',
+    title: 'タイトル',
+    productName: '求人名',
+  },
+  rowActions: {
+    accepted: '承認',
+    canceled: '不採用',
+    processing: '検討中',
+    pending: '未対応',
+  },
+  tabs: {
+    accepted: '選考通過',
+    canceled: '不採用',
+    processing: '検討中',
+    pending: '未対応',
+  },
+  unsetDateMessage: customMessages.NO_ORDERS,
+  emptyStateMessage: customMessages.NO_ORDERS,
+  actions: {
+    headerAction: 'フィルター',
+  },
 };
 
 export const OrdersList = ({
@@ -43,13 +60,8 @@ export const OrdersList = ({
   onTabChange,
   onRowClick,
   pagination,
-  setActiveApplication,
-  onOrderReject,
-  onOrderAccept,
   onOrderProcess,
   onOrderUnprocess,
-  modal,
-  onCloseModal,
   onOrderModalAccept,
   onOrderModalReject,
   onChatOpen,
@@ -61,54 +73,35 @@ export const OrdersList = ({
     id: application.id,
     status: application.status,
   }));
-  const labels = {
-    headerRow: {
-      createdAt: '応募日',
-      title: 'タイトル',
-      productName: '求人名',
-    },
-    rowActions: {
-      accepted: '承認',
-      rejection: '不採用',
-      underReview: '検討中',
-      unread: '未対応',
-    },
-    tabs: {
-      accepted: '選考通過',
-      rejection: '不採用',
-      underReview: '検討中',
-      unread: '未対応',
-    },
-    unsetDateMessage: customMessages.NO_ORDERS,
-    emptyStateMessage: customMessages.NO_ORDERS,
-    actions: {
-      headerAction: 'フィルター',
-    },
-  };
 
   function findOrder(id: string) {
     return applications.find(application => application.id === id);
   }
 
   function onOrderAccepted(id: string) {
-    setActiveApplication(findOrder(id));
-    onOrderModalAccept();
+    const order = findOrder(id);
+    if (!order) return;
+    onOrderModalAccept(order);
   }
   function onOrderRejected(id: string) {
-    setActiveApplication(findOrder(id));
-    onOrderModalReject();
+    const order = findOrder(id);
+    if (!order) return;
+    onOrderModalReject(order);
   }
-  function onOrderUnderReview(id: string) {
-    setActiveApplication(findOrder(id));
-    onOrderProcess();
+  function onOrderProcessing(id: string) {
+    const order = findOrder(id);
+    if (!order) return;
+    onOrderProcess(order);
   }
-  function onOrderUnread(id: string) {
-    setActiveApplication(findOrder(id));
-    onOrderUnprocess();
+  function onOrderPending(id: string) {
+    const order = findOrder(id);
+    if (!order) return;
+    onOrderUnprocess(order);
   }
   function onChatOpenClick(id: string) {
-    setActiveApplication(findOrder(id));
-    onChatOpen();
+    const order = findOrder(id);
+    if (!order) return;
+    onChatOpen(order);
   }
 
   return (
@@ -126,7 +119,7 @@ export const OrdersList = ({
           onNavigate={onRowClick}
           onOrderAccepted={() => {}}
           onOrderRejected={() => {}}
-          onOrderUnderReview={() => {}}
+          onOrderProcessing={() => {}}
           rowHref={row => row.id}
           createHref={routes.applications}
           updateRowHref={row => `${row.id}/update`}
@@ -140,8 +133,8 @@ export const OrdersList = ({
                   <Table
                     onOrderAccepted={onOrderAccepted}
                     onOrderRejected={onOrderRejected}
-                    onOrderUnderReview={onOrderUnderReview}
-                    onOrderUnread={onOrderUnread}
+                    onOrderProcessing={onOrderProcessing}
+                    onOrderPending={onOrderPending}
                     onChatOpen={onChatOpenClick}
                     isLoading={isLoading}
                     rowData={data}
@@ -157,13 +150,6 @@ export const OrdersList = ({
           }}
         </ListOrderTable>
       </div>
-      {modal && (
-        <ManageOrderModal
-          modal={modal}
-          onCancel={onCloseModal}
-          onSubmit={modal.type === 'accept' ? onOrderAccept : modal.type === 'reject' ? onOrderReject : () => {}}
-        />
-      )}
     </React.Fragment>
   );
 };

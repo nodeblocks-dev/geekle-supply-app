@@ -1,12 +1,11 @@
-import React, {useState} from 'react';
+import React from 'react';
 
 import {OrdersList} from '../../components/Orderslist';
 import {useManageOrderStatus} from '../../hooks/order';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
-import {CustomOrder} from '../../types/order';
+import {ManageOrderModal} from '../../ui-kit/ManageOrderModal';
 import {useOrdersPage} from './hook';
 
-// Convert to a proper React component with props
 type OrdersPageContainerProps = {
   state: AppState;
   middleware: AppMiddleware;
@@ -15,10 +14,10 @@ type OrdersPageContainerProps = {
 };
 
 export const OrdersPageContainer: React.FC<OrdersPageContainerProps> = ({state, middleware, updateState, toast}) => {
-  const [activeApplication, setActiveApplication] = useState<CustomOrder | undefined>(undefined);
   const {
     data: {isLoading, applications, isMenuOpen, onMenuOpen, tab, onTabChange, onRowClick, pagination},
   } = useOrdersPage(state, middleware);
+
   const {
     onOrderReject,
     onOrderAccept,
@@ -29,10 +28,17 @@ export const OrdersPageContainer: React.FC<OrdersPageContainerProps> = ({state, 
     onOrderModalReject,
     onChatOpen,
     modal,
-  } = useManageOrderStatus(state, middleware, updateState, toast, activeApplication);
+  } = useManageOrderStatus({state, middleware, updateState, toast});
 
   return (
     <React.Fragment>
+      {modal && (
+        <ManageOrderModal
+          modal={modal}
+          onCancel={onCloseModal}
+          onSubmit={modal.type === 'accept' ? onOrderAccept : modal.type === 'reject' ? onOrderReject : () => {}}
+        />
+      )}
       <OrdersList
         applications={applications}
         isLoading={isLoading}
@@ -42,17 +48,11 @@ export const OrdersPageContainer: React.FC<OrdersPageContainerProps> = ({state, 
         onTabChange={onTabChange}
         onRowClick={onRowClick}
         pagination={pagination}
-        activeApplication={activeApplication}
-        setActiveApplication={setActiveApplication}
-        onOrderReject={onOrderReject}
-        onOrderAccept={onOrderAccept}
         onOrderProcess={onOrderProcess}
         onOrderUnprocess={onOrderUnprocess}
-        onCloseModal={onCloseModal}
         onOrderModalAccept={onOrderModalAccept}
         onOrderModalReject={onOrderModalReject}
         onChatOpen={onChatOpen}
-        modal={modal}
       />
     </React.Fragment>
   );

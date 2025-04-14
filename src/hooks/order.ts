@@ -1,5 +1,6 @@
 import {useState} from 'react';
 
+import {errorMessages, successMessages} from '../constants';
 import {routes} from '../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../types/common';
 import {CustomOrder, OrderStatus} from '../types/order';
@@ -11,34 +12,33 @@ export type ManageOrderModalType = {
   organizationId: string;
 };
 
-export const useManageOrderStatus = (
-  state: AppState,
-  middleware: AppMiddleware,
-  updateState: UpdateState,
-  toast: Toast,
-  order?: CustomOrder,
-) => {
+const getOrderInfo = (order: CustomOrder) => {
+  const id = order?.id;
+  const organizationId = order?.organization.id || '';
+  const userName = order?.customer?.name || '-';
+  const product = order?.lineItems[0].product;
+  const productName = typeof product === 'string' ? product : product?.name;
+  return {id, organizationId, userName, productName};
+};
+
+export const useManageOrderStatus = ({
+  state,
+  middleware,
+  updateState,
+  toast,
+}: {
+  state: AppState;
+  middleware: AppMiddleware;
+  updateState: UpdateState;
+  toast: Toast;
+}) => {
   const [modal, setModal] = useState<ManageOrderModalType | undefined>(undefined);
-
-  if (!order || !order.organization.id) {
-    return {
-      onOrderProcess: () => {},
-      onOrderAccept: () => {},
-      onOrderReject: () => {},
-      onOrderUnprocess: () => {},
-      onCloseModal: () => {},
-      onOrderModalAccept: () => {},
-      onOrderModalReject: () => {},
-      onChatOpen: () => {},
-    };
-  }
-
-  const id = order.id;
-  const organizationId = order.organization.id;
-  const userName = order.customer?.name || '';
   const ordersList = state.ordersList || [];
 
-  const onOrderProcess = async () => {
+  const onOrderProcess = async (order: CustomOrder) => {
+    if (!order) return;
+    const {id, organizationId, userName} = getOrderInfo(order);
+
     const result = await middleware.onActionUpdateOrder(id, organizationId, {
       status: OrderStatus.PROCESSING,
     });
@@ -48,12 +48,15 @@ export const useManageOrderStatus = (
         'ordersList',
         ordersList.filter(order => order.id !== id),
       );
-      toast.success(`${userName}を検討中にしました。`);
+      toast.success(successMessages.ORDER_PROCESSING(userName));
     } else {
-      toast.error('検討中にできませんでした');
+      toast.error(errorMessages.ORDER_PROCESS_ERROR);
     }
   };
-  const onOrderUnprocess = async () => {
+  const onOrderUnprocess = async (order: CustomOrder) => {
+    if (!order) return;
+    const {id, organizationId, userName} = getOrderInfo(order);
+
     const result = await middleware.onActionUpdateOrder(id, organizationId, {
       status: OrderStatus.PENDING,
     });
@@ -63,12 +66,16 @@ export const useManageOrderStatus = (
         'ordersList',
         ordersList.filter(order => order.id !== id),
       );
-      toast.success(`${userName}の検討中を解除しました`);
+      toast.success(successMessages.ORDER_UNPROCESSING(userName));
     } else {
-      toast.error('検討中から解除できませんでした');
+      toast.error(errorMessages.ORDER_UNPROCESS_ERROR);
     }
   };
   const onOrderAccept = async () => {
+    const order = ordersList.find(order => order.id === modal?.id);
+    if (!order) return;
+    const {id, organizationId, userName} = getOrderInfo(order);
+
     const result = await middleware.onActionUpdateOrder(id, organizationId, {
       status: OrderStatus.ACCEPTED,
     });
@@ -78,12 +85,16 @@ export const useManageOrderStatus = (
         'ordersList',
         ordersList.filter(order => order.id !== id),
       );
-      toast.success(`${userName}を選考通過にしました。`);
+      toast.success(successMessages.ORDER_ACCEPTING(userName));
     } else {
-      toast.error('選考通過できませんでした');
+      toast.error(errorMessages.ORDER_ACCEPT_ERROR);
     }
   };
   const onOrderReject = async () => {
+    const order = ordersList.find(order => order.id === modal?.id);
+    if (!order) return;
+    const {id, organizationId, userName} = getOrderInfo(order);
+
     const result = await middleware.onActionUpdateOrder(id, organizationId, {
       status: OrderStatus.CANCELED,
     });
@@ -93,30 +104,38 @@ export const useManageOrderStatus = (
         'ordersList',
         ordersList.filter(order => order.id !== id),
       );
-      toast.success(`${userName}を不採用にしました。`);
+      toast.success(successMessages.ORDER_REJECTING(userName));
     } else {
-      toast.error('不採用にできませんでした');
+      toast.error(errorMessages.ORDER_REJECT_ERROR);
     }
   };
 
-  const product = order.lineItems[0].product;
-  const productName = typeof product === 'string' ? product : product.name;
-
-  const onChatOpen = async () => {
+  const onChatOpen = async (order: CustomOrder) => {
+    if (!order) return;
+    const {id, organizationId, userName, productName} = getOrderInfo(order);
+    updateState('isLoading', true);
     const res = await middleware.onCreateTopic('geekle', organizationId, userName, productName, id);
     if (res.ok) {
       middleware.redirect(routes.chatByTopicId(res.value.id));
     } else {
-      toast.error('メッセージを送信できませんでした');
+      updateState('isLoading', false);
+      toast.error(errorMessages.ON_TOPIC_CREATION_ERROR);
     }
   };
 
-  const onOrderModalAccept = () => {
+  const onOrderModalAccept = (order: CustomOrder) => {
+    if (!order) return;
+    const {id, organizationId, userName} = getOrderInfo(order);
+
     setModal({type: 'accept', id, userName, organizationId});
   };
-  const onOrderModalReject = () => {
+  const onOrderModalReject = (order: CustomOrder) => {
+    if (!order) return;
+    const {id, organizationId, userName} = getOrderInfo(order);
+
     setModal({type: 'reject', id, userName, organizationId});
   };
+
   const onCloseModal = () => {
     setModal(undefined);
   };

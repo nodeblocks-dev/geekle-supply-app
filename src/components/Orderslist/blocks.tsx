@@ -10,15 +10,15 @@ import {ListOrderTableRowData} from '@nodeblocks/frontend-list-order-block/dist/
 type TableProps = {
   onOrderAccepted: (id: string, title: string) => void;
   onOrderRejected: (id: string, title: string) => void;
-  onOrderUnderReview: (id: string, title: string) => void;
-  onOrderUnread: (id: string, title: string) => void;
+  onOrderProcessing: (id: string, title: string) => void;
+  onOrderPending: (id: string, title: string) => void;
   onChatOpen: (id: string, title: string) => void;
   isLoading: boolean;
   rowData: ListOrderTableRowData[];
   rowHref: (row: ListOrderTableRowData) => string;
   onNavigate: (to: string) => void;
   pagination: PaginationProps;
-  currentTab: string;
+  currentTab: 'canceled' | 'processing' | 'accepted' | 'pending';
   labels: {
     emptyStateMessage: string;
     headerRow: {
@@ -27,18 +27,16 @@ type TableProps = {
       productName: string;
     };
     rowActions: {
-      rejection: string;
-      underReview: string;
+      canceled: string;
+      processing: string;
       accepted: string;
-      unread: string;
+      pending: string;
     };
   };
 };
 
 type Column = {
-  // TODO: fix types
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  cell: (cell: any) => React.ReactNode;
+  cell: (cell: {row: {original: ListOrderTableRowData}}) => React.ReactNode;
   header: string;
   meta: {shouldStretch: boolean};
 };
@@ -46,8 +44,8 @@ type Column = {
 export const Table: React.FC<TableProps> = ({
   onOrderAccepted,
   onOrderRejected,
-  onOrderUnderReview,
-  onOrderUnread,
+  onOrderProcessing,
+  onOrderPending,
   onChatOpen,
   isLoading,
   rowData,
@@ -58,7 +56,7 @@ export const Table: React.FC<TableProps> = ({
   currentTab,
 }) => {
   const createDropdownMenu = (cell: ListOrderTableRowData): Array<Omit<MenuItemProps, 'onNavigate'>> => {
-    if (currentTab === 'underReview' || currentTab === 'unread') {
+    if (currentTab === 'processing' || currentTab === 'pending') {
       return [
         {
           icon: 'check_circle_outline',
@@ -72,13 +70,13 @@ export const Table: React.FC<TableProps> = ({
           onClick: () => {
             onOrderRejected(cell.id, cell.title);
           },
-          text: labels.rowActions.rejection,
+          text: labels.rowActions.canceled,
         },
         {
-          icon: currentTab === 'unread' ? 'bookmark_add' : 'bookmark_remove',
+          icon: currentTab === 'processing' ? 'bookmark_add' : 'bookmark_remove',
           onClick: () =>
-            currentTab === 'unread' ? onOrderUnderReview(cell.id, cell.title) : onOrderUnread(cell.id, cell.title),
-          text: currentTab === 'underReview' ? labels.rowActions.underReview : labels.rowActions.unread,
+            currentTab === 'processing' ? onOrderProcessing(cell.id, cell.title) : onOrderPending(cell.id, cell.title),
+          text: currentTab === 'processing' ? labels.rowActions.processing : labels.rowActions.pending,
         },
       ];
     }

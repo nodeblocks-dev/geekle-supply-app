@@ -15,6 +15,11 @@ export const errorMessages = {
   ERROR_EMAIL_CHANGE: 'メールアドレスの変更に失敗しました',
   ERROR_NAME_CHANGE: 'プロフィール名の変更に失敗しました',
   ALREADY_EXISTS: `メールアドレスはすでに存在します。`,
+  ON_TOPIC_CREATION_ERROR: 'メッセージを送信できませんでした',
+  ORDER_REJECT_ERROR: '不採用にできませんでした',
+  ORDER_ACCEPT_ERROR: '採用にできませんでした',
+  ORDER_PROCESS_ERROR: '検討中にできませんでした',
+  ORDER_UNPROCESS_ERROR: '未対応にできませんでした',
 };
 
 export const successMessages = {
@@ -39,6 +44,10 @@ export const successMessages = {
   PRODUCT_SCHEDULED: '公開期間の設定が完了しました',
   PRODUCT_PRIVATE: '求人を非公開にしました。',
   PRODUCT_PUBLIC: '求人の公開日時の設定が完了しました。',
+  ORDER_PROCESSING: (name: string) => `${name}を検討中にしました。`,
+  ORDER_UNPROCESSING: (name: string) => `${name}を未対応にしました。`,
+  ORDER_ACCEPTING: (name: string) => `${name}を採用にしました。`,
+  ORDER_REJECTING: (name: string) => `${name}を不採用にしました。`,
 };
 
 export const customMessages = {

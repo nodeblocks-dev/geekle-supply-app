@@ -38,7 +38,7 @@ export const useMessagesPage = (
   useEffect(() => {
     const updateMessages = (messages: Message) => {
       console.log('updateMessages', messages);
-      updateState('messages', []);
+      updateState('messages', [...state.messages, messages]);
     };
 
     const subscribe = async () => {
@@ -46,12 +46,17 @@ export const useMessagesPage = (
       await middleware.onSocketSubscribeToOrganizationId(state.sessionState?.tenantId, console.log, updateMessages);
     };
 
+    const unsubscribe = async () => {
+      if (!state.sessionState?.tenantId) return;
+      await middleware.onSocketUnSubscribeToOrganizationId(state.sessionState?.tenantId);
+    };
+
     subscribe();
 
     return () => {
-      middleware.onSocketUnSubscribeToOrganizationId(state.sessionState?.tenantId);
+      unsubscribe();
     };
-  }, [middleware, state.sessionState?.tenantId, updateState]);
+  }, [middleware, state.messages, state.sessionState?.tenantId, updateState]);
 
   return {
     type: 'render',

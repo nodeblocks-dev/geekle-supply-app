@@ -318,7 +318,7 @@ function App() {
                   : 'main-container-default',
               )}
             >
-              {state.isLoading || (state.currentPage === 'launch_screen' && <LoadingScreen />)}
+              {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}
               {backButton?.onModalClose && backButton?.onModalSubmit && state.isMenuOpen && (
                 <WarningModal onClose={backButton?.onModalClose} onSubmit={backButton?.onModalSubmit} />

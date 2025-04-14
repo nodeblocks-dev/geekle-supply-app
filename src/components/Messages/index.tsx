@@ -14,6 +14,7 @@ export type MessagesPageProps = {
   onSendMessage: (message: string) => Promise<void>;
   selectedTopic?: Topic;
   onRedirect: (url: string) => void;
+  onLoadMore: () => Promise<void>;
 };
 
 export const MessagesPage = ({
@@ -24,6 +25,7 @@ export const MessagesPage = ({
   onSendMessage,
   selectedTopic,
   onRedirect,
+  onLoadMore,
 }: MessagesPageProps) => {
   const handleSendMessage = async (message: string) => {
     await onSendMessage(message);
@@ -44,9 +46,7 @@ export const MessagesPage = ({
               : '',
           },
           isLoading: false,
-          onScrollTop: () => {
-            console.log('scrolltop');
-          },
+          onScrollTop: onLoadMore,
         }}
         onMessage={handleSendMessage}
         messages={messages}

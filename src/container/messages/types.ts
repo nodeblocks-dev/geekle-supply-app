@@ -8,4 +8,5 @@ export type MessagesPageResultData = {
   onMenuOpen: (isMenuOpen: boolean) => void;
   onSendMessage: (message: string) => Promise<void>;
   onRedirect: (url: string) => void;
+  onLoadMore: () => Promise<void>;
 };

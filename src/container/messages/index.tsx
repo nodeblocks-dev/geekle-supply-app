@@ -11,8 +11,8 @@ export type MessagesPageContainerProps = {
   updateState: UpdateState;
 };
 
-export const MessagesPageContainer: React.FC<MessagesPageContainerProps> = ({state, middleware, updateState}) => {
-  const messagesPage = useMessagesPage(state, middleware, updateState);
+export const MessagesPageContainer: React.FC<MessagesPageContainerProps> = ({state, middleware}) => {
+  const messagesPage = useMessagesPage(state, middleware);
 
   if (messagesPage.type === 'render') {
     return (
@@ -24,6 +24,7 @@ export const MessagesPageContainer: React.FC<MessagesPageContainerProps> = ({sta
         onSendMessage={messagesPage.data.onSendMessage}
         selectedTopic={messagesPage.data.selectedTopic}
         onRedirect={messagesPage.data.onRedirect}
+        onLoadMore={messagesPage.data.onLoadMore}
       />
     );
   }

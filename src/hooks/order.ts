@@ -112,15 +112,12 @@ export const useManageOrderStatus = ({
 
   const onChatOpen = async (order: CustomOrder) => {
     if (!order) return;
-    const {id, organizationId, userName, productName} = getOrderInfo(order);
+    const {id, userName, productName} = getOrderInfo(order);
     updateState('isLoading', true);
-    const res = await middleware.onCreateTopic('geekle', organizationId, userName, productName, id);
-    if (res.ok) {
-      middleware.redirect(routes.chatByTopicId(res.value.id));
-    } else {
-      updateState('isLoading', false);
-      toast.error(errorMessages.ON_TOPIC_CREATION_ERROR);
-    }
+    // const res = await middleware.onCreateTopic('geekle', organizationId, userName, productName, id);
+    middleware.redirect(
+      `${routes.messages}?orderId=${encodeURIComponent(id)}&userName=${encodeURIComponent(userName)}&productName=${encodeURIComponent(productName)}`,
+    );
   };
 
   const onOrderModalAccept = (order: CustomOrder) => {

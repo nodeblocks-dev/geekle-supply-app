@@ -34,6 +34,7 @@ button {
     align-items: center;
     background-color: var(--color-surface-primary);
     flex: 1;
+    min-height: 0;
 
     
     @media screen and (min-width: 1280px) {

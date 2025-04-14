@@ -1,7 +1,7 @@
  .nbb-side-navigation {
     z-index: 9 !important;
     overflow: hidden;
-    min-height: calc(100dvh - var(--navbar-height) - var(--footer-height));
+    min-height: 0;
     max-height: 100dvh;
     height: 100%;
     flex-grow: 1 0 auto;

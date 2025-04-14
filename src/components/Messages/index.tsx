@@ -44,7 +44,9 @@ export const MessagesPage = ({
               : '',
           },
           isLoading: false,
-          onScrollTop: undefined,
+          onScrollTop: () => {
+            console.log('scrolltop');
+          },
         }}
         onMessage={handleSendMessage}
         messages={messages}

@@ -11,7 +11,6 @@ export const useMessagesPage = (
 ): ResultRender<MessagesPageResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
   const topicId = searchParams.get('topicId') ?? undefined;
-
   const selectedTopic = state.topics.find(topic => topic.id === topicId);
 
   const onActionToggleMenu = () => {
@@ -32,23 +31,27 @@ export const useMessagesPage = (
     middleware.redirect(url);
   };
 
+  const onLoadMore = () => {
+    console.log('load more');
+  };
+
   useEffect(() => {
     const updateMessages = (messages: Message) => {
-      updateState('messages', [...state.messages, messages]);
+      console.log('updateMessages', messages);
+      updateState('messages', []);
     };
 
     const subscribe = async () => {
-      if (!state.sessionState?.tenantId) {
-        return;
-      }
+      if (!state.sessionState?.tenantId) return;
       await middleware.onSocketSubscribeToOrganizationId(state.sessionState?.tenantId, console.log, updateMessages);
-      return () => {
-        middleware.onSocketUnSubscribeToOrganizationId(state.sessionState?.tenantId);
-      };
     };
 
     subscribe();
-  }, [middleware, state.messages, state.sessionState?.tenantId, updateState]);
+
+    return () => {
+      middleware.onSocketUnSubscribeToOrganizationId(state.sessionState?.tenantId);
+    };
+  }, [middleware, state.sessionState?.tenantId, updateState]);
 
   return {
     type: 'render',

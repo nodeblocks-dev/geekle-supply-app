@@ -83,8 +83,8 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
   }, [middleware, state?.topics, state.sessionState?.tenantId]);
 
   useEffect(() => {
-    const updateMessages = (messages: Message) => {
-      middleware.appendMessagesToState(messages);
+    const updateMessages = (message: Message) => {
+      middleware.appendMessagesToState(message, 'prepend');
     };
 
     const subscribe = async () => {
@@ -106,15 +106,15 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
 
   useEffect(() => {
     const readMessages = async () => {
-      if (!selectedTopic?.lastMessage?.id || !state.sessionState?.tenantId) return;
+      if (!selectedTopic?.lastMessage?.id || !state.sessionState?.userId) return;
       await middleware.onUpdateMessageReadStatus({
         messageId: selectedTopic?.lastMessage?.id,
-        organizationId: state.sessionState?.tenantId,
+        userId: state.sessionState?.userId,
       });
     };
 
     readMessages();
-  }, [middleware, selectedTopic, state.sessionState?.tenantId]);
+  }, [middleware, selectedTopic, state.sessionState?.userId]);
 
   return {
     type: 'render',

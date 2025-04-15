@@ -1,14 +1,23 @@
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 
 import {routes} from '../../routes';
-import {AppMiddleware, AppState, Message} from '../../types/common';
+import {AppMiddleware, AppState, Message, UpdateState} from '../../types/common';
 import {ResultRender} from '../types';
 import {MessagesPageResultData} from './types';
 
-export const useMessagesPage = (state: AppState, middleware: AppMiddleware): ResultRender<MessagesPageResultData> => {
+export const useMessagesPage = (
+  state: AppState,
+  middleware: AppMiddleware,
+  updateState: UpdateState,
+): ResultRender<MessagesPageResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
   const topicId = searchParams.get('topicId') ?? undefined;
   const selectedTopic = state.topics.find(topic => topic.id === topicId);
+
+  const [isLoading, setIsLoading] = useState({
+    topics: false,
+    messages: false,
+  });
 
   const onActionToggleMenu = () => {
     middleware.onActionToggleMenu(!state.isMenuOpen);
@@ -25,8 +34,28 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
     middleware.redirect(url);
   };
 
-  const onLoadMore = async () => {
-    await middleware.onGetMoreMessages(selectedTopic?.id);
+  const onLoadMoreMessages = async () => {
+    if (!state.pagination?.messages?.nextToken || isLoading.messages || !selectedTopic?.id) return;
+    setIsLoading(prev => ({...prev, messages: true}));
+    await middleware.onGetMoreMessages(
+      selectedTopic?.id,
+      [{asc: 'DESC', field: 'createdAt'}],
+      state.pagination?.messages?.nextToken,
+      state.pageSize?.topicMessagesList,
+    );
+    setIsLoading(prev => ({...prev, messages: false}));
+  };
+
+  const onLoadMoreTopics = async () => {
+    if (!state.pagination?.topics?.nextToken || isLoading.topics || !state.sessionState?.tenantId) return;
+    setIsLoading(prev => ({...prev, topics: true}));
+    await middleware.onGetMoreTopics(
+      state.sessionState?.tenantId,
+      [{asc: 'DESC', field: 'createdAt'}],
+      state.pagination?.topics?.nextToken,
+      state.pageSize?.topicsList,
+    );
+    setIsLoading(prev => ({...prev, topics: false}));
   };
 
   useEffect(() => {
@@ -41,6 +70,7 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
         middleware.redirect(routes.chatByTopicId(topic.id));
       } else {
         if (!state.sessionState?.tenantId || !userName || !productName || !orderId) return;
+        updateState('isLoading', true);
         const res = await middleware.onCreateTopic(
           'geekle',
           state.sessionState?.tenantId,
@@ -48,14 +78,13 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
           productName,
           orderId,
         );
-        if (res.ok) {
-          middleware.redirect(routes.chatByTopicId(res.value.id));
-        }
+        if (res.ok) middleware.redirect(routes.chatByTopicId(res.value.id));
+        updateState('isLoading', false);
       }
     };
 
     checkTopic();
-  }, [middleware, state?.topics, state.sessionState?.tenantId]);
+  }, [middleware, state?.topics, state.sessionState?.tenantId, updateState]);
 
   useEffect(() => {
     const updateMessages = (messages: Message) => {
@@ -64,7 +93,9 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
 
     const subscribe = async () => {
       if (!state.sessionState?.tenantId) return;
+      updateState('isLoading', true);
       await middleware.onSocketSubscribeToOrganizationId(state.sessionState?.tenantId, console.log, updateMessages);
+      updateState('isLoading', false);
     };
 
     const unsubscribe = async () => {
@@ -77,7 +108,19 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
     return () => {
       unsubscribe();
     };
-  }, [middleware, state.sessionState?.tenantId]);
+  }, [middleware, state.sessionState?.tenantId, !!updateState]);
+
+  useEffect(() => {
+    const readMessages = async () => {
+      if (!selectedTopic?.id || !selectedTopic?.lastMessage?.id || !state.sessionState?.tenantId) return;
+      await middleware.onUpdateMessageReadStatus({
+        messageId: selectedTopic?.lastMessage?.id,
+        organizationId: state.sessionState?.tenantId,
+      });
+    };
+
+    readMessages();
+  }, [middleware, selectedTopic, state.sessionState?.tenantId]);
 
   return {
     type: 'render',
@@ -89,7 +132,9 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
       onSendMessage,
       selectedTopic,
       onRedirect,
-      onLoadMore,
+      onLoadMoreMessages,
+      onLoadMoreTopics,
+      isLoading,
     },
   };
 };

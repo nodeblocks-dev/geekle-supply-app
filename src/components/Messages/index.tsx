@@ -14,7 +14,12 @@ export type MessagesPageProps = {
   onSendMessage: (message: string) => Promise<void>;
   selectedTopic?: Topic;
   onRedirect: (url: string) => void;
-  onLoadMore: () => Promise<void>;
+  onLoadMoreMessages: () => Promise<void>;
+  onLoadMoreTopics: () => Promise<void>;
+  isLoading: {
+    topics: boolean;
+    messages: boolean;
+  };
 };
 
 export const MessagesPage = ({
@@ -25,7 +30,9 @@ export const MessagesPage = ({
   onSendMessage,
   selectedTopic,
   onRedirect,
-  onLoadMore,
+  onLoadMoreMessages,
+  onLoadMoreTopics,
+  isLoading,
 }: MessagesPageProps) => {
   const handleSendMessage = async (message: string) => {
     await onSendMessage(message);
@@ -45,8 +52,8 @@ export const MessagesPage = ({
               ? `${routes.applicationById(selectedTopic?.customFields?.order_id)}`
               : '',
           },
-          isLoading: false,
-          onScrollTop: onLoadMore,
+          isLoading: isLoading.messages,
+          onScrollTop: onLoadMoreMessages,
         }}
         onMessage={handleSendMessage}
         messages={messages}
@@ -63,10 +70,8 @@ export const MessagesPage = ({
           commentInput: 'メッセージを入力',
         }}
         topicsList={{
-          isLoading: false,
-          onScrollBottom: () => {
-            console.log('scrollevent');
-          },
+          isLoading: isLoading.topics,
+          onScrollBottom: onLoadMoreTopics,
         }}
         topics={topics?.map(topic => ({
           id: topic.id || '',
@@ -78,6 +83,7 @@ export const MessagesPage = ({
           href: routes.topicMessages(topic.id),
           dateTime: new Date(topic?.lastMessage?.createdAt || topic?.createdAt || '').toLocaleString() || '-',
           content: topic?.lastMessage?.content || '-',
+          unreadCount: topic?.unreadCount || 0,
         }))}
       />
     </div>

@@ -76,7 +76,7 @@ export const ApplicationPageFooter = ({
         )}
         {status === OrderStatus.ACCEPTED && (
           <React.Fragment>
-            <Button width="XL" fill="fill" icon="check_circle" onClick={handleChatOpen}>
+            <Button width="XL" fill="fill" icon="mail_outline" onClick={handleChatOpen}>
               メッセージを送る
             </Button>
           </React.Fragment>

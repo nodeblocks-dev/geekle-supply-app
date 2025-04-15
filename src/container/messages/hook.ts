@@ -1,17 +1,13 @@
 import {useEffect, useState} from 'react';
 
 import {routes} from '../../routes';
-import {AppMiddleware, AppState, Message, UpdateState} from '../../types/common';
+import {AppMiddleware, AppState, Message} from '../../types/common';
 import {ResultRender} from '../types';
 import {MessagesPageResultData} from './types';
 
-export const useMessagesPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-  updateState: UpdateState,
-): ResultRender<MessagesPageResultData> => {
+export const useMessagesPage = (state: AppState, middleware: AppMiddleware): ResultRender<MessagesPageResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
-  const topicId = searchParams.get('topicId') ?? undefined;
+  const topicId = searchParams.get('topicId') || state.topicId || '';
   const selectedTopic = state.topics.find(topic => topic.id === topicId);
 
   const [isLoading, setIsLoading] = useState({
@@ -24,10 +20,10 @@ export const useMessagesPage = (
   };
 
   const onSendMessage = async (message: string) => {
-    if (!state.sessionState?.userId || !state.sessionState?.tenantId || !selectedTopic?.id) {
+    if (!state.sessionState?.userId || !state.sessionState?.tenantId || !topicId) {
       return;
     }
-    await middleware.onSendMessage(state.sessionState?.userId, selectedTopic?.id, message);
+    await middleware.onSendMessage(state.sessionState?.userId, topicId, message, state.sessionState?.tenantId);
   };
 
   const onRedirect = (url: string) => {
@@ -35,10 +31,10 @@ export const useMessagesPage = (
   };
 
   const onLoadMoreMessages = async () => {
-    if (!state.pagination?.messages?.nextToken || isLoading.messages || !selectedTopic?.id) return;
+    if (!state.pagination?.messages?.nextToken || isLoading.messages || !topicId) return;
     setIsLoading(prev => ({...prev, messages: true}));
     await middleware.onGetMoreMessages(
-      selectedTopic?.id,
+      topicId,
       [{asc: 'DESC', field: 'createdAt'}],
       state.pagination?.messages?.nextToken,
       state.pageSize?.topicMessagesList,
@@ -59,7 +55,7 @@ export const useMessagesPage = (
   };
 
   useEffect(() => {
-    const checkTopic = async () => {
+    const lookForTopic = async () => {
       const searchParams = new URLSearchParams(window.location.search);
       const orderId = searchParams.get('orderId');
       const userName = searchParams.get('userName');
@@ -67,10 +63,11 @@ export const useMessagesPage = (
 
       const topic = state?.topics?.find(topic => topic.customFields?.order_id === orderId);
       if (topic) {
-        middleware.redirect(routes.chatByTopicId(topic.id));
+        middleware.redirect(routes.topicMessages(topic.id));
       } else {
         if (!state.sessionState?.tenantId || !userName || !productName || !orderId) return;
-        updateState('isLoading', true);
+        //clean search params
+        window.history.replaceState({}, '', window.location.pathname);
         const res = await middleware.onCreateTopic(
           'geekle',
           state.sessionState?.tenantId,
@@ -78,13 +75,12 @@ export const useMessagesPage = (
           productName,
           orderId,
         );
-        if (res.ok) middleware.redirect(routes.chatByTopicId(res.value.id));
-        updateState('isLoading', false);
+        if (res.ok) middleware.redirect(routes.topicMessages(res.value.id));
       }
     };
 
-    checkTopic();
-  }, [middleware, state?.topics, state.sessionState?.tenantId, updateState]);
+    lookForTopic();
+  }, [middleware, state?.topics, state.sessionState?.tenantId]);
 
   useEffect(() => {
     const updateMessages = (messages: Message) => {
@@ -93,9 +89,7 @@ export const useMessagesPage = (
 
     const subscribe = async () => {
       if (!state.sessionState?.tenantId) return;
-      updateState('isLoading', true);
       await middleware.onSocketSubscribeToOrganizationId(state.sessionState?.tenantId, console.log, updateMessages);
-      updateState('isLoading', false);
     };
 
     const unsubscribe = async () => {
@@ -108,11 +102,11 @@ export const useMessagesPage = (
     return () => {
       unsubscribe();
     };
-  }, [middleware, state.sessionState?.tenantId, !!updateState]);
+  }, [middleware, state.sessionState?.tenantId]);
 
   useEffect(() => {
     const readMessages = async () => {
-      if (!selectedTopic?.id || !selectedTopic?.lastMessage?.id || !state.sessionState?.tenantId) return;
+      if (!selectedTopic?.lastMessage?.id || !state.sessionState?.tenantId) return;
       await middleware.onUpdateMessageReadStatus({
         messageId: selectedTopic?.lastMessage?.id,
         organizationId: state.sessionState?.tenantId,
@@ -125,7 +119,7 @@ export const useMessagesPage = (
   return {
     type: 'render',
     data: {
-      messages: [...state.messages].sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()),
+      messages: [...state.messages]?.reverse(),
       topics: state.topics,
       isMenuOpen: state.isMenuOpen,
       onMenuOpen: onActionToggleMenu,

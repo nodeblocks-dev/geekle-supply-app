@@ -2,9 +2,11 @@ import './styles.css';
 
 import {DesktopChat} from '@nodeblocks/frontend-chat-block';
 
+import {NoIconUrl} from '../../constants';
 import {routes} from '../../routes';
 import {Message, Topic} from '../../types/common';
 import {AsideBar} from '../../ui-kit/AsideBar';
+import {getAvatarColor} from '../../utils/common';
 
 export type MessagesPageProps = {
   messages: Message[];
@@ -45,7 +47,7 @@ export const MessagesPage = ({
         chatView={{
           heading: {
             avatar: {
-              avatarColor: '4',
+              avatarColor: getAvatarColor(selectedTopic?.id || ''),
               avatarSize: 'medium',
             },
             buttonHref: selectedTopic?.customFields?.order_id
@@ -56,7 +58,12 @@ export const MessagesPage = ({
           onScrollTop: onLoadMoreMessages,
         }}
         onMessage={handleSendMessage}
-        messages={messages}
+        messages={messages?.map(message => ({
+          ...message,
+          avatarColor: getAvatarColor(message?.topicId),
+          avatarUrl: message?.organizationId ? NoIconUrl : undefined,
+          isOwnMessage: !!message?.organizationId,
+        }))}
         labels={{
           chatViewHeadingButtonText: '応募詳細',
           chatViewHeadingText: selectedTopic?.name || '-',
@@ -77,12 +84,12 @@ export const MessagesPage = ({
           id: topic.id || '',
           title: topic?.name || '-',
           avatar: {
-            avatarColor: '4',
+            avatarColor: getAvatarColor(topic?.id || ''),
             avatarSize: 'medium',
           },
           href: routes.topicMessages(topic.id),
           dateTime: new Date(topic?.lastMessage?.createdAt || topic?.createdAt || '').toLocaleString() || '-',
-          content: topic?.lastMessage?.content || '-',
+          content: selectedTopic?.id === topic.id ? messages?.[0]?.content : topic?.lastMessage?.content,
           unreadCount: topic?.unreadCount || 0,
         }))}
       />

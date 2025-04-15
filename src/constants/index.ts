@@ -1,9 +1,11 @@
+import NoIcon from '../assets/no_icon.png';
 import NoImage from '../assets/no_image.png';
 
 export const MAX_IMAGE_SIZE_BASE64 = 70;
 export const MIN_IMAGE_WIDTH = 80;
 
 export const NoImageUrl = NoImage;
+export const NoIconUrl = NoIcon;
 
 export const errorMessages = {
   COMMON_ERROR: 'エラーが発生しました',

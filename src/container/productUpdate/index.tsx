@@ -31,6 +31,7 @@ export const ProductUpdatePageContainer: React.FC<ProductUpdatePageContainerProp
       />
     );
   }
-  middleware.redirect(routes.notFound);
+   middleware.redirect(routes.errorPage('notFound'));
+
   return null;
 };

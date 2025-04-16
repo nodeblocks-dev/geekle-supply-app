@@ -1,8 +1,8 @@
 import {AppState} from '../../types/common';
-import {PageResult} from '../types';
+import {ResultRender} from '../types';
 import {OrderPageResultData} from './types';
 
-export const useOrderPage = (state: AppState): PageResult<OrderPageResultData> => {
+export const useOrderPage = (state: AppState): ResultRender<OrderPageResultData> => {
   const order = state?.order;
 
   return {

@@ -21,7 +21,7 @@ export const useAcceptInvitationPage = (
   if (!token || !invitationId) {
     return {
       type: 'redirect',
-      url: routes.notFound,
+      url: routes.errorPage('notFound'),
     };
   }
 

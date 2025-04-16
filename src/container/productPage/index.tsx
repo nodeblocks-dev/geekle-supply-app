@@ -55,6 +55,6 @@ export const ProductPageContainer: React.FC<ProductPageContainerProps> = ({state
       </React.Fragment>
     );
   }
-  middleware.redirect(routes.notFound);
+  middleware.redirect(routes.errorPage('notFound'));
   return null;
 };

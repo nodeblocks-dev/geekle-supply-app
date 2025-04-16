@@ -6,6 +6,7 @@ import {pageSize} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {
   AcceptInvitationPageContainer,
+  ClearStateErrors,
   Effects,
   ErrorPage,
   HomePageContainer,
@@ -286,9 +287,14 @@ function App() {
           middleware.onSuccessLogout(routes.login);
         };
 
+        const onClearErrors = () => {
+          updateState('errors', []);
+        };
+
         return (
           <React.Fragment>
             {window && <Effects toast={toast} state={state} middleware={middleware} />}
+            <ClearStateErrors currentPage={state.currentPage} onClear={onClearErrors} />
             <ToastContainer
               position="top-center"
               autoClose={3000}

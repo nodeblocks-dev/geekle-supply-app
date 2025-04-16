@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 
+import {successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState} from '../../types/common';
 import {Toast} from '../../types/common';
@@ -9,16 +10,28 @@ type EffectsProps = {
   middleware: AppMiddleware;
   toast: Toast;
 };
-export function Effects({state, middleware}: EffectsProps) {
+export function Effects({toast, state, middleware}: EffectsProps) {
+  const path = window?.location?.pathname || '';
+  const success = toast.success;
   const errors = state.errors;
+
+  useEffect(() => {
+    if (path.includes('settings/verify-change-email-success')) {
+      success(successMessages.VERIFY_EMAIL_SUCCESS);
+    }
+  }, [success, path]);
 
   useEffect(() => {
     if (errors.length > 0) {
       //todo: fix type error
       //@ts-expect-error bad response typing
-      const notFoundError = errors.find(({error}) => error?.response?.data?.code === 'not_found');
+      const notFoundError = errors.find(({error}) => error?.response?.data?.code?.toLowerCase() === 'not_found');
       if (notFoundError) {
-        middleware.redirect(routes.notFound);
+        middleware.redirect(routes.errorPage('notFound'));
+      }
+      const unexpectedError = errors.find(({code}) => code?.toLowerCase() === 'api_error');
+      if (unexpectedError) {
+        middleware.redirect(routes.errorPage('unexpected'));
       }
     }
   }, [errors, middleware]);

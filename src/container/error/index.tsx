@@ -8,7 +8,7 @@ export type ErrorPageProps = {
 
 export const ErrorPage = ({state}: ErrorPageProps) => {
   const {
-    data: {isBlocked, redirectUrl},
+    data: {status, redirectUrl},
   } = useErrorPage(state);
-  return <ErrorBasePage isBlocked={isBlocked} redirectUrl={redirectUrl} />;
+  return <ErrorBasePage status={status} redirectUrl={redirectUrl} />;
 };

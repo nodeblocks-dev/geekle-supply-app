@@ -12,7 +12,7 @@ export const routes = {
   applicationById: (applicationId: string) => `/job-applications/${applicationId}`,
   products: '/products',
   productCreate: '/products/create',
-  notFound: '/not-found',
+  errorPage: (status: 'blocked' | 'unexpected' | 'notFound') => `/not-found?${status}=true`,
   settings: '/settings',
   payment: '/settings/payment',
   logout: '/logout',

@@ -2,17 +2,23 @@ import {MatchingAppDomain} from '@nodeblocks/matching-app-domain';
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
-import {ErrorPage} from './components/Error';
 import {pageSize} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {
   AcceptInvitationPageContainer,
+  Effects,
+  ErrorPage,
   HomePageContainer,
   LoginPageContainer,
+  MessagesPageContainer,
+  OrderPageContainer,
   OrdersPageContainer,
+  OrganizationEditPageContainer,
+  OrganizationShowPageContainer,
   OrganizationSignupCompletePageContainer,
   OrganizationSignupPageContainer,
   OrganizationUpdatePageContainer,
+  PaymentPageContainer,
   ProductCreatePageContainer,
   ProductPageContainer,
   ProductsPageContainer,
@@ -23,15 +29,10 @@ import {
   SettingsPageContainer,
   VerifyEmailSuccessPageContainer,
 } from './container';
-import {MessagesPageContainer} from './container/messages';
-import {OrderPageContainer} from './container/orderPage';
-import {OrganizationEditPageContainer} from './container/organizationEdit';
-import {OrganizationShowPageContainer} from './container/organizationShow';
-import {PaymentPageContainer} from './container/payment';
 import {routes} from './routes';
 import {type AppMiddleware, type AppState, type TopicCustomFields, type UpdateState} from './types/common';
 import {type OrderCustomFields} from './types/order';
-import type {OrganizationCustomFields} from './types/organization';
+import {type OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
 import {Footer} from './ui-kit/Footer';
@@ -209,11 +210,11 @@ function App() {
             break;
           }
           case 'organization_update': {
-            Page = OrganizationEditPageContainer(state, middleware, toast);
+            Page = <OrganizationEditPageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'organization_show_supply': {
-            Page = OrganizationShowPageContainer(state, middleware);
+            Page = <OrganizationShowPageContainer state={state} middleware={middleware} />;
             break;
           }
           case 'user_settings': {
@@ -262,9 +263,10 @@ function App() {
             Page = <MessagesPageContainer state={state} middleware={middleware} updateState={updateState} />;
             break;
           }
-          default:
-            Page = <ErrorPage />;
+          default: {
+            Page = <ErrorPage state={state} />;
             break;
+          }
         }
 
         const isLoggedIn = middleware.isLoggedIn();
@@ -286,6 +288,7 @@ function App() {
 
         return (
           <React.Fragment>
+            {window && <Effects toast={toast} state={state} middleware={middleware} />}
             <ToastContainer
               position="top-center"
               autoClose={3000}

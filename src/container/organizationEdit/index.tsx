@@ -3,7 +3,13 @@ import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 import {useOrganizationUpdatePage} from './hook';
 
-export const OrganizationEditPageContainer = (state: AppState, middleware: AppMiddleware, toast: Toast) => {
+export type OrganizationEditPageContainerProps = {
+  state: AppState;
+  middleware: AppMiddleware;
+  toast: Toast;
+};
+
+export const OrganizationEditPageContainer = ({state, middleware, toast}: OrganizationEditPageContainerProps) => {
   const organizationUpdatePage = useOrganizationUpdatePage(state, middleware, toast);
 
   if (organizationUpdatePage.type === 'render') {

@@ -9,7 +9,7 @@ import {translationsOrderStatus} from '../../translations';
 import {Attribute, Category} from '../../types/common';
 import {CustomOrder, OrderAction} from '../../types/order';
 import {parseOrderStatus} from '../../utils/orderFormatter';
-import {ErrorPage} from '../Error';
+import {ErrorPage} from '../../container/error';
 import {ApplicationPageFooter} from './blocks';
 
 export type OrderPageProps = {

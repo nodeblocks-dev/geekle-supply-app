@@ -277,9 +277,7 @@ function App() {
 
         const backButton =
           invertNavBar.includes(state.currentPage as (typeof invertNavBar)[number]) && invertData
-            ? {
-                ...invertData,
-              }
+            ? invertData
             : undefined;
 
         const onLogout = async () => {

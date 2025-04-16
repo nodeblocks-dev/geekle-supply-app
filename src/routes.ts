@@ -9,24 +9,21 @@ export const routes = {
   resetPasswordRequest: '/reset-password-request',
   resetPasswordSuccess: '/reset-password-success',
   applications: '/job-applications',
+  applicationById: (applicationId: string) => `/job-applications/${applicationId}`,
   products: '/products',
   productCreate: '/products/create',
-  organizations: '/organizations',
-  users: '/users',
-  notFound: '/not-found',
-  members: '/members',
+  errorPage: (status: 'blocked' | 'unexpected' | 'notFound') => `/not-found?${status}=true`,
   settings: '/settings',
   payment: '/settings/payment',
   logout: '/logout',
   settingsVerifyChangeEmailSuccess: '/settings/verify-change-email-success/:verifyChangeEmailToken',
   myOrganization: '/my-organization',
-  jobApplications: '/job-applications',
+  messages: '/messages',
+  topicMessages: (topicId: string) => `/messages?topicId=${topicId}`,
 
   productById: (productId: string) => `/products/${productId}`,
   productUpdate: (productId: string) => `/products/${productId}/update`,
   organizationEdit: (organizationId: string) => `/organization/${organizationId}/edit`,
-  applicationById: (applicationId: string) => `/job-applications/${applicationId}`,
-  chatByTopicId: (topicId: string) => `/messages?topicId=${topicId}`,
 } as const;
 
 export const externalRoutes = {

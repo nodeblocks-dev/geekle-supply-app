@@ -1,7 +1,12 @@
 :root {
     --navbar-height: 64px; 
-    --footer-height: 190px;
+    --footer-height: 72px;
     --font-family: hiragino-kaku-gothic-pro, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+}
+
+html, body, #root {
+    height: 100%;
+    margin: 0;
 }
 
 #root {
@@ -28,8 +33,9 @@ button {
     justify-content: start;
     align-items: center;
     background-color: var(--color-surface-primary);
-    flex:1;
-
+    min-height: calc(100dvh - var(--navbar-height) - var(--footer-height));
+    overflow-y: scroll;
+    
     @media screen and (min-width: 1280px) {
         background-color: var(--color-surface-secondary);
     }
@@ -50,10 +56,6 @@ a {
     text-decoration: none;
     color: black;
 }   
-
-aside {
-    min-height: calc(100dvh - var(--navbar-height));
-}
 
 .text-bold-700 {
     font-weight: 700 !important;

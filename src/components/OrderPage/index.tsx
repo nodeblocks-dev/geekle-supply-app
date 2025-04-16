@@ -4,12 +4,12 @@ import {ViewOrder} from '@nodeblocks/frontend-view-order-block';
 import React, {useMemo} from 'react';
 
 import {compensationAmountValues, compensationTypeValues, NoImageUrl} from '../../constants';
+import {ErrorPage} from '../../container/error';
 import {routes} from '../../routes';
 import {translationsOrderStatus} from '../../translations';
-import {Attribute, Category} from '../../types/common';
+import {AppState, Attribute, Category} from '../../types/common';
 import {CustomOrder, OrderAction} from '../../types/order';
 import {parseOrderStatus} from '../../utils/orderFormatter';
-import {ErrorPage} from '../Error';
 import {ApplicationPageFooter} from './blocks';
 
 export type OrderPageProps = {
@@ -114,13 +114,13 @@ export const OrderPage = ({
   const orderStatus = translationsOrderStatus[parseOrderStatus(order.status)];
 
   if (!product || typeof product !== 'object') {
-    return <ErrorPage />;
+    return <ErrorPage state={{} as AppState} />;
   }
 
   // customer == engineer
   const customer = order.customer;
   if (!customer) {
-    return <ErrorPage />;
+    return <ErrorPage state={{} as AppState} />;
   }
 
   const infoRows = [

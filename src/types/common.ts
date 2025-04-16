@@ -6,9 +6,15 @@ import {OrganizationCustomFields} from './organization';
 import {ProductCustomFields} from './product';
 import {UserCustomFields} from './user';
 
+export type TopicCustomFields = {
+  order_id?: string;
+  organization_id?: string;
+};
+
 export type Category = api.CategoryResponse;
 export type Attribute = api.AttributeResponse;
-export type Topic = api.TopicResponse;
+export type Topic = api.TopicResponse<TopicCustomFields>;
+export type Message = api.MessageResponse;
 
 export type ErrorMessage = {
   code: string;
@@ -24,7 +30,7 @@ export type AppMiddleware = Middleware<
   OrderCustomFields,
   OrganizationCustomFields,
   ProductCustomFields,
-  unknown,
+  TopicCustomFields,
   UserCustomFields
 >;
 
@@ -37,17 +43,23 @@ export type AppState = State<
   OrderCustomFields,
   OrganizationCustomFields,
   ProductCustomFields,
-  unknown,
+  TopicCustomFields,
   UserCustomFields
 >;
 
 export type UpdateState = (
-  property: keyof State<OrderCustomFields, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>,
+  property: keyof State<
+    OrderCustomFields,
+    OrganizationCustomFields,
+    ProductCustomFields,
+    TopicCustomFields,
+    UserCustomFields
+  >,
   value: State<
     OrderCustomFields,
     OrganizationCustomFields,
     ProductCustomFields,
-    unknown,
+    TopicCustomFields,
     UserCustomFields
   >[typeof property],
 ) => void;

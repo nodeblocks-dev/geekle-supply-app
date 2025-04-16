@@ -2,17 +2,24 @@ import {MatchingAppDomain} from '@nodeblocks/matching-app-domain';
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
-import {ErrorPage} from './components/Error';
 import {pageSize} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {
   AcceptInvitationPageContainer,
+  ClearStateErrors,
+  Effects,
+  ErrorPage,
   HomePageContainer,
   LoginPageContainer,
+  MessagesPageContainer,
+  OrderPageContainer,
   OrdersPageContainer,
+  OrganizationEditPageContainer,
+  OrganizationShowPageContainer,
   OrganizationSignupCompletePageContainer,
   OrganizationSignupPageContainer,
   OrganizationUpdatePageContainer,
+  PaymentPageContainer,
   ProductCreatePageContainer,
   ProductPageContainer,
   ProductsPageContainer,
@@ -23,14 +30,10 @@ import {
   SettingsPageContainer,
   VerifyEmailSuccessPageContainer,
 } from './container';
-import {OrderPageContainer} from './container/orderPage';
-import {OrganizationEditPageContainer} from './container/organizationEdit';
-import {OrganizationShowPageContainer} from './container/organizationShow';
-import {PaymentPageContainer} from './container/payment';
 import {routes} from './routes';
-import {AppMiddleware, AppState, UpdateState} from './types/common';
-import {OrderCustomFields} from './types/order';
-import type {OrganizationCustomFields} from './types/organization';
+import {type AppMiddleware, type AppState, type TopicCustomFields, type UpdateState} from './types/common';
+import {type OrderCustomFields} from './types/order';
+import {type OrganizationCustomFields} from './types/organization';
 import {type ProductCustomFields} from './types/product';
 import {UserCustomFields} from './types/user';
 import {Footer} from './ui-kit/Footer';
@@ -124,7 +127,7 @@ const invertBackButtonData = ({
     },
     order_by_id: {
       title: state.order?.customer?.name || '',
-      onClick: () => onRedirect(routes.jobApplications),
+      onClick: () => onRedirect(routes.applications),
     },
   };
 };
@@ -139,7 +142,13 @@ const hideNavLinksPaths = [
 
 function App() {
   return (
-    <MatchingAppDomain<OrderCustomFields, OrganizationCustomFields, ProductCustomFields, unknown, UserCustomFields>
+    <MatchingAppDomain<
+      OrderCustomFields,
+      OrganizationCustomFields,
+      ProductCustomFields,
+      TopicCustomFields,
+      UserCustomFields
+    >
       applicationType={['supply']}
       serviceEndpoints={serviceEndpoints.domain}
       logoutRedirectUrl={routes.login}
@@ -202,11 +211,11 @@ function App() {
             break;
           }
           case 'organization_update': {
-            Page = OrganizationEditPageContainer(state, middleware, toast);
+            Page = <OrganizationEditPageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'organization_show_supply': {
-            Page = OrganizationShowPageContainer(state, middleware);
+            Page = <OrganizationShowPageContainer state={state} middleware={middleware} />;
             break;
           }
           case 'user_settings': {
@@ -251,9 +260,14 @@ function App() {
             Page = <OrderPageContainer state={state} middleware={middleware} updateState={updateState} toast={toast} />;
             break;
           }
-          default:
-            Page = <ErrorPage />;
+          case 'topics_and_messages_list': {
+            Page = <MessagesPageContainer state={state} middleware={middleware} updateState={updateState} />;
             break;
+          }
+          default: {
+            Page = <ErrorPage state={state} />;
+            break;
+          }
         }
 
         const isLoggedIn = middleware.isLoggedIn();
@@ -263,9 +277,7 @@ function App() {
 
         const backButton =
           invertNavBar.includes(state.currentPage as (typeof invertNavBar)[number]) && invertData
-            ? {
-                ...invertData,
-              }
+            ? invertData
             : undefined;
 
         const onLogout = async () => {
@@ -273,8 +285,14 @@ function App() {
           middleware.onSuccessLogout(routes.login);
         };
 
+        const onClearErrors = () => {
+          updateState('errors', []);
+        };
+
         return (
           <React.Fragment>
+            {window && <Effects toast={toast} state={state} middleware={middleware} />}
+            <ClearStateErrors currentPage={state.currentPage} onClear={onClearErrors} />
             <ToastContainer
               position="top-center"
               autoClose={3000}
@@ -307,7 +325,7 @@ function App() {
                   : 'main-container-default',
               )}
             >
-              {state.isLoading || (state.currentPage === 'launch_screen' && <LoadingScreen />)}
+              {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}
               {backButton?.onModalClose && backButton?.onModalSubmit && state.isMenuOpen && (
                 <WarningModal onClose={backButton?.onModalClose} onSubmit={backButton?.onModalSubmit} />

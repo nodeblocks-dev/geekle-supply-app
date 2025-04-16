@@ -83,7 +83,7 @@ export const Table: React.FC<TableProps> = ({
     if (currentTab === 'accepted') {
       return [
         {
-          icon: 'mail',
+          icon: 'mail_outline',
           onClick: () => onChatOpen(cell.id, cell.title),
           text: 'メッセージを送る',
         },

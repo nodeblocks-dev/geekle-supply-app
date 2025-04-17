@@ -34,7 +34,7 @@ export function Effects({toast, state, middleware}: EffectsProps) {
   }, [success, path]);
 
   useEffect(() => {
-    if (errors.length > 0 && !ignoreErrorPaths.includes(path)) {
+    if (errors.length > 0 && !ignoreErrorPaths.includes(state.currentPage)) {
       //todo: fix type error
       //@ts-expect-error bad response typing
       const notFoundError = errors.find(({error}) => error?.response?.data?.code?.toLowerCase() === 'not_found');
@@ -46,7 +46,7 @@ export function Effects({toast, state, middleware}: EffectsProps) {
         middleware.redirect(routes.errorPage('unexpected'));
       }
     }
-  }, [errors, middleware, path]);
+  }, [errors, middleware, state.currentPage]);
 
   return <></>;
 }

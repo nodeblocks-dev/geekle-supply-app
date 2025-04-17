@@ -109,6 +109,7 @@
     .nbb-arrow {
         width: 100%;
         text-align: center;
+        margin-top: 16px;
     }
 
     .nbb-sign-up {
@@ -155,7 +156,12 @@
                 align-items: center;
             }
 
-            > :last-child {
+            .nbb-arrow {
+                display: inline-block;
+                margin-left: 16px;
+            }
+
+            >  :nth-child(3) {
                 .nbb-arrow {
                     display: none;
                 }

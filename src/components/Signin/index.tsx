@@ -61,7 +61,6 @@ export function SigninPage({onLogin, isLoading, error}: LoginPageProps) {
               return (
                 <div>
                   <defaultBlocks.PasswordField label="パスワード" placeholder="パスワードを入力" />
-
                   {error && (
                     <Typography type="paragraph" color="error" size="S">
                       {error}

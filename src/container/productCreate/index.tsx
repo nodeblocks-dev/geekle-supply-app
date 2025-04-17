@@ -25,7 +25,6 @@ export const ProductCreatePageContainer: React.FC<ProductCreatePageContainerProp
       />
     );
   }
-   middleware.redirect(routes.errorPage('notFound'));
-
+  middleware.redirect(routes.errorPage('notFound'));
   return null;
 };

@@ -31,7 +31,7 @@ export const AcceptInvitationPageContainer: React.FC<AcceptInvitationPageContain
     );
   }
   toast.error(getErrorMessage(state.errors));
-   middleware.redirect(routes.errorPage('notFound'));
+  middleware.redirect(routes.errorPage('notFound'));
 
   return null;
 };

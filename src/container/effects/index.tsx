@@ -10,6 +10,18 @@ type EffectsProps = {
   middleware: AppMiddleware;
   toast: Toast;
 };
+
+const ignoreErrorPaths = [
+  'organization_signup',
+  'login',
+  'organization_signup_complete',
+  'reset_password_request',
+  'reset_password_submit',
+  'reset_password_success',
+  'accept_invitation',
+  'user_settings',
+];
+
 export function Effects({toast, state, middleware}: EffectsProps) {
   const path = window?.location?.pathname || '';
   const success = toast.success;
@@ -22,7 +34,7 @@ export function Effects({toast, state, middleware}: EffectsProps) {
   }, [success, path]);
 
   useEffect(() => {
-    if (errors.length > 0) {
+    if (errors.length > 0 && !ignoreErrorPaths.includes(state.currentPage)) {
       //todo: fix type error
       //@ts-expect-error bad response typing
       const notFoundError = errors.find(({error}) => error?.response?.data?.code?.toLowerCase() === 'not_found');
@@ -34,7 +46,7 @@ export function Effects({toast, state, middleware}: EffectsProps) {
         middleware.redirect(routes.errorPage('unexpected'));
       }
     }
-  }, [errors, middleware]);
+  }, [errors, middleware, state.currentPage]);
 
   return <></>;
 }

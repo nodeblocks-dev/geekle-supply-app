@@ -68,7 +68,7 @@ export const Hero = ({onRedirect}: HeroProps) => {
   return (
     <HeroBlock
       byline=""
-      buttonText="無料登録して求人を探す"
+      buttonText="無料で利用申し込み"
       secondaryText={
         <div>
           <h3 className="blue-text">

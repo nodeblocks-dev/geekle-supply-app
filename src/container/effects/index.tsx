@@ -1,14 +1,15 @@
-import {useEffect} from 'react';
+import {useEffect, useRef} from 'react';
 
 import {successMessages} from '../../constants';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, UpdateState} from '../../types/common';
 import {Toast} from '../../types/common';
 
 type EffectsProps = {
   state: AppState;
   middleware: AppMiddleware;
   toast: Toast;
+  updateState: UpdateState;
 };
 
 const ignoreErrorPaths = [
@@ -22,10 +23,12 @@ const ignoreErrorPaths = [
   'user_settings',
 ];
 
-export function Effects({toast, state, middleware}: EffectsProps) {
+export function Effects({toast, state, middleware, updateState}: EffectsProps) {
   const path = window?.location?.pathname || '';
   const success = toast.success;
   const errors = state.errors;
+
+  const updateStateRef = useRef(updateState);
 
   useEffect(() => {
     if (path.includes('settings/verify-change-email-success')) {
@@ -47,6 +50,10 @@ export function Effects({toast, state, middleware}: EffectsProps) {
       }
     }
   }, [errors, middleware, state.currentPage]);
+
+  useEffect(() => {
+    updateStateRef.current('isMenuOpen', false);
+  }, [state.currentPage]);
 
   return <></>;
 }

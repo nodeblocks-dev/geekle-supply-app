@@ -291,7 +291,7 @@ function App() {
 
         return (
           <React.Fragment>
-            {window && <Effects toast={toast} state={state} middleware={middleware} />}
+            {window && <Effects toast={toast} state={state} middleware={middleware} updateState={updateState} />}
             <ClearStateErrors currentPage={state.currentPage} onClear={onClearErrors} />
             <ToastContainer
               position="top-center"

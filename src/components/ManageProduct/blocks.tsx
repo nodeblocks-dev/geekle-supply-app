@@ -323,6 +323,7 @@ export const AdditionalInfoBlock = ({
                   name={'additionalInformation'}
                   label={'勤務地に関する備考'}
                   placeholder="勤務地に関する備考を入力"
+                  labelWeight="regular"
                   inputType={'multiline'}
                   onChange={handleChangeConfig('additionalInformation')}
                   errorText={error.field === 'additionalInformation' ? error.message : ''}

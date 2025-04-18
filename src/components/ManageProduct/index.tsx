@@ -79,6 +79,21 @@ export type ConfigDataT = Partial<{
   };
 }>;
 
+const requiredFields: (keyof ConfigDataT)[] = [
+  'name',
+  'categoryId',
+  'compensation_type',
+  'compensation_amount',
+  'contract_months',
+  'description',
+  'position_requirements',
+  'skills',
+  'addressLine1',
+  'addressLine2',
+  'work_start_time',
+  'work_end_time',
+];
+
 //todo: wait for remove control from the component
 export const ManageProduct = ({
   product,
@@ -148,9 +163,22 @@ export const ManageProduct = ({
     setIsModalOpen(true);
   };
 
+  const hasEmptyRequiredFields = requiredFields.some(field => {
+    const value = configData[field];
+    if (typeof value === 'string') {
+      return value.trim() === '';
+    }
+    if (Array.isArray(value)) {
+      return value.length === 0;
+    }
+
+    return !value;
+  });
+
   return (
     <React.Fragment>
       <CreateProductBlock
+        data={configData}
         onSubmit={async forms => {
           const data = {
             ...configData,
@@ -235,6 +263,7 @@ export const ManageProduct = ({
                       icon: 'task_alt',
                       fill: 'fill',
                       type: 'submit',
+                      disabled: hasEmptyRequiredFields,
                     },
                   }}
                   blockOrder={['submitButton']}

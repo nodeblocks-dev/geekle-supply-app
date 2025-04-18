@@ -251,7 +251,6 @@ export const BasicInfoBlock = ({
               />
             ),
           },
-
           blockOrder: [
             'title',
             'categories',

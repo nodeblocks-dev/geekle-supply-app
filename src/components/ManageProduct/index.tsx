@@ -217,6 +217,7 @@ export const ManageProduct = ({
             ),
             actions: (
               <CreateProductActions
+                control={control}
                 buttons={{
                   submit: {
                     label: '保存',

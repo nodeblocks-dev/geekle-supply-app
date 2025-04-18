@@ -53,7 +53,7 @@ export const Merits = ({onRedirect}: MeritsProps) => {
       </MeritBlock.Content>
       <MeritBlock.ActionBar>
         <div onClick={onRedirect}>
-          <MeritBlock.Button>無料登録して求人を探す</MeritBlock.Button>
+          <MeritBlock.Button>無料で利用申し込み</MeritBlock.Button>
         </div>
       </MeritBlock.ActionBar>
     </MeritBlock.Root>
@@ -99,7 +99,7 @@ export const HowToUse = () => {
       title="STEPS"
       className="how-to-use"
       linkHref={routes.signUp}
-      linkText="無料登録して求人を探す"
+      linkText="無料で利用申し込み"
       list={[
         {
           title: '利用申し込み',

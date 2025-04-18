@@ -7,7 +7,14 @@
 }
 
 .blue-text {
-    color: var(--color-text-accent-primary)
+    color: var(--color-text-accent-primary);
+    display: inline-flex;
+    flex-direction: row;
+    gap: 4px;
+}
+
+.blue-text > h3 {
+    color: var(--color-text-mid-emphasis) !important;
 }
 
 .nbb-hero-block {

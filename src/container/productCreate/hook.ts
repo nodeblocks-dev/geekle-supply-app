@@ -15,7 +15,20 @@ export const useProductCreatePage = (
     if (!state.sessionState?.tenantId) {
       return;
     }
-    const res = await middleware.onCreateProduct(state.sessionState.tenantId, data);
+    const res = await middleware.onCreateProduct(state.sessionState.tenantId, {
+      ...data,
+      variants: [
+        {
+          description: '',
+          title: '',
+          price: {
+            amount: 0,
+            currency: 'JPY',
+          },
+          sku: '',
+        },
+      ],
+    });
     if (res.ok) {
       toast.success(successMessages.PRODUCT_CREATED);
       middleware.redirect(routes.productById(res.value.id));

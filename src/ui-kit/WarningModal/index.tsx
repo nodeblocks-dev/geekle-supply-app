@@ -31,7 +31,7 @@ export const WarningModal = ({onClose, onSubmit}: WarningModalProps) => {
             label: 'OK',
             onClick: onSubmit,
             variant: 'solid',
-            colorType: 'danger',
+            colorType: 'primary',
             size: 'M',
             textWeight: 'normal',
           },

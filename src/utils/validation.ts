@@ -145,6 +145,7 @@ export const validateCompanyName = (value: string): ValidationResult => {
 };
 
 export const validateSelectedOption = (value: string): ValidationResult => {
+  console.log(value);
   // Empty check
   if (!value) {
     return {isValid: false, errorMessage: 'オプションを選択してください'};

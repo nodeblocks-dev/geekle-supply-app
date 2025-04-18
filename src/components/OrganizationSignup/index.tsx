@@ -59,9 +59,11 @@ const validatorMap: Record<keys, (data: never) => ValidationResult> = {
 
 export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) => {
   const [formErrors, setFormErrors] = useState<Partial<Record<keys, string>>>({});
+  const [isFilled, setIsFilled] = useState<Partial<Record<keys, boolean>>>({});
 
-  const validateHandler = (name: keys, validator: (data: never) => ValidationResult) => (value: unknown) => {
-    if (value === null) return false;
+  const isAllFilled = Object.keys(validatorMap).every(key => !!isFilled[key as keys]);
+
+  const validateHandler = (name: keys, validator: (data: never) => ValidationResult) => (value: string | null) => {
     const result = validator(value as never);
     setFormErrors(prev => {
       if (!result.isValid) {
@@ -71,6 +73,9 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
         delete newErrors[name];
         return newErrors;
       }
+    });
+    setIsFilled(prev => {
+      return {...prev, [name]: result.isValid};
     });
     return result.isValid;
   };
@@ -265,7 +270,10 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
                 プライバシーポリシ<Typography>に同意</Typography>
               </Typography>
             ),
-            onChange: validateHandler('privacy_agreement', validatorMap.privacy_agreement),
+            onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+              const handler = validateHandler('privacy_agreement', validatorMap.privacy_agreement);
+              handler(e.target.checked ? 'on' : null);
+            },
             message: formErrors.privacy_agreement,
           },
           CheckUserAgreement: {
@@ -275,13 +283,16 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
                 利用規約<Typography>に同意</Typography>
               </Typography>
             ),
-            onChange: validateHandler('user_agreement', validatorMap.user_agreement),
+            onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
+              const handler = validateHandler('user_agreement', validatorMap.user_agreement);
+              handler(e.target.checked ? 'on' : null);
+            },
             message: formErrors.user_agreement,
           },
         },
         SubmitButton: {
           label: <Typography color="text-on-primary">申し込む</Typography>,
-          disable: Object.keys(formErrors).length > 0,
+          disable: Object.keys(formErrors).length > 0 || !isAllFilled,
         },
       }}
     />

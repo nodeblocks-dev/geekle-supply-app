@@ -84,7 +84,7 @@ export function ProductsList({
               edit: '編集',
               private: '非公開',
               public: '公開',
-              unarchive: '復元',
+              unarchive: 'アーカイブから復元',
             },
             tabs: {
               archive: 'アーカイブ',

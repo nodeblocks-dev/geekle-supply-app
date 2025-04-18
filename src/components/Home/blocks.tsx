@@ -53,7 +53,7 @@ export const Merits = ({onRedirect}: MeritsProps) => {
       </MeritBlock.Content>
       <MeritBlock.ActionBar>
         <div onClick={onRedirect}>
-          <MeritBlock.Button>無料登録して求人を探す</MeritBlock.Button>
+          <MeritBlock.Button className="merit-button">無料登録して求人を探す</MeritBlock.Button>
         </div>
       </MeritBlock.ActionBar>
     </MeritBlock.Root>

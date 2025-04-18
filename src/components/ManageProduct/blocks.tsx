@@ -61,7 +61,7 @@ export const MainInfoBlock = ({
               <InputText
                 name={'name'}
                 label="タイトル"
-                placeholder="週3日勤務！美容系新規サービス立ち上げを支えるエンジニアを募集"
+                placeholder="タイトルを入力"
                 characterLimit={100}
                 isRequired
                 value={configData.name}

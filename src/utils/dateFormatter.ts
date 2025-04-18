@@ -40,7 +40,7 @@ export const isTheSameDay = (date1: string, date2: string): boolean => {
   return date1Obj.toDateString() === date2Obj.toDateString();
 };
 
-export const setTime = (date?: string, time?: string): string => {
+export const setTimeToDate = (date?: string, time?: string): string => {
   if (!date || !time) return '';
   const dateObj = new Date(date);
   const [hours, minutes] = time.split(':').map(Number);

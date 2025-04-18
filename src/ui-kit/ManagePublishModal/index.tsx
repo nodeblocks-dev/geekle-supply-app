@@ -6,7 +6,7 @@ import {useState} from 'react';
 import {ManageProductStatusModal} from '../../hooks/product';
 import {ScheduleTimeData} from '../../types/product';
 import {CustomProduct} from '../../types/product';
-import {formatDate, getTime} from '../../utils/dateFormatter';
+import {formatDate, getTime, setTimeToDate} from '../../utils/dateFormatter';
 export type BaseSubmitModalProps = {
   product: CustomProduct;
   onClose: () => void;
@@ -82,6 +82,11 @@ export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitM
     onSubmit();
   };
 
+  const start = setTimeToDate(time.start_date, time.start_time);
+  const end = setTimeToDate(time.end_date, time.end_time);
+
+  const isStartLowerThanEnd = start < end;
+
   if (status === 'schedule') {
     return (
       <Modal
@@ -136,6 +141,9 @@ export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitM
                 onChange={handleChange}
               />
             </Spacing>
+            {!isStartLowerThanEnd && (
+              <Typography color="error">公開開始日時が公開終了日時より前になっています。</Typography>
+            )}
           </Spacing>
         }
         actionItems={[
@@ -153,6 +161,7 @@ export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitM
             button1: {
               label: '保存',
               onClick: handleSubmit,
+              isDisabled: !isStartLowerThanEnd,
               variant: 'solid',
               colorType: 'primary',
               size: 'M',

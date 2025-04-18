@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {successMessages} from '../constants';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../types/common';
 import {PublicationStatus, ScheduleTimeData} from '../types/product';
-import {setTime} from '../utils/dateFormatter';
+import {setTimeToDate} from '../utils/dateFormatter';
 
 export type ManageProductStatusModal = {
   type: 'archive' | 'unarchive' | 'private' | 'public' | 'schedule';
@@ -68,8 +68,8 @@ export const useManageProductStatus = (
       toast.success(successMessages.PRODUCT_PUBLIC);
     }
     if (modal?.type === 'schedule' && data) {
-      const start = setTime(data.start_date, data.start_time);
-      const end = setTime(data.end_date, data.end_time);
+      const start = setTimeToDate(data.start_date, data.start_time);
+      const end = setTimeToDate(data.end_date, data.end_time);
       await middleware.onUpdateProduct(modal.id, {
         publication: {
           since: start,

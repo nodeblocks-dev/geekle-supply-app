@@ -33,13 +33,14 @@ export function Effects({toast, state, middleware, updateState}: EffectsProps) {
     if (errors?.length) {
       updateStateRef.current('errors', []);
     }
-    if (state.isMenuOpen) {
-      updateStateRef.current('isMenuOpen', false);
-    }
     if (!errors?.length) {
       setPage(state.currentPage);
     }
-  }, [state.currentPage, state.isMenuOpen, errors]);
+  }, [state.currentPage, errors]);
+
+  useEffect(() => {
+    updateStateRef.current('isMenuOpen', false);
+  }, [state.currentPage]);
 
   useEffect(() => {
     const path = window?.location?.pathname || '';

@@ -40,19 +40,12 @@ export const isTheSameDay = (date1: string, date2: string): boolean => {
   return date1Obj.toDateString() === date2Obj.toDateString();
 };
 
-export const setTime = (date?: string, time?: string): string => {
+export const setTimeToDate = (date?: string, time?: string): string => {
   if (!date || !time) return '';
   const dateObj = new Date(date);
   const [hours, minutes] = time.split(':').map(Number);
   dateObj.setHours(hours, minutes, 0, 0);
-
-  const year = dateObj.getFullYear();
-  const month = String(dateObj.getMonth() + 1).padStart(2, '0');
-  const day = String(dateObj.getDate()).padStart(2, '0');
-  const formattedHours = String(hours).padStart(2, '0');
-  const formattedMinutes = String(minutes).padStart(2, '0');
-
-  return `${year}-${month}-${day}T${formattedHours}:${formattedMinutes}:00.000Z`;
+  return dateObj.toISOString();
 };
 
 export const getTime = (date?: string): {date: string; time: string} => {

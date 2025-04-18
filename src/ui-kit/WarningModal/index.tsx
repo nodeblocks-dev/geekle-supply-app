@@ -3,13 +3,22 @@ import {Modal} from '@basaldev/blocks-frontend-framework';
 export type WarningModalProps = {
   onClose: () => void;
   onSubmit: () => void;
+  title?: string;
+  label?: string;
+  color?: 'primary' | 'danger';
 };
 
-export const WarningModal = ({onClose, onSubmit}: WarningModalProps) => {
+export const WarningModal = ({
+  onClose,
+  onSubmit,
+  title = '編集中の内容を破棄しますか?',
+  label = 'OK',
+  color = 'primary',
+}: WarningModalProps) => {
   return (
     <Modal
       displayModal={true}
-      title="編集中の内容を破棄しますか?"
+      title={title}
       contentFill="fill0"
       headerAlign="center"
       contentAlign="center"
@@ -28,10 +37,10 @@ export const WarningModal = ({onClose, onSubmit}: WarningModalProps) => {
             textWeight: 'normal',
           },
           button1: {
-            label: 'OK',
+            label: label,
             onClick: onSubmit,
             variant: 'solid',
-            colorType: 'primary',
+            colorType: color,
             size: 'M',
             textWeight: 'normal',
           },

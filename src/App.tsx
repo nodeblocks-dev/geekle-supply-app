@@ -242,7 +242,14 @@ function App() {
             break;
           }
           case 'supply_product_update': {
-            Page = <ProductUpdatePageContainer state={state} middleware={middleware} toast={toast} />;
+            Page = (
+              <ProductUpdatePageContainer
+                state={state}
+                middleware={middleware}
+                toast={toast}
+                updateState={updateState}
+              />
+            );
             break;
           }
           case 'verify_email_success': {

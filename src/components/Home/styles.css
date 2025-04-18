@@ -7,7 +7,14 @@
 }
 
 .blue-text {
-    color: var(--color-text-accent-primary)
+    color: var(--color-text-accent-primary);
+    display: inline-flex;
+    flex-direction: row;
+    gap: 4px;
+}
+
+.blue-text > h3 {
+    color: var(--color-text-mid-emphasis) !important;
 }
 
 .nbb-hero-block {
@@ -100,6 +107,11 @@
         }
        }
     }
+
+    .merit-button {
+        height: 60px;
+        width: 360px;
+    }
 }
 
 
@@ -116,7 +128,10 @@
         a {
             display: block;
             width: 100%;
-            text-align: center;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             padding: 13px 24px;
         }
     }

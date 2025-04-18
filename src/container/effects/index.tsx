@@ -56,10 +56,12 @@ export function Effects({toast, state, middleware, updateState}: EffectsProps) {
       const notFoundError = errors.find(({error}) => error?.response?.data?.code?.toLowerCase() === 'not_found');
       if (notFoundError) {
         middleware.redirect(routes.errorPage('notFound'));
+        return;
       }
       const unexpectedError = errors.find(({code}) => code?.toLowerCase() === 'api_error');
       if (unexpectedError) {
         middleware.redirect(routes.errorPage('unexpected'));
+        return;
       }
       updateStateRef.current('errors', []);
     }

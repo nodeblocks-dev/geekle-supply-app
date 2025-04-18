@@ -6,8 +6,6 @@ import {PaymentPageResultData} from './types';
 export const usePaymentPage = (state: AppState): ResultRender<PaymentPageResultData> => {
   const paymentDashboardData = state.paymentDashboardUrl as unknown as PaymentDashboardData;
 
-  console.log('state.isLoading', paymentDashboardData);
-
   if (!paymentDashboardData) {
     return {
       type: 'render',

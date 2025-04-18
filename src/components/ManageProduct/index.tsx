@@ -2,10 +2,11 @@ import './styles.css';
 
 import {CreateProduct as CreateProductBlock, CreateProductActions} from '@nodeblocks/frontend-create-product-block';
 import {Category} from '@nodeblocks/matching-app-domain';
-import {useState} from 'react';
+import React, {useState} from 'react';
 
 import {Attribute} from '../../types/common';
 import {CreateProduct, CustomProduct} from '../../types/product';
+import {WarningModal} from '../../ui-kit/WarningModal';
 import {validateArray, validateNumber, validateRequired} from '../../utils/validation';
 import {AdditionalInfoBlock, BasicInfoBlock, MainInfoBlock} from './blocks';
 
@@ -87,6 +88,7 @@ export const ManageProduct = ({
   onUploadAttachment,
   onDeleteAttachment,
 }: ProductCreateProps) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [error, setError] = useState<{field: string; message: string}>({field: '', message: ''});
   const [configData, setConfigData] = useState<ConfigDataT>({
     name: product?.name,
@@ -112,7 +114,6 @@ export const ManageProduct = ({
       id: product?.imageIds?.[0] || '',
     },
   });
-  const [isUploading, setIsUploading] = useState(false);
 
   const handleChangeConfig = (key: keyof ConfigDataT) => (value: string | null) => {
     if (key === 'categoryId') {
@@ -127,115 +128,131 @@ export const ManageProduct = ({
   };
 
   const handleUploadAttachment = async (file: File[]) => {
-    setIsUploading(true);
     const result = await onUploadAttachment(file);
     if (result) {
       setConfigData(prev => ({...prev, image: {url: result.url, id: result.id}}));
     }
-    setIsUploading(false);
   };
 
   const handleDeleteAttachment = async () => {
-    setIsUploading(true);
     await onDeleteAttachment();
     setConfigData(prev => ({...prev, image: {url: '', id: ''}}));
-    setIsUploading(false);
+    setIsModalOpen(false);
+  };
+
+  const onAtachmentModalClose = () => {
+    setIsModalOpen(false);
+  };
+
+  const onAtachmentModalOpen = () => {
+    setIsModalOpen(true);
   };
 
   return (
-    <CreateProductBlock
-      onSubmit={async forms => {
-        const data = {
-          ...configData,
-          ...forms,
-        };
-        const result = validateFields(data);
-        if (!result.isValid) {
-          setError(result.error);
-          return;
-        }
+    <React.Fragment>
+      <CreateProductBlock
+        onSubmit={async forms => {
+          const data = {
+            ...configData,
+            ...forms,
+          };
+          const result = validateFields(data);
+          if (!result.isValid) {
+            setError(result.error);
+            return;
+          }
 
-        const obj = {
-          name: data.name,
-          categoryId: data.categoryId,
-          description: data.description,
-          additionalInformation: data.additionalInformation,
-          attributes: [
-            {
-              attributeId: attributes?.[0]?.id,
-              value: data.skills,
+          const obj = {
+            name: data.name,
+            categoryId: data.categoryId,
+            description: data.description,
+            additionalInformation: data.additionalInformation,
+            attributes: [
+              {
+                attributeId: attributes?.[0]?.id,
+                value: data.skills,
+              },
+            ],
+            addressLine1: data.addressLine1,
+            addressLine2: data.addressLine2,
+            customFields: {
+              contract_months: Number(data.contract_months),
+              position_requirements: data.position_requirements,
+              supports_remote_work: Boolean((data.supports_remote_work || []).length > 0),
+              work_compensation: data.work_compensation,
+              work_start_time: data.work_start_time,
+              work_end_time: data.work_end_time,
+              compensation_amount: data.compensation_amount,
+              compensation_type: data.compensation_type,
             },
-          ],
-          addressLine1: data.addressLine1,
-          addressLine2: data.addressLine2,
-          customFields: {
-            contract_months: Number(data.contract_months),
-            position_requirements: data.position_requirements,
-            supports_remote_work: Boolean((data.supports_remote_work || []).length > 0),
-            work_compensation: data.work_compensation,
-            work_start_time: data.work_start_time,
-            work_end_time: data.work_end_time,
-            compensation_amount: data.compensation_amount,
-            compensation_type: data.compensation_type,
-          },
-          imageIds: configData.image?.id ? [configData.image?.id] : [],
-        } as CreateProduct;
+            imageIds: configData.image?.id ? [configData.image?.id] : [],
+          } as CreateProduct;
 
-        await onSubmit(obj);
-      }}
-    >
-      {({defaultBlocks, control}) => {
-        return {
-          blocks: {
-            ...defaultBlocks,
-            mainInfo: (
-              <MainInfoBlock
-                control={control as never}
-                isUploading={isUploading}
-                handleDeleteAttachment={handleDeleteAttachment}
-                handleUploadAttachment={handleUploadAttachment}
-                configData={configData}
-                error={error}
-                handleChangeConfig={handleChangeConfig}
-              />
-            ),
-            basicInfo: (
-              <BasicInfoBlock
-                control={control as never}
-                configData={configData}
-                error={error}
-                categories={categories}
-                attributes={attributes}
-                handleSelectConfig={handleSelectConfig}
-                handleChangeConfig={handleChangeConfig}
-              />
-            ),
-            additionalInfo: (
-              <AdditionalInfoBlock
-                control={control as never}
-                configData={configData}
-                error={error}
-                handleChangeConfig={handleChangeConfig}
-                handleSelectConfig={handleSelectConfig}
-              />
-            ),
-            actions: (
-              <CreateProductActions
-                control={control}
-                buttons={{
-                  submit: {
-                    label: '保存',
-                    icon: 'task_alt',
-                    fill: 'fill',
-                    type: 'submit',
-                  },
-                }}
-                blockOrder={['submitButton']}
-              />
-            ),
-          },
-        };
-      }}
-    </CreateProductBlock>
+          await onSubmit(obj);
+        }}
+      >
+        {({defaultBlocks, control}) => {
+          return {
+            blocks: {
+              ...defaultBlocks,
+              mainInfo: (
+                <MainInfoBlock
+                  control={control as never}
+                  isUploading={false}
+                  handleDeleteAttachment={onAtachmentModalOpen}
+                  handleUploadAttachment={handleUploadAttachment}
+                  configData={configData}
+                  error={error}
+                  handleChangeConfig={handleChangeConfig}
+                />
+              ),
+              basicInfo: (
+                <BasicInfoBlock
+                  control={control as never}
+                  configData={configData}
+                  error={error}
+                  categories={categories}
+                  attributes={attributes}
+                  handleSelectConfig={handleSelectConfig}
+                  handleChangeConfig={handleChangeConfig}
+                />
+              ),
+              additionalInfo: (
+                <AdditionalInfoBlock
+                  control={control as never}
+                  configData={configData}
+                  error={error}
+                  handleChangeConfig={handleChangeConfig}
+                  handleSelectConfig={handleSelectConfig}
+                />
+              ),
+              actions: (
+                <CreateProductActions
+                  control={control}
+                  buttons={{
+                    submit: {
+                      label: '保存',
+                      icon: 'task_alt',
+                      fill: 'fill',
+                      type: 'submit',
+                    },
+                  }}
+                  blockOrder={['submitButton']}
+                />
+              ),
+            },
+          };
+        }}
+      </CreateProductBlock>
+      {isModalOpen && (
+        <WarningModal
+          onClose={onAtachmentModalClose}
+          onSubmit={handleDeleteAttachment}
+          title="画像を削除しますか?"
+          label="削除"
+          color="danger"
+        />
+      )}
+    </React.Fragment>
   );
 };

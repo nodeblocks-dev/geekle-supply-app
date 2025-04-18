@@ -2,7 +2,7 @@ import React from 'react';
 
 import {ManageProduct} from '../../components/ManageProduct';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 import {useProductUpdatePage} from './hook';
 
@@ -10,6 +10,7 @@ export type ProductUpdatePageContainerProps = {
   state: AppState;
   middleware: AppMiddleware;
   toast: Toast;
+  updateState: UpdateState;
 };
 
 export const ProductUpdatePageContainer: React.FC<ProductUpdatePageContainerProps> = ({state, middleware, toast}) => {

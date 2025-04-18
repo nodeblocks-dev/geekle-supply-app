@@ -115,6 +115,10 @@ export const ManageProduct = ({
   const [isUploading, setIsUploading] = useState(false);
 
   const handleChangeConfig = (key: keyof ConfigDataT) => (value: string | null) => {
+    if (key === 'categoryId') {
+      setConfigData(prev => ({...prev, skills: [], [key]: value || ''}));
+      return;
+    }
     setConfigData(prev => ({...prev, [key]: value || ''}));
   };
 
@@ -217,6 +221,7 @@ export const ManageProduct = ({
             ),
             actions: (
               <CreateProductActions
+                control={control}
                 buttons={{
                   submit: {
                     label: '保存',

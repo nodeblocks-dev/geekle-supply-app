@@ -9,7 +9,7 @@ export const WarningModal = ({onClose, onSubmit}: WarningModalProps) => {
   return (
     <Modal
       displayModal={true}
-      title="画像を削除しますか？"
+      title="編集中の内容を破棄しますか?"
       contentFill="fill0"
       headerAlign="center"
       contentAlign="center"
@@ -28,10 +28,10 @@ export const WarningModal = ({onClose, onSubmit}: WarningModalProps) => {
             textWeight: 'normal',
           },
           button1: {
-            label: '削除',
+            label: 'OK',
             onClick: onSubmit,
             variant: 'solid',
-            colorType: 'danger',
+            colorType: 'primary',
             size: 'M',
             textWeight: 'normal',
           },

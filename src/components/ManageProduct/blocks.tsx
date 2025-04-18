@@ -61,7 +61,7 @@ export const MainInfoBlock = ({
               <InputText
                 name={'name'}
                 label="タイトル"
-                placeholder="週3日勤務！美容系新規サービス立ち上げを支えるエンジニアを募集"
+                placeholder="タイトルを入力"
                 characterLimit={100}
                 isRequired
                 value={configData.name}
@@ -251,7 +251,6 @@ export const BasicInfoBlock = ({
               />
             ),
           },
-
           blockOrder: [
             'title',
             'categories',
@@ -324,6 +323,7 @@ export const AdditionalInfoBlock = ({
                   name={'additionalInformation'}
                   label={'勤務地に関する備考'}
                   placeholder="勤務地に関する備考を入力"
+                  labelWeight="regular"
                   inputType={'multiline'}
                   onChange={handleChangeConfig('additionalInformation')}
                   errorText={error.field === 'additionalInformation' ? error.message : ''}

@@ -23,7 +23,6 @@ export const useProductCreatePage = (
           title: '',
           price: {
             amount: 0,
-            currency: 'JPY',
           },
           sku: '',
         },

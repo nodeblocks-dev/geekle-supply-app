@@ -2,8 +2,7 @@ import {useState} from 'react';
 
 import {successMessages} from '../constants';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../types/common';
-import {PublicationStatus, ScheduleTimeData} from '../types/product';
-import {setTimeToDate} from '../utils/dateFormatter';
+import {PublicationStatus} from '../types/product';
 
 export type ManageProductStatusModal = {
   type: 'archive' | 'unarchive' | 'private' | 'public' | 'schedule';
@@ -38,7 +37,7 @@ export const useManageProductStatus = (
     }
   };
 
-  const onSubmitModal = async (data?: ScheduleTimeData) => {
+  const onSubmitModal = async (data?: {start: string; end: string}) => {
     if (modal?.type === 'archive') {
       await middleware.onUpdateProduct(modal.id, {
         publication: {
@@ -67,16 +66,14 @@ export const useManageProductStatus = (
       toast.success(successMessages.PRODUCT_PUBLIC);
     }
     if (modal?.type === 'schedule' && data) {
-      const start = setTimeToDate(data.start_date, data.start_time || '00:00');
-      const end = setTimeToDate(data.end_date, data.end_time || '23:59');
       await middleware.onUpdateProduct(modal.id, {
         publication: {
-          since: start,
-          until: end,
+          since: data.start,
+          until: data.end,
         },
       });
       toast.success(successMessages.PRODUCT_SCHEDULED);
-      updateProduct(modal.id, undefined, {since: start, until: end});
+      updateProduct(modal.id, undefined, {since: data.start, until: data.end});
     }
     setModal(undefined);
   };

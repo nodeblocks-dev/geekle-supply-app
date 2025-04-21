@@ -1,11 +1,11 @@
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import React, {useEffect, useState} from 'react';
 
-import {translationsStatus} from '../../translations';
 import {CustomProduct, PublicationStatus} from '../../types/product';
 import {SelectWithIcons} from '../../ui-kit/SelectWithIcons';
 import cx from '../../utils/cx';
 import {formatDate} from '../../utils/dateFormatter';
+import {getPublicationStatus} from '../../utils/productFormatter';
 
 export type ApplicationPageFooterProps = {
   onProductUnarchive: (id: string) => void;
@@ -90,7 +90,6 @@ export const ApplicationPageFooter = ({
 export type HeaderBlockProps = {
   name: string;
   status: CustomProduct['publication']['status'];
-  color: 'blue' | 'gray';
   since: string;
   until: string;
   createdAt: string;
@@ -101,13 +100,14 @@ export type HeaderBlockProps = {
 export const HeaderBlock = ({
   name,
   status,
-  color,
   since,
   until,
   createdAt,
   updatedAt,
   onRedirectToProductPage,
 }: HeaderBlockProps) => {
+  const {isActive, text} = getPublicationStatus(status, since, until);
+
   return (
     <div className={'product-header-container'}>
       <div className="product-header-status-container">
@@ -120,8 +120,8 @@ export const HeaderBlock = ({
               ステータス
             </Typography>
           </div>
-          <div className={cx('product-status-block', color)}>
-            <Typography size="S">{translationsStatus[status]}</Typography>
+          <div className={cx('product-status-block', isActive ? 'blue' : 'gray')}>
+            <Typography size="S">{text}</Typography>
           </div>
         </div>
       </div>

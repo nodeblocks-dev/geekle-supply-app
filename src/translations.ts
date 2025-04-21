@@ -1,5 +1,4 @@
 import {OrderStatus} from './types/order';
-import {CustomProduct} from './types/product';
 
 export const translations = {
   categories: {
@@ -24,12 +23,6 @@ export const translations = {
     mobile_app: 'モバイルアプリ',
     data_science: 'データサイエンス',
   },
-};
-
-export const translationsStatus: Record<CustomProduct['publication']['status'], string> = {
-  ACTIVE: '公開中',
-  ARCHIVED: 'アーカイブ',
-  DRAFT: '非公開',
 };
 
 export const translationsOrderStatus: Record<OrderStatus, string> = {

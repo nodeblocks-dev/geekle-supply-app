@@ -126,7 +126,7 @@ export const ManageProduct = ({
       //todo: fix return type of the api
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       //@ts-ignore
-      id: product?.imageIds?.[0] || '',
+      id: product?.images?.[0]?.id || '',
     },
   });
 
@@ -150,6 +150,7 @@ export const ManageProduct = ({
   };
 
   const handleDeleteAttachment = async () => {
+    console.log('clicked');
     await onDeleteAttachment();
     setConfigData(prev => ({...prev, image: {url: '', id: ''}}));
     setIsModalOpen(false);

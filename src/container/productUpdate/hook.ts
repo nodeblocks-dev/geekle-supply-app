@@ -44,10 +44,14 @@ export const useProductUpdatePage = (
   };
 
   const onDeleteAttachment = async (): Promise<boolean> => {
-    if (!state.sessionState?.tenantId || !state.productAttachment?.id) {
+    //todo: fix return type of the api
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-ignore
+    const id = state.productAttachment?.id || state?.product?.images?.[0]?.id;
+    if (!state.sessionState?.tenantId || !id) {
       return false;
     }
-    const res = await middleware.onDeleteProductAttachment(state.sessionState.tenantId, state.productAttachment.id);
+    const res = await middleware.onDeleteProductAttachment(state.sessionState.tenantId, id);
     if (!res.ok) {
       toast.error(getErrorMessage([res.error]));
       return false;

@@ -20,22 +20,21 @@ export const useManageProductStatus = (
 
   //todo: this should be handled by the domain layer
   const updateProduct = (id: string, status?: PublicationStatus, data?: {since?: string; until?: string}) => {
+    if (state.product?.id === id) {
+      updateState('product', {
+        ...state.product,
+        publication: {
+          ...state.product.publication,
+          status: status || state.product.publication.status,
+          ...(data && {since: data.since, until: data.until}),
+        },
+      });
+    }
     if (state.products?.find(product => product.id === id)) {
-      if (state.product?.id === id) {
-        updateState('product', {
-          ...state.product,
-          publication: {
-            ...state.product.publication,
-            status: status || state.product.publication.status,
-            ...(data && {since: data.since, until: data.until}),
-          },
-        });
-      } else {
-        updateState(
-          'products',
-          state.products?.filter(product => product.id !== id),
-        );
-      }
+      updateState(
+        'products',
+        state.products?.filter(product => product.id !== id),
+      );
     }
   };
 
@@ -68,8 +67,8 @@ export const useManageProductStatus = (
       toast.success(successMessages.PRODUCT_PUBLIC);
     }
     if (modal?.type === 'schedule' && data) {
-      const start = setTimeToDate(data.start_date, data.start_time);
-      const end = setTimeToDate(data.end_date, data.end_time);
+      const start = setTimeToDate(data.start_date, data.start_time || '00:00');
+      const end = setTimeToDate(data.end_date, data.end_time || '23:59');
       await middleware.onUpdateProduct(modal.id, {
         publication: {
           since: start,
@@ -79,6 +78,7 @@ export const useManageProductStatus = (
       toast.success(successMessages.PRODUCT_SCHEDULED);
       updateProduct(modal.id, undefined, {since: start, until: end});
     }
+    setModal(undefined);
   };
 
   const onCloseModal = () => {

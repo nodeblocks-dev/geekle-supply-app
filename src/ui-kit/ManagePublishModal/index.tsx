@@ -82,8 +82,8 @@ export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitM
     onSubmit();
   };
 
-  const start = setTimeToDate(time.start_date, time.start_time);
-  const end = setTimeToDate(time.end_date, time.end_time);
+  const start = setTimeToDate(time.start_date, time.start_time || '00:00');
+  const end = setTimeToDate(time.end_date, time.end_time || '23:59');
 
   const isStartLowerThanEnd = !time.start_date || !time.end_date ? true : start < end;
 

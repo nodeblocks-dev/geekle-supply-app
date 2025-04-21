@@ -42,7 +42,6 @@ export const ApplicationPageFooter = ({
 
   const handleChangeStatus = (newStatus: string) => {
     if (newStatus === status) return;
-    setStatus(newStatus as PublicationStatus);
     if (newStatus === 'ACTIVE') {
       onProductPublic(product.id);
     } else if (newStatus === 'DRAFT') {

@@ -2,6 +2,7 @@ import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
+import {validatePassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {AcceptInvitationPageResultData} from './types';
 
@@ -37,13 +38,14 @@ export const useAcceptInvitationPage = (
       ]);
       return;
     }
-    if (password !== repeatPassword) {
+    const validationResult = validatePassword(password, repeatPassword);
+    if (!validationResult.isValid) {
       updateState('hasError', true);
       updateState('errors', [
         ...state.errors,
         {
-          code: 'PASSWORD_NOT_MATCH',
-          message: errorMessages.PASSWORD_NOT_MATCH,
+          code: 'PASSWORD_NOT_VALID',
+          message: validationResult.errorMessage || errorMessages.PASSWORD_NOT_VALID,
         },
       ]);
       return;

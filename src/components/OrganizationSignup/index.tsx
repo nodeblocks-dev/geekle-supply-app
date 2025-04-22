@@ -80,6 +80,8 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
     return result.isValid;
   };
 
+  const isDisabled = Object.keys(formErrors).length > 0 || !isAllFilled;
+
   return (
     <CreateOrganization
       onCreateOrganization={async data => {
@@ -292,8 +294,8 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
           },
         },
         SubmitButton: {
-          label: <Typography color="text-on-primary">申し込む</Typography>,
-          disable: Object.keys(formErrors).length > 0 || !isAllFilled,
+          label: <Typography color={isDisabled ? 'mid-emphasis' : 'text-on-primary'}>申し込む</Typography>,
+          disable: isDisabled,
         },
       }}
     />

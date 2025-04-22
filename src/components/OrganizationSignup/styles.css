@@ -16,6 +16,12 @@
     }
 
     .nbb-create-organization-form {
+
+        > :nth-child(3) > :nth-child(1) {
+            flex-direction: row;
+            justify-content: center;
+        }
+
         > :nth-child(1) > :nth-child(2) {
             flex-direction: row !important;
             flex-wrap: wrap;

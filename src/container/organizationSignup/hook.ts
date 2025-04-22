@@ -18,6 +18,12 @@ export const useOrganizationSignupPage = (
       toast.error(errorMessages.ALREADY_EXISTS);
       return;
     }
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-ignore
+    if (result?.error?.response?.data?.code === 'not_found') {
+      toast.error(errorMessages.ALREADY_EXISTS);
+      return;
+    }
     middleware.redirect(routes.signUpComplete);
   };
 

@@ -80,6 +80,8 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
     return result.isValid;
   };
 
+  const isDisabled = Object.keys(formErrors).length > 0 || !isAllFilled;
+
   return (
     <CreateOrganization
       onCreateOrganization={async data => {
@@ -170,6 +172,7 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
           },
           LocationTitle: {
             children: '本社所在地',
+            weight: 'regular',
           },
           CompanyName: {
             name: 'name',
@@ -192,7 +195,7 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
             label: '都道府県',
             isRequired: true,
             selectOptionValues: prefecturesOptions,
-            placeholder: '東京都',
+            placeholder: '都道府県を入力',
             onChange: validateHandler('addressLine1', validatorMap.addressLine1),
             errorText: formErrors.addressLine1,
           },
@@ -231,7 +234,7 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
           CompanyCapital: {
             name: 'capital_range',
             selectOptionValues: capitalRangeOptions,
-            label: '資本金を入力',
+            label: '資本金',
             placeholder: '資本金を入力',
             isRequired: true,
             postfixText: '円',
@@ -241,7 +244,7 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
           CompanySize: {
             name: 'size',
             selectOptionValues: companySizeOptions,
-            label: '従業員数を入力',
+            label: '従業員数',
             placeholder: '従業員数を入力',
             isRequired: true,
             postfixText: '人',
@@ -291,8 +294,8 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
           },
         },
         SubmitButton: {
-          label: <Typography color="text-on-primary">申し込む</Typography>,
-          disable: Object.keys(formErrors).length > 0 || !isAllFilled,
+          label: <Typography color={isDisabled ? 'mid-emphasis' : 'text-on-primary'}>申し込む</Typography>,
+          disable: isDisabled,
         },
       }}
     />

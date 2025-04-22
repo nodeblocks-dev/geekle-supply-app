@@ -14,7 +14,7 @@ export const errorMessages = {
   ALL_FIELDS_REQUIRED: 'すべての欄にご記入ください',
   ERROR_ACCEPTING_INVITATION: 'アカウント作成に失敗しました',
   INVITATION_NOT_FOUND: '招待が見つかりません',
-  FAILED_LOGIN: 'ログインに失敗しました',
+  FAILED_LOGIN: 'ログイン情報が正しくありません',
   ERROR_PASSWORD_CHANGE: 'パスワードの変更に失敗しました',
   ERROR_PHONE_CHANGE: '電話番号の変更に失敗しました',
   ERROR_EMAIL_CHANGE: 'メールアドレスの変更に失敗しました',

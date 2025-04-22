@@ -170,6 +170,7 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
           },
           LocationTitle: {
             children: '本社所在地',
+            weight: 'regular',
           },
           CompanyName: {
             name: 'name',

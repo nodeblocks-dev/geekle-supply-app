@@ -7,6 +7,7 @@ import {ManageProductStatusModal} from '../../hooks/product';
 import {ScheduleTimeData} from '../../types/product';
 import {CustomProduct} from '../../types/product';
 import {formatDate, getTime, setTimeToDate} from '../../utils/dateFormatter';
+
 export type BaseSubmitModalProps = {
   product: CustomProduct;
   onClose: () => void;
@@ -19,7 +20,7 @@ export type StandardSubmitModalProps = BaseSubmitModalProps & {
 
 export type ScheduleSubmitModalProps = BaseSubmitModalProps & {
   status: 'schedule';
-  onSubmit: (data: ScheduleTimeData) => void;
+  onSubmit: (data: {start: string; end: string}) => void;
 };
 
 export type SubmitModalProps = StandardSubmitModalProps | ScheduleSubmitModalProps;
@@ -68,22 +69,20 @@ export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitM
     },
   };
 
+  const start = setTimeToDate(time.start_date, time.start_time || '00:00');
+  const end = setTimeToDate(time.end_date, time.end_time || '23:59');
+
   const handleSubmit = () => {
     onClose();
     if (status === 'schedule') {
       onSubmit({
-        start_date: time.start_date,
-        end_date: time.end_date,
-        start_time: time.start_time,
-        end_time: time.end_time,
+        start: start,
+        end: end,
       });
       return;
     }
     onSubmit();
   };
-
-  const start = setTimeToDate(time.start_date, time.start_time);
-  const end = setTimeToDate(time.end_date, time.end_time);
 
   const isStartLowerThanEnd = !time.start_date || !time.end_date ? true : start < end;
 

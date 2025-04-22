@@ -150,7 +150,6 @@ export const ManageProduct = ({
   };
 
   const handleDeleteAttachment = async () => {
-    console.log('clicked');
     await onDeleteAttachment();
     setConfigData(prev => ({...prev, image: {url: '', id: ''}}));
     setIsModalOpen(false);

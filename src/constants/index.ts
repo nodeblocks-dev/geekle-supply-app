@@ -27,6 +27,7 @@ export const errorMessages = {
   ORDER_UNPROCESS_ERROR: '未対応にできませんでした',
   FILE_SIZE_TOO_LARGE: 'ファイルサイズが大きすぎます',
   FILE_WIDTH_HEIGHT_TOO_SMALL: `画像サイズが小さすぎます\n（横幅${MIN_IMAGE_WIDTH}px以上が必要です）`,
+  PASSWORD_NOT_VALID: '数字とアルファベットを1文字以上含めてください',
 };
 
 export const successMessages = {

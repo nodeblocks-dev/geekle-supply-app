@@ -2,8 +2,7 @@ import {useState} from 'react';
 
 import {successMessages} from '../constants';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../types/common';
-import {PublicationStatus, ScheduleTimeData} from '../types/product';
-import {setTimeToDate} from '../utils/dateFormatter';
+import {PublicationStatus} from '../types/product';
 
 export type ManageProductStatusModal = {
   type: 'archive' | 'unarchive' | 'private' | 'public' | 'schedule';
@@ -20,26 +19,25 @@ export const useManageProductStatus = (
 
   //todo: this should be handled by the domain layer
   const updateProduct = (id: string, status?: PublicationStatus, data?: {since?: string; until?: string}) => {
+    if (state.product?.id === id) {
+      updateState('product', {
+        ...state.product,
+        publication: {
+          ...state.product.publication,
+          status: status || state.product.publication.status,
+          ...(data && {since: data.since, until: data.until}),
+        },
+      });
+    }
     if (state.products?.find(product => product.id === id)) {
-      if (state.product?.id === id) {
-        updateState('product', {
-          ...state.product,
-          publication: {
-            ...state.product.publication,
-            status: status || state.product.publication.status,
-            ...(data && {since: data.since, until: data.until}),
-          },
-        });
-      } else {
-        updateState(
-          'products',
-          state.products?.filter(product => product.id !== id),
-        );
-      }
+      updateState(
+        'products',
+        state.products?.filter(product => product.id !== id),
+      );
     }
   };
 
-  const onSubmitModal = async (data?: ScheduleTimeData) => {
+  const onSubmitModal = async (data?: {start: string; end: string}) => {
     if (modal?.type === 'archive') {
       await middleware.onUpdateProduct(modal.id, {
         publication: {
@@ -68,17 +66,16 @@ export const useManageProductStatus = (
       toast.success(successMessages.PRODUCT_PUBLIC);
     }
     if (modal?.type === 'schedule' && data) {
-      const start = setTimeToDate(data.start_date, data.start_time);
-      const end = setTimeToDate(data.end_date, data.end_time);
       await middleware.onUpdateProduct(modal.id, {
         publication: {
-          since: start,
-          until: end,
+          since: data.start,
+          until: data.end,
         },
       });
       toast.success(successMessages.PRODUCT_SCHEDULED);
-      updateProduct(modal.id, undefined, {since: start, until: end});
+      updateProduct(modal.id, undefined, {since: data.start, until: data.end});
     }
+    setModal(undefined);
   };
 
   const onCloseModal = () => {

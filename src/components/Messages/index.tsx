@@ -90,7 +90,7 @@ export const MessagesPage = ({
           href: routes.topicMessages(topic.id),
           dateTime: new Date(topic?.lastMessage?.createdAt || topic?.createdAt || '').toLocaleString() || '-',
           content: selectedTopic?.id === topic.id ? messages?.[0]?.content : topic?.lastMessage?.content,
-          unreadCount: topic?.unreadCount || 0,
+          unreadCount: selectedTopic?.id === topic.id ? 0 : topic?.unreadCount || 0,
         }))}
       />
     </div>

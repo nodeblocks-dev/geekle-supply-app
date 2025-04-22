@@ -169,7 +169,6 @@ export const ProductPage = ({product, onRedirectToProductPage, ...props}: Produc
         <HeaderBlock
           name={product.name}
           status={product.publication.status}
-          color={product.publication.status === 'ACTIVE' ? 'blue' : 'gray'}
           since={product.publication.since}
           until={product.publication.until}
           createdAt={product.createdAt}

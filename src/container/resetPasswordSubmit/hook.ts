@@ -2,6 +2,7 @@ import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
+import {validatePassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {ResetPasswordSubmitPageResultData} from './types';
 
@@ -11,12 +12,9 @@ export const useResetPasswordSubmitPage = (
   toast: Toast,
 ): PageResult<ResetPasswordSubmitPageResultData> => {
   const onSubmitResetPassword = async (password: string, repeatPassword: string) => {
-    if (!password || !repeatPassword) {
-      toast.error(errorMessages.ALL_FIELDS_REQUIRED);
-      return;
-    }
-    if (password !== repeatPassword) {
-      toast.error(errorMessages.PASSWORD_NOT_MATCH);
+    const validationResult = validatePassword(password, repeatPassword);
+    if (!validationResult.isValid) {
+      toast.error(validationResult.errorMessage || errorMessages.PASSWORD_NOT_VALID);
       return;
     }
     const res = await middleware.onResetPasswordSubmit({

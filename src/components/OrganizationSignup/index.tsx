@@ -192,7 +192,7 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
             label: '都道府県',
             isRequired: true,
             selectOptionValues: prefecturesOptions,
-            placeholder: '東京都',
+            placeholder: '都道府県を入力',
             onChange: validateHandler('addressLine1', validatorMap.addressLine1),
             errorText: formErrors.addressLine1,
           },

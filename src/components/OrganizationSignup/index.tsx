@@ -232,7 +232,7 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
           CompanyCapital: {
             name: 'capital_range',
             selectOptionValues: capitalRangeOptions,
-            label: '資本金を入力',
+            label: '資本金',
             placeholder: '資本金を入力',
             isRequired: true,
             postfixText: '円',
@@ -242,7 +242,7 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
           CompanySize: {
             name: 'size',
             selectOptionValues: companySizeOptions,
-            label: '従業員数を入力',
+            label: '従業員数',
             placeholder: '従業員数を入力',
             isRequired: true,
             postfixText: '人',

@@ -30,13 +30,13 @@ export function Effects({toast, state, middleware, updateState}: EffectsProps) {
   const errors = state.errors;
 
   useEffect(() => {
-    if (errors?.length) {
+    if (errors?.length && state.currentPage !== page) {
       updateStateRef.current('errors', []);
     }
-    if (!errors?.length) {
+    if (!errors?.length && state.currentPage !== page) {
       setPage(state.currentPage);
     }
-  }, [state.currentPage, errors]);
+  }, [state.currentPage, errors, page]);
 
   useEffect(() => {
     updateStateRef.current('isMenuOpen', false);

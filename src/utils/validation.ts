@@ -196,9 +196,8 @@ export const validatePassword = (value: string, repeatPassword?: string): Valida
     return {isValid: false, errorMessage: errorMessages.PASSWORD_NOT_MATCH};
   }
 
-  // Check if password contains at least one lowercase letter, and one number
-  if (!/[a-z]/.test(value) || !/\d/.test(value)) {
-    return {isValid: false, errorMessage: 'パスワードは小文字と数字を含めてください'};
+  if (!/^[a-zA-Z0-9!@#$%^&*()_+\-=]+$/.test(value)) {
+    return {isValid: false, errorMessage: 'パスワードは英数字と記号を含めてください'};
   }
 
   return {isValid: true};

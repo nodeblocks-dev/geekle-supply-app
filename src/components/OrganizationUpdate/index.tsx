@@ -111,7 +111,7 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
             type: 'div',
             children: (
               <React.Fragment>
-                <Typography type="heading" weight="regular" color="low-emphasis">
+                <Typography type="heading" weight="regular" color="mid-emphasis">
                   まずは求人ページに表示する用の会社情報を登録しましょう。
                 </Typography>
                 <Typography type="heading" weight="regular" color="low-emphasis">

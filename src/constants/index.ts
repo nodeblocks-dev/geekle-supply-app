@@ -7,6 +7,11 @@ export const MIN_IMAGE_WIDTH = 80;
 export const NoImageUrl = NoImage;
 export const NoIconUrl = NoIcon;
 
+export const links = {
+  PRIVACY_POLICY: 'https://example.com/privacy-policy/',
+  USER_AGREEMENT: 'https://example.com/user-agreement/',
+};
+
 export const errorMessages = {
   COMMON_ERROR: 'エラーが発生しました',
   ERROR_CREATING_INVITATION: 'メールアドレスはすでに存在します',

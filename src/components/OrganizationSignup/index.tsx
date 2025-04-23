@@ -4,7 +4,7 @@ import {Typography} from '@basaldev/blocks-frontend-framework';
 import {CreateOrganization} from '@nodeblocks/frontend-create-organization-block';
 import React, {useState} from 'react';
 
-import {capitalRangeOptions, companySizeOptions, prefecturesOptions} from '../../constants';
+import {capitalRangeOptions, companySizeOptions, links, prefecturesOptions} from '../../constants';
 import {CustomOrganization} from '../../types/organization';
 import {
   validateAddress,
@@ -82,6 +82,12 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
   };
 
   const isDisabled = Object.keys(formErrors).length > 0 || !isAllFilled || isSubmitDisabled;
+
+  const onOpenPolicy = (policy: 'PRIVACY_POLICY' | 'USER_AGREEMENT') => (e: React.MouseEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    window.open(links[policy], '_blank');
+  };
 
   return (
     <CreateOrganization
@@ -270,9 +276,11 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
           CheckPrivacyAgreement: {
             name: 'privacy_agreement',
             label: (
-              <Typography color="link" size="S">
-                プライバシーポリシ<Typography>に同意</Typography>
-              </Typography>
+              <div onClick={onOpenPolicy('PRIVACY_POLICY')}>
+                <Typography color="link" size="S">
+                  プライバシーポリシ<Typography>に同意</Typography>
+                </Typography>
+              </div>
             ),
             onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
               const handler = validateHandler('privacy_agreement', validatorMap.privacy_agreement);
@@ -283,9 +291,11 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
           CheckUserAgreement: {
             name: 'user_agreement',
             label: (
-              <Typography color="link" size="S">
-                利用規約<Typography>に同意</Typography>
-              </Typography>
+              <div onClick={onOpenPolicy('USER_AGREEMENT')}>
+                <Typography color="link" size="S">
+                  利用規約<Typography>に同意</Typography>
+                </Typography>
+              </div>
             ),
             onChange: (e: React.ChangeEvent<HTMLInputElement>) => {
               const handler = validateHandler('user_agreement', validatorMap.user_agreement);

@@ -286,9 +286,12 @@ function App() {
             ? invertData
             : undefined;
 
-        const onLogout = async () => {
+        const onLogOut = async () => {
           await middleware.onActionLogout();
-          middleware.onSuccessLogout(routes.login);
+          middleware.redirect(routes.logout);
+          updateState('loggedInUser', undefined);
+          updateState('sessionState', undefined);
+          updateState('pagination', undefined);
         };
 
         return (
@@ -316,7 +319,7 @@ function App() {
               isHideLinks={hideNavLinksPaths.includes(state.currentPage)}
               email={state.loggedInUser?.email || ''}
               name={state.loggedInUser?.name || ''}
-              onLogout={onLogout}
+              onLogout={onLogOut}
             />
             <main
               className={cx(

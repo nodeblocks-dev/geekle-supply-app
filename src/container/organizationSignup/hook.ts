@@ -1,3 +1,5 @@
+import {useState} from 'react';
+
 import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, Toast} from '../../types/common';
@@ -9,8 +11,16 @@ export const useOrganizationSignupPage = (
   middleware: AppMiddleware,
   toast: Toast,
 ): PageResult<OrganizationSignupPageResultData> => {
+  const [isSubmitDisabled, setIsSubmitDisabled] = useState(false);
+
   const onCreate = async (data: CustomOrganization) => {
+    setIsSubmitDisabled(true);
+
     const result = await middleware.onCreateOrganization({...data, typeId: '100'});
+
+    if (!result.ok) {
+      setIsSubmitDisabled(false);
+    }
     //todo: fix types
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     //@ts-ignore
@@ -31,6 +41,7 @@ export const useOrganizationSignupPage = (
     type: 'render',
     data: {
       onCreate,
+      isSubmitDisabled,
     },
   };
 };

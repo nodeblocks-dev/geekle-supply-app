@@ -16,7 +16,12 @@ export const OrganizationSignupPageContainer: React.FC<OrganizationSignupPageCon
   const organizationSignupPage = useOrganizationSignupPage(middleware, toast);
 
   if (organizationSignupPage.type === 'render') {
-    return <OrganizationSignupPage onCreate={organizationSignupPage.data.onCreate} />;
+    return (
+      <OrganizationSignupPage
+        onCreate={organizationSignupPage.data.onCreate}
+        isSubmitDisabled={organizationSignupPage.data.isSubmitDisabled}
+      />
+    );
   }
 
   middleware.redirect(organizationSignupPage.url);

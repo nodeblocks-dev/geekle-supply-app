@@ -20,6 +20,7 @@ import {
 
 export type OrganizationSignupPageProps = {
   onCreate: (data: CustomOrganization) => Promise<void>;
+  isSubmitDisabled: boolean;
 };
 
 type keys =
@@ -57,7 +58,7 @@ const validatorMap: Record<keys, (data: never) => ValidationResult> = {
   privacy_agreement: validateSelectedOption,
 };
 
-export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) => {
+export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: OrganizationSignupPageProps) => {
   const [formErrors, setFormErrors] = useState<Partial<Record<keys, string>>>({});
   const [isFilled, setIsFilled] = useState<Partial<Record<keys, boolean>>>({});
 
@@ -80,7 +81,7 @@ export const OrganizationSignupPage = ({onCreate}: OrganizationSignupPageProps) 
     return result.isValid;
   };
 
-  const isDisabled = Object.keys(formErrors).length > 0 || !isAllFilled;
+  const isDisabled = Object.keys(formErrors).length > 0 || !isAllFilled || isSubmitDisabled;
 
   return (
     <CreateOrganization

@@ -1,9 +1,9 @@
-.nbb-reset-password-success {
+#root .nbb-reset-password-success {
     margin-top: 35px;
     background-color: var(--color-surface-primary);
     width: 496px;
     border-radius: 12px;
-    padding: 48px 40px !important;
+    padding: 48px 40px;
     display: flex;
     flex-direction: column;
     align-items: center;

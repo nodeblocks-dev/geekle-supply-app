@@ -1,6 +1,25 @@
-.nbb-footer {
+#root .nbb-footer {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
+
+    @media screen and (min-width: 1280px) {
+
+        height: 72px;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+
+        p {
+            margin: 0px;
+            vertical-align: bottom;
+        }
+
+        > :nth-child(2) {
+            margin-left: auto;
+        }
+    }
 }

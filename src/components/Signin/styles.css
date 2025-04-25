@@ -1,7 +1,7 @@
-.sign-in-block {
+#root .sign-in-block {
     background-color: var(--color-surface-primary);
     width: 100%;
-    padding: 40px 16px !important;
+    padding: 40px 16px;
 
     @media screen and (min-width: 1280px) {
         background-color: var(--color-surface-primary);
@@ -9,9 +9,11 @@
         margin-top: 32px;
         border-radius: 12px;
       }
+    
+    .nbb-signin-forgot-password {
+        color: var(--color-text-link);
+        text-align: center;
+    }
+    
 }
 
-.nbb-signin-forgot-password {
-    color: var(--color-text-link);
-    text-align: center;
-}

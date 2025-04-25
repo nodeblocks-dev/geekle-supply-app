@@ -1,5 +1,5 @@
- .nbb-side-navigation {
-    z-index: 9 !important;
+#root .nbb-side-navigation {
+    z-index: 9;
     overflow: hidden;
     min-height: calc(100dvh - var(--navbar-height) - var(--footer-height));
     height: 100%;
@@ -13,7 +13,7 @@
      }
  }
  
- .nbb-side-navigation > .element-container {
+ #root .nbb-side-navigation > .element-container {
      a {
         display: flex;
         flex-direction: row;

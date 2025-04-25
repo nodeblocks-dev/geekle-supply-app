@@ -12,8 +12,16 @@
     .nav-right-item-container-logged-out {
         display: flex;
         align-items: center;
-        gap: 24px;
+        gap: 8px;
         flex-direction: row;
+
+        @media screen and (min-width: 1280px) {
+            gap: 24px;
+
+            .nav-button {
+                padding: 9px 24px;
+            }
+        }
     }
 
     .nav-bar-gray {

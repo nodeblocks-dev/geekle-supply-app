@@ -1,6 +1,6 @@
-.nbb-settings {
-    background-color: var(--nbb-color-background-primary) !important;
-    box-shadow: none !important;
+#root .nbb-settings {
+    background-color: var(--nbb-color-background-primary);
+    box-shadow: none;
     min-width: 684px;
     
     div:first-child {

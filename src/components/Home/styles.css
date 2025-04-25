@@ -17,9 +17,9 @@
     color: var(--color-text-mid-emphasis) !important;
 }
 
-.nbb-hero-block {
+#root .nbb-hero-block {
     padding-top: 42px;
-    justify-content: end !important;
+    justify-content: end;
     width: 100%;
     img {
         margin-top: 4px;
@@ -75,7 +75,7 @@
     @media screen and (min-width: 1280px) {
 
         img {
-            width: 65% !important;
+            width: 65%;
         }
 
         .text-content {
@@ -90,22 +90,24 @@
     }
 }
 
-.merit-root {
+#root .merit-root {
+    padding: 40px 16px;
     @media screen and (min-width: 1280px) {
-       h6 {
-        font-size: 25px !important;
-       }
-
-       h4 {
-        font-size: 45px !important;
-       }
-
-       .merit-content {
-        max-width: 80%;
-        h5 {
-            font-size: 25px !important;
+        padding: 80px 16px;
+        h6 {
+        font-size: 25px;
         }
-       }
+
+        h4 {
+        font-size: 45px;
+        }
+
+        .merit-content {
+            max-width: 80%;
+            h5 {
+                font-size: 25px;
+            }
+        }
     }
 
     .merit-button {
@@ -115,8 +117,9 @@
 }
 
 
-.how-to-use {
+#root .how-to-use {
     width: 100%;
+    padding: 40px 16px;
 
     .nbb-arrow {
         width: 100%;
@@ -137,12 +140,13 @@
     }
 
     @media screen and (min-width: 1280px) {
+        padding: 80px 16px;
         h6 {
-            font-size: 25px !important;
+            font-size: 25px;
         }
 
         h4 {
-            font-size: 45px !important;
+            font-size: 45px;
         }
 
         .nbb-arrow {
@@ -161,7 +165,7 @@
 
         .nbb-how-to-use-steps{
            gap: 0px;
-           flex-direction: row !important;
+           flex-direction: row;
            justify-content: center;
            width: 100%;
 
@@ -188,8 +192,8 @@
         }
 
         h6 {
-            font-size: 25px !important;
-            margin: 0px !important;
+            font-size: 25px;
+            margin: 0px;
         }
 
         .nbb-step-card {
@@ -200,7 +204,7 @@
         
         .nbb-step-text {
             p {
-                font-size: 16px !important;
+                font-size: 16px;
             }
         }
         
@@ -209,44 +213,27 @@
             gap: 12px;
 
             span {
-                font-size: 42px !important;
+                font-size: 42px;
             }
         }
     }
  }
 
- .nbb-faq-accordion {
+ #root .nbb-faq-accordion {
     width: 100%;
+    padding: 40px 16px;
 
     @media screen and (min-width: 1280px) {
-        max-width: 80% !important;
+        padding: 80px 16px;
+        max-width: 80%;
         h3 {
-            font-size: 25px !important;
+            font-size: 25px;
         }
 
         h2 {
-            font-size: 45px !important;
+            font-size: 45px;
         }
     }
  }
 
- .nbb-footer {
-    @media screen and (min-width: 1280px) {
-
-        height: 72px;
-
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        gap: 12px;
-
-        p {
-            margin: 0px !important;
-            vertical-align: bottom;
-        }
-
-        > :nth-child(2) {
-            margin-left: auto !important;
-        }
-    }
- }
+ 

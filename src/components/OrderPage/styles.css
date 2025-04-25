@@ -1,4 +1,4 @@
-.nbb-job-application {
-    margin: 0 auto !important;
+#root .nbb-job-application {
+    margin: 0 auto;
     width: 100%;
 }

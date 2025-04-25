@@ -13,9 +13,9 @@
     width: 920px;
     padding-bottom: 100px;
 
-    .nbb-view-organization {
+    #root .nbb-view-organization {
         span {
-            white-space: pre-wrap !important;
+            white-space: pre-wrap;
         }
     }
 }

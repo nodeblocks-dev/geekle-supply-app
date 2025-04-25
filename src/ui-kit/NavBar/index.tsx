@@ -69,10 +69,10 @@ export const NavBar = ({
             <NavMenu onRedirect={onRedirect} email={email} name={name} onLogout={onLogout} isLoggedIn={isLoggedIn} />
           ) : (
             <div className="nav-right-item-container-logged-out">
-              <Button size="XS" onClick={handleRedirect(routes.login)}>
+              <Button className="nav-button" size="XS" onClick={handleRedirect(routes.login)}>
                 ログイン
               </Button>
-              <Button size="XS" fill="fill" onClick={handleRedirect(routes.signUp)}>
+              <Button className="nav-button" textEmphasis size="XS" fill="fill" onClick={handleRedirect(routes.signUp)}>
                 無料で利用申し込み
               </Button>
             </div>

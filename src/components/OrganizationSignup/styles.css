@@ -1,4 +1,4 @@
-.nbb-create-organization {
+#root .nbb-create-organization {
     background-color: var(--color-surface-primary);
     border-radius: 12px;
     margin-top: 32px;
@@ -23,7 +23,7 @@
         }
 
         > :nth-child(1) > :nth-child(2) {
-            flex-direction: row !important;
+            flex-direction: row;
             flex-wrap: wrap;
             > :nth-child(1) {
                 flex: 1;

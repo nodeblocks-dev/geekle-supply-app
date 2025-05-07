@@ -16,8 +16,6 @@
         flex-direction: row;
 
         @media screen and (min-width: 1280px) {
-            gap: 24px;
-
             .nav-button {
                 padding: 9px 24px;
             }

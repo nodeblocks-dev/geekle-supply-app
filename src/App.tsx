@@ -276,7 +276,7 @@ function App() {
           }
         }
 
-        const isLoggedIn = middleware.isLoggedIn();
+        const isLoggedIn = middleware.isLoggedIn() || state.sessionState?.isLoggedIn || !!state.sessionState?.userId;
         const invertData = invertBackButtonData({onRedirect: middleware.redirect, state, middleware, updateState})[
           state.currentPage as (typeof invertNavBar)[number]
         ];

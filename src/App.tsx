@@ -53,6 +53,8 @@ const invertNavBar = [
   'order_by_id',
 ] as const;
 
+const showFooter = ['home'] as const;
+
 type InvertNavBarReturn = Partial<
   Record<
     (typeof invertNavBar)[number],
@@ -335,7 +337,7 @@ function App() {
                 <WarningModal onClose={backButton?.onModalClose} onSubmit={backButton?.onModalSubmit} />
               )}
             </main>
-            <Footer />
+            {showFooter.includes(state.currentPage as (typeof showFooter)[number]) && <Footer />}
           </React.Fragment>
         );
       }}

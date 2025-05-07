@@ -105,3 +105,7 @@ a {
         padding: 0 4px;
     }
 }
+/* fix focus color on all inputs */
+#root input:focus[class*="MuiInput-input"] {
+    outline-color: var(--color-object-accent-primary);
+}

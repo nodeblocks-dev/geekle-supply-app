@@ -175,7 +175,7 @@
 
             .nbb-arrow {
                 display: inline-block;
-                margin-left: 16px;
+                margin: 0 16px;
             }
 
             >  :nth-child(3) {
@@ -220,9 +220,11 @@
  #root .nbb-faq-accordion {
     width: 100%;
     padding: 40px 16px;
+    padding-bottom: 120px;
 
     @media screen and (min-width: 1280px) {
         padding: 80px 16px;
+        padding-bottom: 120px;
         max-width: 80%;
         h3 {
             font-size: 25px;

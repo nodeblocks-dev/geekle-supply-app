@@ -63,6 +63,7 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
   const [formErrors, setFormErrors] = useState<Partial<Record<keys, string>>>({});
   const [isSuccess, setIsSuccess] = useState(false);
   const [date, setDate] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
   const validateHandler = (name: keys, validator: (data: never) => ValidationResult) => (value: unknown) => {
     if (value === null) return false;
@@ -162,8 +163,12 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
             placeholder: '業種カテゴリを選択',
             isRequired: true,
             errorText: formErrors.industry_category,
-            onChange: validateHandler('industry_category', validatorMap.industry_category),
+            onChange: (value: string | null) => {
+              setSelectedCategory(value);
+              validateHandler('industry_category', validatorMap.industry_category)(value);
+            },
             selectOptionValues: industryCategoryOptions,
+            value: selectedCategory,
           },
           Industry: {
             name: 'industry',
@@ -172,7 +177,8 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
             isRequired: true,
             errorText: formErrors.industry,
             onChange: validateHandler('industry', validatorMap.industry),
-            selectOptionValues: industriesOptions,
+            selectOptionValues: industriesOptions.filter(option => option.category === selectedCategory),
+            isDisabled: !selectedCategory,
           },
           SubmitButton: {
             label: <Typography color="text-on-primary">次へ</Typography>,

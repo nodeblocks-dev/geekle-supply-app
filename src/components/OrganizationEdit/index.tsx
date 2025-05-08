@@ -110,6 +110,9 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
       localUrl: organization.iconImageUri || '',
     },
   });
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(
+    organization.customFields?.industry_category ?? null,
+  );
 
   const validateHandler = (name: keys, validator: (data: string) => ValidationResult) => (value: string | null) => {
     if (value === null) return false;
@@ -258,19 +261,23 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
             placeholder: '業種カテゴリを選択',
             isRequired: true,
             selectOptionValues: industryCategoryOptions,
-            onChange: validateHandler('industry_category', validatorMap.industry_category),
+            onChange: (value: string | null) => {
+              setSelectedCategory(value);
+              validateHandler('industry_category', validatorMap.industry_category)(value);
+            },
             errorText: formErrors.industry_category,
-            defaultValue: organization.customFields?.industry_category,
+            value: selectedCategory,
           },
           Industry: {
             name: 'industry',
             label: '業種',
             placeholder: '業種を選択',
             isRequired: true,
-            selectOptionValues: industriesOptions,
+            selectOptionValues: industriesOptions.filter(option => option.category === selectedCategory),
             onChange: validateHandler('industry', validatorMap.industry),
             errorText: formErrors.industry,
             defaultValue: organization.customFields?.industry,
+            isDisabled: !selectedCategory,
           },
           HomePageUrl: {
             name: 'url',

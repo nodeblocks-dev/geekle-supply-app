@@ -16,10 +16,12 @@ import React, {useState} from 'react';
 import {industriesOptions, industryCategoryOptions} from '../../constants';
 import {CustomOrganization} from '../../types/organization';
 import {validateRequired, ValidationResult} from '../../utils/validation';
+import {CompanyName} from '../OrganizationEdit/blocks';
 
 export type OrganizationUpdatePageProps = {
   onUpdate: (data: CustomOrganization) => Promise<boolean>;
   onRedirect: () => void;
+  companyName: string;
 };
 
 export type keys = 'description' | 'organization_summary' | 'industry_category' | 'industry' | 'establishment_date';
@@ -59,7 +61,7 @@ function Industry(props: {fieldOptions: SelectProps}) {
   return <Select {...props.fieldOptions} />;
 }
 
-export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdatePageProps) => {
+export const OrganizationUpdatePage = ({onUpdate, onRedirect, companyName}: OrganizationUpdatePageProps) => {
   const [formErrors, setFormErrors] = useState<Partial<Record<keys, string>>>({});
   const [isSuccess, setIsSuccess] = useState(false);
   const [date, setDate] = useState<string | null>(null);
@@ -103,6 +105,11 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
           if (result) setIsSuccess(true);
         }}
         fieldOptions={{
+          CompanyName: {
+            name: 'name',
+            label: '会社名',
+            defaultValue: companyName,
+          },
           Title: {
             children: '会社情報を登録',
             size: '3XL',
@@ -190,13 +197,21 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
           return {
             blocks: {
               ...defaultBlocks,
+              CompanyName,
               CustomDescription: CustomDescription,
               CustomSummary: CustomSummary,
               EstablishmentDate: EstablishmentDate,
               IndustryCategory: IndustryCategory,
               Industry: Industry,
             },
-            blockOrder: ['CustomDescription', 'CustomSummary', 'EstablishmentDate', 'IndustryCategory', 'Industry'],
+            blockOrder: [
+              'CompanyName',
+              'CustomDescription',
+              'CustomSummary',
+              'EstablishmentDate',
+              'IndustryCategory',
+              'Industry',
+            ],
             fieldOptions,
             fieldOrder,
           };

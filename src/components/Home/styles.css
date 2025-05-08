@@ -158,7 +158,12 @@
         height: 140px;
     }
 
+    .nbb-section-header {
+        margin-bottom: 40px;
+    }
+
     .nbb-sign-up {
+        margin-top: 40px;
         a {
             display: block;
             width: 100%;
@@ -183,6 +188,10 @@
             font-size: 45px;
         }
 
+        .nbb-section-header {
+            margin-bottom: 48px;
+        }
+
         .nbb-arrow {
             width: auto;
             transform: rotate(-90deg);
@@ -190,7 +199,7 @@
         }
         
         .nbb-sign-up  {
-            margin-top: 40px;
+            margin-top: 48px;
             
             > a {
                 margin: 0 auto;

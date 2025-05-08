@@ -32,8 +32,9 @@
         flex-direction: column;
         padding: 0 16px;
         text-align: start;
+        align-items: start;
+    
         gap: 24px;
-        align-items: center;
         div {
             display: flex;
             flex-direction: column;

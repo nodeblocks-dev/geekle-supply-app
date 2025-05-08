@@ -71,8 +71,8 @@ export const Hero = ({onRedirect}: HeroProps) => {
       buttonText="無料で利用申し込み"
       secondaryText={
         <div>
-          <h3 className="blue-text">
-            Geekle<h3> なら、</h3>
+          <h3 className="blue-text hero-description">
+            Geekle<p> なら、</p>
           </h3>
           <h3>優秀な人材がすぐ見つかる</h3>
         </div>

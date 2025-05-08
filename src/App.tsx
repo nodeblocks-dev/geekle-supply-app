@@ -53,6 +53,8 @@ const invertNavBar = [
   'order_by_id',
 ] as const;
 
+const showFooter = ['home'] as const;
+
 type InvertNavBarReturn = Partial<
   Record<
     (typeof invertNavBar)[number],
@@ -276,7 +278,7 @@ function App() {
           }
         }
 
-        const isLoggedIn = middleware.isLoggedIn();
+        const isLoggedIn = middleware.isLoggedIn() || state.sessionState?.isLoggedIn || !!state.sessionState?.userId;
         const invertData = invertBackButtonData({onRedirect: middleware.redirect, state, middleware, updateState})[
           state.currentPage as (typeof invertNavBar)[number]
         ];
@@ -335,7 +337,7 @@ function App() {
                 <WarningModal onClose={backButton?.onModalClose} onSubmit={backButton?.onModalSubmit} />
               )}
             </main>
-            <Footer />
+            {showFooter.includes(state.currentPage as (typeof showFooter)[number]) && <Footer />}
           </React.Fragment>
         );
       }}

@@ -66,13 +66,27 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect, companyName}: Orga
   const [isSuccess, setIsSuccess] = useState(false);
   const [date, setDate] = useState<string | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [filledFields, setFilledFields] = useState<Record<keys, boolean>>({
+    description: false,
+    organization_summary: false,
+    establishment_date: false,
+    industry_category: false,
+    industry: false,
+  });
 
   const validateHandler = (name: keys, validator: (data: never) => ValidationResult) => (value: unknown) => {
-    if (value === null) return false;
+    if (value === null) {
+      setFilledFields(prev => ({...prev, [name]: false}));
+      return false;
+    }
+
     const result = validator(value as never);
+    const isValid = result.isValid;
+
+    setFilledFields(prev => ({...prev, [name]: isValid}));
 
     setFormErrors(prev => {
-      if (!result.isValid) {
+      if (!isValid) {
         return {...prev, [name]: result.errorMessage || ''};
       } else {
         const newErrors = {...prev};
@@ -80,8 +94,10 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect, companyName}: Orga
         return newErrors;
       }
     });
-    return result.isValid;
+    return isValid;
   };
+
+  const areAllRequiredFieldsFilled = Object.values(filledFields).every(Boolean);
 
   return (
     <React.Fragment>
@@ -189,7 +205,7 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect, companyName}: Orga
           },
           SubmitButton: {
             label: <Typography color="text-on-primary">次へ</Typography>,
-            disable: Object.keys(formErrors).length > 0,
+            disable: !areAllRequiredFieldsFilled || Object.keys(formErrors).length > 0,
           },
         }}
       >

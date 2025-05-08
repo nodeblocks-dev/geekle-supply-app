@@ -91,6 +91,11 @@
 
 #root .merit-root {
     padding: 40px 16px;
+
+    .merit-container {
+        padding: 0;
+    }
+
     @media screen and (min-width: 1280px) {
         padding: 80px 16px;
         h6 {
@@ -109,9 +114,15 @@
         }
     }
 
+    .merit-action-bar {
+        width: 100%;
+    }
+
     .merit-button {
         height: 60px;
-        width: 360px;
+        max-width: 360px;
+        width: 100%;
+        display: inline-block;
     }
 }
 
@@ -127,6 +138,9 @@
     }
 
     .nbb-sign-up {
+        max-width: 360px;
+        width: 100%;
+        margin: 0 auto;
         a {
             display: block;
             width: 100%;

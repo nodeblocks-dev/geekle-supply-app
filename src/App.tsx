@@ -185,7 +185,7 @@ function App() {
             break;
           }
           case 'reset_password_request': {
-            Page = <ResetPasswordRequestPageContainer state={state} middleware={middleware} toast={toast} />;
+            Page = <ResetPasswordRequestPageContainer middleware={middleware} toast={toast} />;
             break;
           }
           case 'reset_password_submit': {

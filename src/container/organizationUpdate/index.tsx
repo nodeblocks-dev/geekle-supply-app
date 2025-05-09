@@ -18,12 +18,8 @@ export const OrganizationUpdatePageContainer: React.FC<OrganizationUpdatePageCon
   const organizationUpdatePage = useOrganizationUpdatePage(state, middleware, toast);
 
   if (organizationUpdatePage.type === 'render') {
-    return (
-      <OrganizationUpdatePage
-        onUpdate={organizationUpdatePage.data.onUpdate}
-        onRedirect={organizationUpdatePage.data.onRedirect}
-      />
-    );
+    const {onUpdate, onRedirect, companyName} = organizationUpdatePage.data;
+    return <OrganizationUpdatePage onUpdate={onUpdate} onRedirect={onRedirect} companyName={companyName} />;
   }
 
   middleware.redirect(organizationUpdatePage.url);

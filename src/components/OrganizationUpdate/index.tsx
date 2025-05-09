@@ -16,10 +16,12 @@ import React, {useState} from 'react';
 import {industriesOptions, industryCategoryOptions} from '../../constants';
 import {CustomOrganization} from '../../types/organization';
 import {validateRequired, ValidationResult} from '../../utils/validation';
+import {CompanyName} from '../OrganizationEdit/blocks';
 
 export type OrganizationUpdatePageProps = {
   onUpdate: (data: CustomOrganization) => Promise<boolean>;
   onRedirect: () => void;
+  companyName: string;
 };
 
 export type keys = 'description' | 'organization_summary' | 'industry_category' | 'industry' | 'establishment_date';
@@ -59,17 +61,32 @@ function Industry(props: {fieldOptions: SelectProps}) {
   return <Select {...props.fieldOptions} />;
 }
 
-export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdatePageProps) => {
+export const OrganizationUpdatePage = ({onUpdate, onRedirect, companyName}: OrganizationUpdatePageProps) => {
   const [formErrors, setFormErrors] = useState<Partial<Record<keys, string>>>({});
   const [isSuccess, setIsSuccess] = useState(false);
   const [date, setDate] = useState<string | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  const [filledFields, setFilledFields] = useState<Record<keys, boolean>>({
+    description: false,
+    organization_summary: false,
+    establishment_date: false,
+    industry_category: false,
+    industry: false,
+  });
 
   const validateHandler = (name: keys, validator: (data: never) => ValidationResult) => (value: unknown) => {
-    if (value === null) return false;
+    if (value === null) {
+      setFilledFields(prev => ({...prev, [name]: false}));
+      return false;
+    }
+
     const result = validator(value as never);
+    const isValid = result.isValid;
+
+    setFilledFields(prev => ({...prev, [name]: isValid}));
 
     setFormErrors(prev => {
-      if (!result.isValid) {
+      if (!isValid) {
         return {...prev, [name]: result.errorMessage || ''};
       } else {
         const newErrors = {...prev};
@@ -77,8 +94,10 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
         return newErrors;
       }
     });
-    return result.isValid;
+    return isValid;
   };
+
+  const areAllRequiredFieldsFilled = Object.values(filledFields).every(Boolean);
 
   return (
     <React.Fragment>
@@ -102,6 +121,11 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
           if (result) setIsSuccess(true);
         }}
         fieldOptions={{
+          CompanyName: {
+            name: 'name',
+            label: '会社名',
+            defaultValue: companyName,
+          },
           Title: {
             children: '会社情報を登録',
             size: '3XL',
@@ -162,8 +186,12 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
             placeholder: '業種カテゴリを選択',
             isRequired: true,
             errorText: formErrors.industry_category,
-            onChange: validateHandler('industry_category', validatorMap.industry_category),
+            onChange: (value: string | null) => {
+              setSelectedCategory(value);
+              validateHandler('industry_category', validatorMap.industry_category)(value);
+            },
             selectOptionValues: industryCategoryOptions,
+            value: selectedCategory,
           },
           Industry: {
             name: 'industry',
@@ -172,11 +200,12 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
             isRequired: true,
             errorText: formErrors.industry,
             onChange: validateHandler('industry', validatorMap.industry),
-            selectOptionValues: industriesOptions,
+            selectOptionValues: industriesOptions.filter(option => option.category === selectedCategory),
+            isDisabled: !selectedCategory,
           },
           SubmitButton: {
             label: <Typography color="text-on-primary">次へ</Typography>,
-            disable: Object.keys(formErrors).length > 0,
+            disable: !areAllRequiredFieldsFilled || Object.keys(formErrors).length > 0,
           },
         }}
       >
@@ -184,13 +213,21 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect}: OrganizationUpdat
           return {
             blocks: {
               ...defaultBlocks,
+              CompanyName,
               CustomDescription: CustomDescription,
               CustomSummary: CustomSummary,
               EstablishmentDate: EstablishmentDate,
               IndustryCategory: IndustryCategory,
               Industry: Industry,
             },
-            blockOrder: ['CustomDescription', 'CustomSummary', 'EstablishmentDate', 'IndustryCategory', 'Industry'],
+            blockOrder: [
+              'CompanyName',
+              'CustomDescription',
+              'CustomSummary',
+              'EstablishmentDate',
+              'IndustryCategory',
+              'Industry',
+            ],
             fieldOptions,
             fieldOrder,
           };

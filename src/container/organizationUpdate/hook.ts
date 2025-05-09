@@ -35,6 +35,7 @@ export const useOrganizationUpdatePage = (
     data: {
       onUpdate,
       onRedirect: () => middleware.redirect(routes.products),
+      companyName: state.organization?.name || '',
     },
   };
 };

@@ -6,9 +6,9 @@ import {HowToUse as HowToUseBlock} from '@nodeblocks/frontend-how-to-use-block';
 import * as MeritBlock from '@nodeblocks/frontend-merits-block';
 
 import heroImage from '../../assets/hero_image.png';
-import MeritFirst from '../../assets/merit_first.png';
-import MeritSecond from '../../assets/merit_second.png';
-import MeritThird from '../../assets/merit_third.png';
+import MeritFirst from '../../assets/merit_first.svg';
+import MeritSecond from '../../assets/merit_second.svg';
+import MeritThird from '../../assets/merit_third.svg';
 import {routes} from '../../routes';
 
 export type MeritsProps = {

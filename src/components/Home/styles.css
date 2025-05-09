@@ -266,13 +266,36 @@
  }
 
  #root .nbb-faq-accordion {
-    width: 100%;
     padding: 40px 16px;
-    padding-bottom: 120px;
+    width: 100%;
+
+    .nbb-faq-heading {
+        margin-bottom: 40px;
+    }
+
+    .nbb-faq-item {
+        padding: 16px 20px;
+        margin-bottom: 0px;
+        button {
+            padding: 0;
+        }
+
+        .nbb-faq-answer {
+            padding: 0;
+            margin-top: 16px;
+            p {
+                margin: 0;
+            }
+        }
+    }
 
     @media screen and (min-width: 1280px) {
+
+        .nbb-faq-heading {
+            margin-bottom: 48px;
+        }
+
         padding: 80px 16px;
-        padding-bottom: 120px;
         max-width: 80%;
         h3 {
             font-size: 25px;
@@ -282,6 +305,6 @@
             font-size: 45px;
         }
     }
- }
+ }    
 
  

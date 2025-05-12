@@ -123,6 +123,7 @@
         }
 
         .merit-content {
+            gap: 40px;
             max-width: 80%;
             h5 {
                 font-size: 25px;

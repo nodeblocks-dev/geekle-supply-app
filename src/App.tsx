@@ -173,7 +173,7 @@ function App() {
             break;
           }
           case 'login': {
-            Page = <LoginPageContainer state={state} middleware={middleware} />;
+            Page = <LoginPageContainer state={state} middleware={middleware} toast={toast} />;
             break;
           }
           case 'organization_signup': {

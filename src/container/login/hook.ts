@@ -1,27 +1,89 @@
+import {useState} from 'react';
+
 import {routes} from '../../routes';
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
+import {validateEmail, validatePassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {LoginPageResultData} from './types';
 
-export const useLoginPage = (state: AppState, middleware: AppMiddleware): PageResult<LoginPageResultData> => {
+export const useLoginPage = (
+  state: AppState,
+  middleware: AppMiddleware,
+  toast: Toast,
+): PageResult<LoginPageResultData> => {
+  const [data, setData] = useState<{
+    email: string;
+    password: string;
+  }>({
+    email: '',
+    password: '',
+  });
+
+  const [errors, setErrors] = useState<{
+    email: string;
+    password: string;
+  }>({
+    email: '',
+    password: '',
+  });
+
+  const isSubmitDisabled =
+    Object.values(data).some(value => value === '') || Object.values(errors).some(value => value !== '');
+
   const onLogin = async (email: string, password: string) => {
     const res = await middleware.onActionLogin({email, password});
+
     if (res.ok) {
       if (state.intendedUrl) {
         middleware.onSuccessLogin(state.intendedUrl);
       } else {
         middleware.onSuccessLogin(routes.products);
       }
+    } else {
+      // @ts-expect-error todo: fix backend types
+      const errorCode = res.error.response.data.code;
+      toast.error(getErrorMessage([{code: errorCode}]));
+    }
+  };
+
+  const validateInput = (value: string, name: string) => {
+    let errorMessage = '';
+
+    if (name === 'email') {
+      const validationResult = validateEmail(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    if (name === 'password') {
+      const validationResult = validatePassword(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  };
+
+  const onInputChange = (value: string, name?: string) => {
+    if (name) {
+      setData({...data, [name]: value});
+      const errorMessage = validateInput(value, name);
+      setErrors({...errors, [name]: errorMessage});
     }
   };
 
   return {
     type: 'render',
     data: {
-      error: getErrorMessage(state.errors),
       isLoading: state.isLoading,
       onLogin,
+      data,
+      errors,
+      isSubmitDisabled,
+      onInputChange,
     },
   };
 };

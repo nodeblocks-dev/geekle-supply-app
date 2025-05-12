@@ -59,11 +59,11 @@ export const OrganizationShowPage = ({
     },
     {
       key: '会社概要',
-      value: organization.customFields?.organization_summary || '-',
+      value: organization.description || '-',
     },
     {
       key: '事業内容',
-      value: organization.description || '-',
+      value: organization.customFields?.organization_summary || '-',
     },
     {
       key: '設立',

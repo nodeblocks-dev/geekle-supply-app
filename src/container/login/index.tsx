@@ -1,20 +1,30 @@
 import React from 'react';
 
 import {SigninPage} from '../../components/Signin';
-import {AppMiddleware, AppState} from '../../types/common';
+import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {useLoginPage} from './hook';
 
 export type LoginPageContainerProps = {
   state: AppState;
   middleware: AppMiddleware;
+  toast: Toast;
 };
 
-export const LoginPageContainer: React.FC<LoginPageContainerProps> = ({state, middleware}) => {
-  const loginPage = useLoginPage(state, middleware);
+export const LoginPageContainer: React.FC<LoginPageContainerProps> = ({state, middleware, toast}) => {
+  const loginPage = useLoginPage(state, middleware, toast);
 
   if (loginPage.type === 'render') {
+    const {isLoading, onLogin, data, errors, isSubmitDisabled, onInputChange} = loginPage.data;
+
     return (
-      <SigninPage error={loginPage.data.error} isLoading={loginPage.data.isLoading} onLogin={loginPage.data.onLogin} />
+      <SigninPage
+        data={data}
+        errors={errors}
+        isLoading={isLoading}
+        onLogin={onLogin}
+        onInputChange={onInputChange}
+        isSubmitDisabled={isSubmitDisabled}
+      />
     );
   }
 

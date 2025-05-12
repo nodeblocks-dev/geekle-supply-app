@@ -5,7 +5,6 @@ import {FAQ as FAQBlock} from '@nodeblocks/frontend-faq-block';
 import {Hero as HeroBlock} from '@nodeblocks/frontend-hero-block';
 import {HowToUse as HowToUseBlock} from '@nodeblocks/frontend-how-to-use-block';
 import * as MeritBlock from '@nodeblocks/frontend-merits-block';
-import React from 'react';
 
 import heroImage from '../../assets/hero_image.png';
 import MeritFirst from '../../assets/merit_first.svg';

@@ -48,7 +48,6 @@ export function ResetPasswordSubmitPage({
         ConfirmPasswordField: {
           label: '新しいパスワードを再入力',
           placeholder: '新しいパスワードを再入力',
-          // todo: this won't work until we add onChange to the ConfirmPasswordField of reset-password-block
           onChange: onInputChange,
           errorText: errors.confirmPassword,
         },

@@ -27,7 +27,7 @@
     "@nodeblocks/frontend-list-order-block": "0.0.8",
     "@nodeblocks/frontend-merits-block": "0.0.3",
     "@nodeblocks/frontend-navbar-block": "0.0.4",
-    "@nodeblocks/frontend-reset-password-block": "0.0.4",
+    "@nodeblocks/frontend-reset-password-block": "0.0.5",
     "@nodeblocks/frontend-settings-block": "0.0.4",
     "@nodeblocks/frontend-side-navigation-block": "0.0.5",
     "@nodeblocks/frontend-signin-block": "0.0.6",

@@ -35,6 +35,7 @@ export const errorMessages = {
   PASSWORD_NOT_VALID: '数字とアルファベットを1文字以上含めてください',
   NO_SINGLE_EMAIL_ADDRESS: 'メールアドレスが存在しません',
   LOGIN_ERROR: 'ログイン情報が正しくありません',
+  PASSWORD_RESET_INVALID: 'パスワードの再設定に失敗しました',
 };
 
 export const successMessages = {

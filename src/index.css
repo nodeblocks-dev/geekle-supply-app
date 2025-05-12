@@ -104,6 +104,10 @@ a {
     @media screen and (max-width: 768px) {
         padding: 0 4px;
     }
+
+    &:hover {
+        background-color: var(--color-feedback-mid-emphasis);
+    }
 }
 /* fix focus color on all inputs */
 #root input:focus[class*="MuiInput-input"] {

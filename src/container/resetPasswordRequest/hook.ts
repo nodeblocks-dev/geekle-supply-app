@@ -1,7 +1,10 @@
+import {useState} from 'react';
+
 import {successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
+import {validateEmail} from '../../utils/validation';
 import {PageResult} from '../types';
 import {ResetPasswordRequestPageResultData} from './types';
 
@@ -21,10 +24,41 @@ export const useResetPasswordRequestPage = (
     }
   };
 
+  const [data, setData] = useState<{email: string}>({email: ''});
+  const [errors, setErrors] = useState<{email: string}>({email: ''});
+
+  const validateInput = (value: string, name?: string) => {
+    let errorMessage = '';
+
+    if (name == 'email') {
+      const validationResult = validateEmail(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  };
+
+  const onInputChange = (value: string, name?: string) => {
+    if (name) {
+      setData({...data, [name]: value});
+      const errorMessage = validateInput(value, name);
+      setErrors({...errors, [name]: errorMessage});
+    }
+  };
+
+  const isSubmitDisabled =
+    Object.values(errors).some(error => error !== '') || Object.values(data).some(value => value === '');
+
   return {
     type: 'render',
     data: {
       onResetPassword,
+      onInputChange,
+      data,
+      errors,
+      isSubmitDisabled,
     },
   };
 };

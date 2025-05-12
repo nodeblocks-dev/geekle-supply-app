@@ -1,35 +1,33 @@
 import './styles.css';
 
 import {ResetPassword} from '@nodeblocks/frontend-reset-password-block';
-import {useState} from 'react';
-
-import {validateEmail} from '../../utils/validation';
 
 export type ResetPasswordPageProps = {
   onResetPassword: (email: string) => void;
+  onInputChange: (value: string, name?: string) => void;
+  data: {
+    email: string;
+  };
+  errors: {
+    email: string;
+  };
+  isSubmitDisabled: boolean;
 };
 
 type FormValues = {
   email: string;
 };
 
-export function ResetPasswordPage({onResetPassword}: ResetPasswordPageProps) {
+export function ResetPasswordPage({
+  onInputChange,
+  onResetPassword,
+  data,
+  errors,
+  isSubmitDisabled,
+}: ResetPasswordPageProps) {
   const handleResetPassword = (data: {email: string}) => {
     onResetPassword(data.email);
   };
-
-  const [email, setEmail] = useState('');
-  const [emailError, setEmailError] = useState('');
-
-  function onEmailChange(value: string) {
-    const validationResult = validateEmail(value);
-
-    const validationError = validationResult.isValid ? '' : validationResult.errorMessage || '';
-    setEmailError(validationError);
-    setEmail(value);
-  }
-
-  const isSubmitDisabled = emailError !== '' || email === '';
 
   return (
     <ResetPassword<FormValues>
@@ -44,8 +42,10 @@ export function ResetPasswordPage({onResetPassword}: ResetPasswordPageProps) {
         EmailField: {
           label: 'メールアドレス',
           placeholder: 'メールアドレスを入力してください',
-          onChange: onEmailChange,
-          errorText: emailError,
+          onChange: onInputChange,
+          errorText: errors.email,
+          // @ts-expect-error todo: fix backend types
+          value: data.email,
         },
         ResetPasswordButton: {
           children: '送信',

@@ -9,8 +9,7 @@
     }
 
     @media screen and (min-width: 1280px) {
-
-        height: 72px;
+        padding: 32px 24px;
 
         display: flex;
         flex-direction: row;

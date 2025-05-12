@@ -4,9 +4,12 @@
     justify-content: space-between;
     align-items: center;
 
-    @media screen and (min-width: 1280px) {
+    .nbb-footer-copyright {
+        font-weight: 400;
+    }
 
-        height: 72px;
+    @media screen and (min-width: 1280px) {
+        padding: 32px 24px;
 
         display: flex;
         flex-direction: row;

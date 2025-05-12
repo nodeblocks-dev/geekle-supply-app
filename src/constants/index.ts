@@ -87,24 +87,20 @@ export const pageSize = {
 
 export const capitalRangeOptions = [
   {
-    label: '100万円未満',
+    label: '100万円以下',
     value: 'lt1000000',
   },
   {
-    label: '100万円以上300万円未満',
-    value: '1000000-3000000',
+    label: '100万円 - 999万円',
+    value: '1000000-9990000',
   },
   {
-    label: '300万円以上500万円未満',
-    value: '3000000-5000000',
+    label: '1000万円 - 9999万円',
+    value: '10000000-99990000',
   },
   {
-    label: '500万円以上1000万円未満',
-    value: '5000000-10000000',
-  },
-  {
-    label: '1000万円以上',
-    value: 'gt10000000',
+    label: '1億円以上',
+    value: 'gt100000000',
   },
 ];
 

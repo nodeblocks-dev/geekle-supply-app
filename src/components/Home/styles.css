@@ -31,13 +31,14 @@
     }
 
     .text-content {
+        z-index: 1;
         display: flex;
         flex-direction: column;
         padding: 0 16px;
         text-align: start;
         align-items: center;
-    
         gap: 24px;
+        
         div {
             display: flex;
             flex-direction: column;
@@ -88,6 +89,17 @@
         }
     }
 
+    @media screen and (min-width: 680px) and (max-width: 1280px) {
+       
+        .text-content {
+            margin-left: 0px;
+
+            button {
+                padding: 12px 24px;
+            }
+        }
+    }
+
     @media screen and (min-width: 1280px) {
 
         img {
@@ -110,6 +122,10 @@
 
     .merit-container {
         padding: 0;
+
+        > :nth-child(3) {
+            margin-top: 0px;
+        }
     }
 
     @media screen and (min-width: 1280px) {
@@ -123,6 +139,7 @@
         }
 
         .merit-content {
+            gap: 40px;
             max-width: 80%;
             h5 {
                 font-size: 25px;
@@ -178,10 +195,15 @@
     .nbb-sign-up {
         margin-top: 40px;
         a {
-            display: block;
             width: 100%;
+            max-width: 360px;
             text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
             padding: 13px 24px;
+            height: 60px;
         }
         span {
             color: var(--color-text-accent-primary);
@@ -265,46 +287,63 @@
     }
  }
 
- #root .nbb-faq-accordion {
-    padding: 40px 16px;
+ #root .faq-container {
     width: 100%;
 
-    .nbb-faq-heading {
-        margin-bottom: 40px;
-    }
 
-    .nbb-faq-item {
-        padding: 16px 20px;
-        margin-bottom: 0px;
-        button {
-            padding: 0;
-        }
-
-        .nbb-faq-answer {
-            padding: 0;
-            margin-top: 16px;
-            p {
-                margin: 0;
-            }
-        }
+    .faq-button {
+        display: block;
+        height: 60px;
+        width: 360px;
+        margin: 0 auto;
+        margin-bottom: 56px;
     }
 
     @media screen and (min-width: 1280px) {
+        .faq-button {
+            margin-bottom: 120px;
+        }  
+    }
 
+    .nbb-faq-accordion {
+        padding: 40px 16px;
+        width: 100%;
+        
         .nbb-faq-heading {
-            margin-bottom: 48px;
+            margin-bottom: 40px;
         }
-
-        padding: 80px 16px;
-        max-width: 80%;
-        h3 {
-            font-size: 25px;
+    
+        .nbb-faq-item {
+            padding: 16px 20px;
+            margin-bottom: 0px;
+            button {
+                padding: 0;
+            }
+    
+            .nbb-faq-answer {
+                padding: 0;
+                margin-top: 16px;
+                p {
+                    margin: 0;
+                }
+            }
         }
-
-        h2 {
-            font-size: 45px;
+    
+        @media screen and (min-width: 1280px) {
+            padding: 80px 16px;
+            max-width: 80%;
+    
+            .nbb-faq-heading {
+                margin-bottom: 48px;
+            }
+    
+            h3 {
+                font-size: 25px;
+            }
+    
+            h2 {
+                font-size: 45px;
+            }
         }
     }
  }    
-
- 

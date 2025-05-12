@@ -1,9 +1,11 @@
 import './styles.css';
 
+import {Button} from '@basaldev/blocks-frontend-framework';
 import {FAQ as FAQBlock} from '@nodeblocks/frontend-faq-block';
 import {Hero as HeroBlock} from '@nodeblocks/frontend-hero-block';
 import {HowToUse as HowToUseBlock} from '@nodeblocks/frontend-how-to-use-block';
 import * as MeritBlock from '@nodeblocks/frontend-merits-block';
+import React from 'react';
 
 import heroImage from '../../assets/hero_image.png';
 import MeritFirst from '../../assets/merit_first.svg';
@@ -135,23 +137,28 @@ export const HowToUse = () => {
 
 export const FAQ = () => {
   return (
-    <FAQBlock
-      subtitle="よくあるご質問"
-      title="FAQ"
-      questionsAndAnswers={[
-        {
-          question: 'どのようなプロジェクトが掲載されていますか？',
-          answer: '1,000社を超える企業が、大手SI企業から中小企業に至るまで、プロジェクト案件情報を提供しています。',
-        },
-        {
-          question: '登録できる求人数に制限はありますか？',
-          answer: '登録できる求人数に制限はありません。',
-        },
-        {
-          question: '気になる応募者がいた場合どのようにコミュニケーションを取れば良いですか？',
-          answer: '気になる応募者とは、チャット機能を使って自由にコミュニケーションを取ることができます。',
-        },
-      ]}
-    />
+    <div className="faq-container">
+      <FAQBlock
+        subtitle="よくあるご質問"
+        title="FAQ"
+        questionsAndAnswers={[
+          {
+            question: 'どのようなプロジェクトが掲載されていますか？',
+            answer: '1,000社を超える企業が、大手SI企業から中小企業に至るまで、プロジェクト案件情報を提供しています。',
+          },
+          {
+            question: '登録できる求人数に制限はありますか？',
+            answer: '登録できる求人数に制限はありません。',
+          },
+          {
+            question: '気になる応募者がいた場合どのようにコミュニケーションを取れば良いですか？',
+            answer: '気になる応募者とは、チャット機能を使って自由にコミュニケーションを取ることができます。',
+          },
+        ]}
+      />
+      <Button className="faq-button" textEmphasis fill="fill">
+        無料で利用申し込み
+      </Button>
+    </div>
   );
 };

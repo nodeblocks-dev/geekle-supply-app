@@ -4,7 +4,7 @@ import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {validatePassword} from '../../utils/validation';
+import {validateName, validatePassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {AcceptInvitationPageResultData} from './types';
 export const useAcceptInvitationPage = (
@@ -33,8 +33,48 @@ export const useAcceptInvitationPage = (
     repeatPassword: '',
   });
 
+  const [errors, setErrors] = useState<{
+    name: string;
+    password: string;
+    repeatPassword: string;
+  }>({
+    name: '',
+    password: '',
+    repeatPassword: '',
+  });
+
+  function validateInput(value: string, name?: string) {
+    let errorMessage = '';
+
+    if (name === 'name') {
+      const validationResult = validateName(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    if (name === 'password') {
+      const validationResult = validatePassword(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    if (name === 'repeatPassword') {
+      const validationResult = validatePassword(data.password, value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  }
+
   function onInputChange(value: string, name?: string) {
     if (name) setData({...data, [name]: value});
+
+    const errorMessage = validateInput(value, name);
+    if (name) setErrors({...errors, [name]: errorMessage});
   }
 
   function onShowPasswordClick() {
@@ -45,7 +85,8 @@ export const useAcceptInvitationPage = (
     setShowRepeatPassword(!showRepeatPassword);
   }
 
-  const isSubmitDisabled = Object.values(data).some(value => value === '');
+  const isSubmitDisabled =
+    Object.values(data).some(value => value === '') || Object.values(errors).some(value => value !== '');
 
   const onAcceptInvitation = async (name: string, password: string, repeatPassword: string) => {
     if (!name || !password || !repeatPassword) {
@@ -102,6 +143,7 @@ export const useAcceptInvitationPage = (
       isSubmitDisabled,
       onInputChange,
       data,
+      errors,
     },
   };
 };

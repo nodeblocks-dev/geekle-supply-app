@@ -21,9 +21,10 @@ export const EmailBlock = ({email}: EmailBlockProps) => {
 type NameFieldProps = {
   onNameChange: (value: string, name?: string) => void;
   value: string;
+  nameError: string;
 };
 
-export const NameField = ({onNameChange, value}: NameFieldProps) => {
+export const NameField = ({onNameChange, value, nameError}: NameFieldProps) => {
   return (
     <div className="signup-password-fields">
       <TextFormField
@@ -35,6 +36,7 @@ export const NameField = ({onNameChange, value}: NameFieldProps) => {
         inputType="text"
         labelWeight="bold"
         onChange={onNameChange}
+        errorText={nameError}
       />
     </div>
   );
@@ -43,17 +45,17 @@ export const NameField = ({onNameChange, value}: NameFieldProps) => {
 export type PasswordFieldProps = {
   password: string;
   repeatPassword: string;
-  error: string;
   showPassword: boolean;
   showRepeatPassword: boolean;
   onShowPasswordClick: () => void;
   onShowRepeatPasswordClick: () => void;
   onPasswordChange: (value: string, name?: string) => void;
   onRepeatPasswordChange: (value: string, name?: string) => void;
+  passwordError: string;
+  repeatPasswordError: string;
 };
 
 export const PasswordField = ({
-  error,
   showPassword,
   showRepeatPassword,
   onShowPasswordClick,
@@ -62,6 +64,8 @@ export const PasswordField = ({
   onRepeatPasswordChange,
   password,
   repeatPassword,
+  passwordError,
+  repeatPasswordError,
 }: PasswordFieldProps) => {
   return (
     <div className="signup-password-fields">
@@ -76,6 +80,7 @@ export const PasswordField = ({
         onShowPasswordClick={onShowPasswordClick}
         onChange={onPasswordChange}
         value={password}
+        errorText={passwordError}
       />
       <TextFormField
         name="repeatPassword"
@@ -88,12 +93,8 @@ export const PasswordField = ({
         onShowPasswordClick={onShowRepeatPasswordClick}
         onChange={onRepeatPasswordChange}
         value={repeatPassword}
+        errorText={repeatPasswordError}
       />
-      {error && (
-        <Typography size="S" color="error">
-          {error}
-        </Typography>
-      )}
     </div>
   );
 };

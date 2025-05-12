@@ -19,6 +19,11 @@ export type AcceptInvitationPageProps = {
     password: string;
     repeatPassword: string;
   };
+  errors: {
+    name: string;
+    password: string;
+    repeatPassword: string;
+  };
 };
 
 type SignupFormData = {
@@ -38,6 +43,7 @@ export const AcceptInvitationPage = ({
   isSubmitDisabled,
   onInputChange,
   data,
+  errors,
 }: AcceptInvitationPageProps) => {
   const handleSubmit = async (data: SignupFormData) => {
     const name = data.name;
@@ -63,6 +69,8 @@ export const AcceptInvitationPage = ({
           onShowRepeatPasswordClick: onShowRepeatPasswordClick,
           onPasswordChange: onInputChange,
           onRepeatPasswordChange: onInputChange,
+          passwordError: errors.password,
+          repeatPasswordError: errors.repeatPassword,
         },
         SignUpTitle: {
           content: 'アカウント作成',
@@ -77,6 +85,7 @@ export const AcceptInvitationPage = ({
         CustomNameField: {
           onNameChange: onInputChange,
           value: data.name,
+          nameError: errors.name,
         },
       }}
       fieldOrder={['CustomEmailField', 'CustomNameField', 'CustomPasswordField']}

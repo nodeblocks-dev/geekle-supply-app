@@ -32,6 +32,7 @@ export const AcceptInvitationPageContainer: React.FC<AcceptInvitationPageContain
       isSubmitDisabled,
       onInputChange,
       data,
+      errors,
     } = acceptInvitationPage.data;
     return (
       <AcceptInvitationPage
@@ -45,6 +46,7 @@ export const AcceptInvitationPageContainer: React.FC<AcceptInvitationPageContain
         isSubmitDisabled={isSubmitDisabled}
         onInputChange={onInputChange}
         data={data}
+        errors={errors}
       />
     );
   }

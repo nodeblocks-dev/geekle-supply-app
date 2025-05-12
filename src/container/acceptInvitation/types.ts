@@ -13,4 +13,9 @@ export type AcceptInvitationPageResultData = {
     password: string;
     repeatPassword: string;
   };
+  errors: {
+    name: string;
+    password: string;
+    repeatPassword: string;
+  };
 };

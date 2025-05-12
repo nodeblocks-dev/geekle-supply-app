@@ -33,3 +33,24 @@
     }
 }
 
+#root .popover-nav-menu-user-avatar {
+    margin-top: 16px;
+    hr {
+        margin: 0;
+        margin-top: 16px;
+        margin-bottom: 8px;
+    }
+
+    > :nth-child(1) {
+        > :nth-child(1) {
+            padding: 0;
+        }
+        > div {
+            padding: 16px;
+            border-radius: 6px;
+            div {
+                font-size: 14px;
+            }
+        }
+    }
+}

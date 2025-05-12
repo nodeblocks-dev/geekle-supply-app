@@ -22,11 +22,29 @@ export const AcceptInvitationPageContainer: React.FC<AcceptInvitationPageContain
   const acceptInvitationPage = useAcceptInvitationPage(state, middleware, updateState, toast);
 
   if (acceptInvitationPage.type === 'render') {
+    const {
+      email,
+      onAcceptInvitation,
+      showPassword,
+      showRepeatPassword,
+      onShowPasswordClick,
+      onShowRepeatPasswordClick,
+      isSubmitDisabled,
+      onInputChange,
+      data,
+    } = acceptInvitationPage.data;
     return (
       <AcceptInvitationPage
-        email={acceptInvitationPage.data.email}
-        onAcceptInvitation={acceptInvitationPage.data.onAcceptInvitation}
+        email={email}
+        onAcceptInvitation={onAcceptInvitation}
         error={getErrorMessage(state.errors)}
+        showPassword={showPassword}
+        showRepeatPassword={showRepeatPassword}
+        onShowPasswordClick={onShowPasswordClick}
+        onShowRepeatPasswordClick={onShowRepeatPasswordClick}
+        isSubmitDisabled={isSubmitDisabled}
+        onInputChange={onInputChange}
+        data={data}
       />
     );
   }

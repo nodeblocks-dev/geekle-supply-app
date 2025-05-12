@@ -1,6 +1,5 @@
 import {Typography} from '@basaldev/blocks-frontend-framework';
 import {TextFormField} from '@nodeblocks/frontend-signup-block';
-import {useState} from 'react';
 
 export type EmailBlockProps = {
   email: string;
@@ -19,25 +18,51 @@ export const EmailBlock = ({email}: EmailBlockProps) => {
   );
 };
 
-export const NameField = () => {
+type NameFieldProps = {
+  onNameChange: (value: string, name?: string) => void;
+  value: string;
+};
+
+export const NameField = ({onNameChange, value}: NameFieldProps) => {
   return (
     <div className="signup-password-fields">
-      <TextFormField name="name" label="氏名" isRequired placeholder="氏名を入力" inputType="text" labelWeight="bold" />
+      <TextFormField
+        value={value}
+        name="name"
+        label="氏名"
+        isRequired
+        placeholder="氏名を入力"
+        inputType="text"
+        labelWeight="bold"
+        onChange={onNameChange}
+      />
     </div>
   );
 };
 
 export type PasswordFieldProps = {
+  password: string;
+  repeatPassword: string;
   error: string;
+  showPassword: boolean;
+  showRepeatPassword: boolean;
+  onShowPasswordClick: () => void;
+  onShowRepeatPasswordClick: () => void;
+  onPasswordChange: (value: string, name?: string) => void;
+  onRepeatPasswordChange: (value: string, name?: string) => void;
 };
 
-export const PasswordField = ({error}: PasswordFieldProps) => {
-  const [showPassword, setShowPassword] = useState(false);
-
-  const handleShowPasswordClick = () => {
-    setShowPassword(prev => !prev);
-  };
-
+export const PasswordField = ({
+  error,
+  showPassword,
+  showRepeatPassword,
+  onShowPasswordClick,
+  onShowRepeatPasswordClick,
+  onPasswordChange,
+  onRepeatPasswordChange,
+  password,
+  repeatPassword,
+}: PasswordFieldProps) => {
   return (
     <div className="signup-password-fields">
       <TextFormField
@@ -48,7 +73,9 @@ export const PasswordField = ({error}: PasswordFieldProps) => {
         inputType="password"
         labelWeight="bold"
         showPassword={showPassword}
-        onShowPasswordClick={handleShowPasswordClick}
+        onShowPasswordClick={onShowPasswordClick}
+        onChange={onPasswordChange}
+        value={password}
       />
       <TextFormField
         name="repeatPassword"
@@ -57,8 +84,10 @@ export const PasswordField = ({error}: PasswordFieldProps) => {
         placeholder=""
         inputType="password"
         labelWeight="bold"
-        showPassword={showPassword}
-        onShowPasswordClick={handleShowPasswordClick}
+        showPassword={showRepeatPassword}
+        onShowPasswordClick={onShowRepeatPasswordClick}
+        onChange={onRepeatPasswordChange}
+        value={repeatPassword}
       />
       {error && (
         <Typography size="S" color="error">

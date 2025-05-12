@@ -1,3 +1,5 @@
+import {useState} from 'react';
+
 import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
@@ -5,7 +7,6 @@ import {getErrorMessage} from '../../utils/common';
 import {validatePassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {AcceptInvitationPageResultData} from './types';
-
 export const useAcceptInvitationPage = (
   state: AppState,
   middleware: AppMiddleware,
@@ -18,6 +19,33 @@ export const useAcceptInvitationPage = (
 
   const searchParams = new URLSearchParams(window.location.search);
   const email = searchParams.get('email')?.replace(' ', '+') || '';
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
+
+  const [data, setData] = useState<{
+    name: string;
+    password: string;
+    repeatPassword: string;
+  }>({
+    name: '',
+    password: '',
+    repeatPassword: '',
+  });
+
+  function onInputChange(value: string, name?: string) {
+    if (name) setData({...data, [name]: value});
+  }
+
+  function onShowPasswordClick() {
+    setShowPassword(!showPassword);
+  }
+
+  function onShowRepeatPasswordClick() {
+    setShowRepeatPassword(!showRepeatPassword);
+  }
+
+  const isSubmitDisabled = Object.values(data).some(value => value === '');
 
   const onAcceptInvitation = async (name: string, password: string, repeatPassword: string) => {
     if (!name || !password || !repeatPassword) {
@@ -67,6 +95,13 @@ export const useAcceptInvitationPage = (
     data: {
       onAcceptInvitation,
       email,
+      showPassword,
+      showRepeatPassword,
+      onShowPasswordClick,
+      onShowRepeatPasswordClick,
+      isSubmitDisabled,
+      onInputChange,
+      data,
     },
   };
 };

@@ -122,6 +122,10 @@
 
     .merit-container {
         padding: 0;
+
+        > :nth-child(3) {
+            margin-top: 0px;
+        }
     }
 
     @media screen and (min-width: 1280px) {

@@ -96,7 +96,7 @@ export const capitalRangeOptions = [
   },
   {
     label: '1000万円 - 9999万円',
-    value: '10000000-99900000',
+    value: '10000000-99990000',
   },
   {
     label: '1億円以上',

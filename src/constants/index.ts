@@ -59,7 +59,7 @@ export const successMessages = {
   PRODUCT_UNARCHIVED: '求人を復元しました。',
   PRODUCT_SCHEDULED: '公開期間の設定が完了しました',
   PRODUCT_PRIVATE: '求人を非公開にしました。',
-  PRODUCT_PUBLIC: '求人の公開日時の設定が完了しました。',
+  PRODUCT_PUBLIC: '求人を公開しました。',
   ORDER_PROCESSING: (name: string) => `${name}を検討中にしました。`,
   ORDER_UNPROCESSING: (name: string) => `${name}を未対応にしました。`,
   ORDER_ACCEPTING: (name: string) => `${name}を採用にしました。`,

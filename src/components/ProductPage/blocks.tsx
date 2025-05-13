@@ -108,6 +108,8 @@ export const HeaderBlock = ({
 }: HeaderBlockProps) => {
   const {isActive, text} = getPublicationStatus(status, since, until);
 
+  const dates = `${formatDate(since, true)} 〜 ${formatDate(until, true)}`;
+
   return (
     <div className={'product-header-container'}>
       <div className="product-header-status-container">
@@ -128,9 +130,9 @@ export const HeaderBlock = ({
       <div className="product-header-row">
         <div className="product-header-row-item">
           <Typography size="S" color="low-emphasis">
-            <Typography weight="bold">公開期間</Typography> : {formatDate(since, true)} 〜 {formatDate(until, true)}
+            <Typography weight="bold">公開期間</Typography> : {!since && !until ? '未設定' : dates}
           </Typography>
-          {status === 'ACTIVE' && (
+          {isActive && (
             <Button width="L" icon="link" onClick={onRedirectToProductPage}>
               求人ページを確認
             </Button>

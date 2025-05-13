@@ -122,21 +122,11 @@ export const ProductPage = ({product, onRedirectToProductPage, ...props}: Produc
       value: (
         <React.Fragment>
           <div className="info-group">
-            <div>
-              <Typography weight="bold">
-                ● <Typography weight="regular">勤務地詳細</Typography>
-              </Typography>
-            </div>
             <Typography>
               {product?.addressLine1} {product?.addressLine2}
             </Typography>
           </div>
           <div className="info-group">
-            <div>
-              <Typography weight="bold">
-                ● <Typography weight="regular">アクセス</Typography>
-              </Typography>
-            </div>
             <Typography>{product?.additionalInformation}</Typography>
           </div>
         </React.Fragment>
@@ -151,11 +141,6 @@ export const ProductPage = ({product, onRedirectToProductPage, ...props}: Produc
       value: (
         <React.Fragment>
           <div className="info-group">
-            <div>
-              <Typography weight="bold">
-                ● <Typography weight="regular">諸手当</Typography>
-              </Typography>
-            </div>
             <Typography>{product?.customFields?.work_compensation}</Typography>
           </div>
         </React.Fragment>

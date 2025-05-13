@@ -2,7 +2,7 @@ import {MatchingAppDomain} from '@nodeblocks/matching-app-domain';
 import React from 'react';
 import {toast, ToastContainer} from 'react-toastify';
 
-import {pageSize} from './constants';
+import {pageSize, successMessages} from './constants';
 import {serviceEndpoints} from './constants/env';
 import {
   AcceptInvitationPageContainer,
@@ -294,6 +294,7 @@ function App() {
           updateState('loggedInUser', undefined);
           updateState('sessionState', undefined);
           updateState('pagination', undefined);
+          toast.success(successMessages.LOGOUT_SUCCESS);
         };
 
         return (

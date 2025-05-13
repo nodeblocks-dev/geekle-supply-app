@@ -66,6 +66,7 @@ export const successMessages = {
   ORDER_REJECTING: (name: string) => `${name}を不採用にしました。`,
   PAYMENT_COMPLETE: 'クレジットカードの登録が完了しました。',
   ORGANIZATION_UPDATED: '会社情報を保存しました。',
+  LOGOUT_SUCCESS: 'ログアウトしました',
 };
 
 export const customMessages = {

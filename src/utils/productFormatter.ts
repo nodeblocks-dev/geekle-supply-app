@@ -1,9 +1,9 @@
 import {CustomProduct} from '../types/product';
 
 export const getPublicationStatus = (status: CustomProduct['publication']['status'], since: string, until: string) => {
-  const date = new Date().getUTCDate();
-  const sinceDate = new Date(since).getUTCDate();
-  const untilDate = new Date(until).getUTCDate();
+  const date = new Date().getTime();
+  const sinceDate = new Date(since).getTime();
+  const untilDate = new Date(until).getTime();
 
   if (status === 'ACTIVE') {
     if (!since && !until) return {isActive: true, text: '公開中'};

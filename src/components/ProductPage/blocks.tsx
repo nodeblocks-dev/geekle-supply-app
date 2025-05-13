@@ -132,7 +132,7 @@ export const HeaderBlock = ({
           <Typography size="S" color="low-emphasis">
             <Typography weight="bold">公開期間</Typography> : {!since && !until ? '未設定' : dates}
           </Typography>
-          {status === 'ACTIVE' && (
+          {isActive && (
             <Button width="L" icon="link" onClick={onRedirectToProductPage}>
               求人ページを確認
             </Button>

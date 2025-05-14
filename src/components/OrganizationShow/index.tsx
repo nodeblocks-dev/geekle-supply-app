@@ -3,6 +3,7 @@ import './styles.css';
 import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 
+import {NoIconUrl} from '../../constants';
 import {externalRoutes} from '../../routes';
 import {OrganizationCustomFields} from '../../types/organization';
 import {AsideBar} from '../../ui-kit/AsideBar';
@@ -106,7 +107,9 @@ export const OrganizationShowPage = ({
                 ...defaultBlocks,
                 header: headerBlock,
                 logo: <OrganizationLogoBlock logoUri={organization.logoImageUri} />,
-                name: <OrganizationNameBlock name={organization.name} iconUri={organization.iconImageUri} />,
+                name: (
+                  <OrganizationNameBlock name={organization.name} iconUri={organization.iconImageUri || NoIconUrl} />
+                ),
                 corporateInformation,
               },
               blockOrder,

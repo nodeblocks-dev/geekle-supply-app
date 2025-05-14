@@ -28,7 +28,7 @@ export const OrderPageContainer: React.FC<OrderPageContainerProps> = ({state, mi
     onChatOpen,
   } = useManageOrderStatus({state, middleware, updateState, toast});
 
-  const {order, isLoading, attributes, categories} = orderPage.data;
+  const {order, isLoading, attributes} = orderPage.data;
 
   if (!order?.id || isLoading) {
     return <LoadingScreen />;
@@ -46,7 +46,6 @@ export const OrderPageContainer: React.FC<OrderPageContainerProps> = ({state, mi
       <OrderPage
         order={order}
         attributes={attributes}
-        categories={categories}
         onOrderProcess={onOrderProcess}
         onOrderUnprocess={onOrderUnprocess}
         onOrderModalAccept={onOrderModalAccept}

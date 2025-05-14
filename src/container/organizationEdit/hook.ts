@@ -21,10 +21,7 @@ export const useOrganizationUpdatePage = (
   }
 
   const onUpdate = async (data: UpdateOrganizationInput['payload']) => {
-    if (!state.organization?.id) {
-      toast.error(getErrorMessage(state.errors));
-      return false;
-    }
+    if (!state.organization?.id) return false;
     const result = await middleware.onUpdateOrganization({
       orgId: state.organization.id,
       payload: data,

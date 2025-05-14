@@ -13,8 +13,13 @@ export type ProductUpdatePageContainerProps = {
   updateState: UpdateState;
 };
 
-export const ProductUpdatePageContainer: React.FC<ProductUpdatePageContainerProps> = ({state, middleware, toast}) => {
-  const updateProductPage = useProductUpdatePage(state, middleware, toast);
+export const ProductUpdatePageContainer: React.FC<ProductUpdatePageContainerProps> = ({
+  state,
+  middleware,
+  toast,
+  updateState,
+}) => {
+  const updateProductPage = useProductUpdatePage(state, middleware, updateState, toast);
 
   if (updateProductPage.type === 'render' && !updateProductPage.data.product) {
     return <LoadingScreen />;

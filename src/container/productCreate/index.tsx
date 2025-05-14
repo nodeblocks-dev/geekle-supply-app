@@ -2,17 +2,23 @@ import React from 'react';
 
 import {ManageProduct} from '../../components/ManageProduct';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {useProductCreatePage} from './hook';
 
 export type ProductCreatePageContainerProps = {
   state: AppState;
   middleware: AppMiddleware;
+  updateState: UpdateState;
   toast: Toast;
 };
 
-export const ProductCreatePageContainer: React.FC<ProductCreatePageContainerProps> = ({state, middleware, toast}) => {
-  const createProductPage = useProductCreatePage(state, middleware, toast);
+export const ProductCreatePageContainer: React.FC<ProductCreatePageContainerProps> = ({
+  state,
+  middleware,
+  toast,
+  updateState,
+}) => {
+  const createProductPage = useProductCreatePage(state, middleware, updateState, toast);
 
   if (createProductPage.type === 'render') {
     return (

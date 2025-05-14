@@ -234,7 +234,14 @@ function App() {
             break;
           }
           case 'supply_product_create': {
-            Page = <ProductCreatePageContainer state={state} middleware={middleware} toast={toast} />;
+            Page = (
+              <ProductCreatePageContainer
+                state={state}
+                middleware={middleware}
+                updateState={updateState}
+                toast={toast}
+              />
+            );
             break;
           }
           case 'supply_product': {

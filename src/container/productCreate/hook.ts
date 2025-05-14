@@ -1,6 +1,6 @@
 import {successMessages} from '../../constants';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {CreateProduct} from '../../types/product';
 import {getErrorMessage} from '../../utils/common';
 import {PageResult} from '../types';
@@ -9,6 +9,7 @@ import {ProductCreatePageResultData} from './types';
 export const useProductCreatePage = (
   state: AppState,
   middleware: AppMiddleware,
+  updateState: UpdateState,
   toast: Toast,
 ): PageResult<ProductCreatePageResultData> => {
   const onCreate = async (data: CreateProduct) => {
@@ -48,11 +49,29 @@ export const useProductCreatePage = (
       toast.error(getErrorMessage([res.error]));
       return undefined;
     }
-    toast.success(successMessages.IMAGE_UPLOADED);
+    const url = res.value.url;
     //todo: fix return type of the api
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     //@ts-ignore
-    return {url: res.value.url, id: res?.value?.id};
+    const id = res.value.id;
+
+    updateState('isLoading', true);
+
+    await new Promise(resolve => {
+      const image = new Image();
+      image.src = url;
+      image.onload = () => {
+        resolve(true);
+      };
+      image.onerror = () => {
+        resolve(false);
+      };
+    });
+
+    updateState('isLoading', false);
+    toast.success(successMessages.IMAGE_UPLOADED);
+
+    return {url: url, id: id};
   };
 
   const onDeleteAttachment = async (): Promise<boolean> => {

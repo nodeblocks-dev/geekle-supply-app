@@ -113,3 +113,8 @@ a {
 #root input:focus[class*="MuiInput-input"] {
     outline-color: var(--color-object-accent-primary);
 }
+
+/* fix modal title size */
+[class*="_modal--title--size--large"] {
+    font-size: 22px !important;
+}

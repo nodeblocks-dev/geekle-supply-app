@@ -10,5 +10,9 @@
         flex: 1;
         min-height: 0;
     }
+
+    .nbb-chat-chatviewheading {
+        min-height: 79px;
+    }
 }
 

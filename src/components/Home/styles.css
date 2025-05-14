@@ -291,6 +291,15 @@
     width: 100%;
 
 
+    .faq-button-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        padding: 0 16px;
+    }
+
+
     .faq-button {
         display: block;
         height: 60px;

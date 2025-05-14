@@ -1,6 +1,5 @@
-import {successMessages} from '../../constants';
+import {errorMessages, successMessages} from '../../constants';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
-import {getErrorMessage} from '../../utils/common';
 import {validateEmail, validateName, validatePassword, validatePhoneNumber} from '../../utils/validation';
 import {PageResult} from '../types';
 import {SettingsPageResultData} from './types';
@@ -29,11 +28,11 @@ export const useSettingsPage = (
     const res = await middleware.onUpdateUser({
       name: name,
     });
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.NAME_CHANGED);
-    } else {
-      toast.error(getErrorMessage(state.errors));
+      return;
     }
+    toast.error(errorMessages.ERROR_NAME_CHANGE);
   };
 
   const onEmailChange = async (email: string) => {
@@ -45,12 +44,9 @@ export const useSettingsPage = (
     const res = await middleware.onChangeEmail(email);
     if (res.ok) {
       toast.success(successMessages.EMAIL_CHANGED);
-    } else {
-      // todo: change error handling after backend error type is fixed
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      //@ts-ignore
-      toast.error(getErrorMessage([res.error.response.data]));
+      return;
     }
+    toast.error(errorMessages.ERROR_EMAIL_CHANGE);
   };
 
   const onPhoneChange = async (phone: string) => {
@@ -62,11 +58,11 @@ export const useSettingsPage = (
     const res = await middleware.onUpdateUser({
       phoneNumber: phone,
     });
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.PHONE_CHANGED);
-    } else {
-      toast.error(getErrorMessage(state.errors));
+      return;
     }
+    toast.error(errorMessages.ERROR_PHONE_CHANGE);
   };
 
   const onPasswordChange = async (password: string, newPassword: string, repeatPassword: string) => {
@@ -80,11 +76,11 @@ export const useSettingsPage = (
       newPassword: newPassword,
       password: password,
     });
-    if (res) {
+    if (res.ok) {
       toast.success(successMessages.PASSWORD_CHANGED);
-    } else {
-      toast.error(getErrorMessage(state.errors));
+      return;
     }
+    toast.error(errorMessages.ERROR_PASSWORD_CHANGE);
   };
 
   return {

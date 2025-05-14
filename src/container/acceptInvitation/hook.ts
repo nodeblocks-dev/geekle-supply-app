@@ -3,7 +3,6 @@ import {useState} from 'react';
 import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
-import {getErrorMessage} from '../../utils/common';
 import {validateName, validatePassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {AcceptInvitationPageResultData} from './types';
@@ -119,7 +118,7 @@ export const useAcceptInvitationPage = (
       token: token,
       typeId: '010',
     });
-    if (res) {
+    if (res.ok) {
       await middleware.onActionLogin({
         email: email,
         password: password,
@@ -127,7 +126,7 @@ export const useAcceptInvitationPage = (
       toast.success(successMessages.ACCOUNT_CREATED);
       middleware.redirect(routes.home);
     } else {
-      toast.error(getErrorMessage(state.errors));
+      toast.error(errorMessages.ERROR_ACCEPTING_INVITATION);
     }
   };
 

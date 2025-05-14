@@ -66,6 +66,8 @@ export const useProductCreatePage = (
       image.onerror = () => {
         resolve(false);
       };
+    }).catch(e => {
+      console.error(e);
     });
 
     updateState('isLoading', false);

@@ -28,15 +28,15 @@ export type OrdersListProps = {
 
 const labels = {
   headerRow: {
-    createdAt: '応募日',
-    title: 'タイトル',
-    productName: '求人名',
+    createdAt: '応募日時',
+    title: 'タイトル氏名/フリガナ',
+    productName: '応募求人',
   },
   rowActions: {
-    accepted: '承認',
-    canceled: '不採用',
-    processing: '検討中',
-    pending: '未対応',
+    accepted: '選考を通過',
+    canceled: '不採用にする',
+    processing: '検討中にする',
+    pending: '検討中を解除',
   },
   tabs: {
     accepted: '選考通過',

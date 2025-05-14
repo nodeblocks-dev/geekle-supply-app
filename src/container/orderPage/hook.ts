@@ -11,7 +11,6 @@ export const useOrderPage = (state: AppState): ResultRender<OrderPageResultData>
       order,
       isLoading: state.isLoading,
       attributes: state.attributes || [],
-      categories: state.homeCategories || [],
     },
   };
 };

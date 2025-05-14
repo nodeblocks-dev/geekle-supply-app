@@ -6,8 +6,8 @@ import React, {useMemo} from 'react';
 import {compensationAmountValues, compensationTypeValues, NoImageUrl} from '../../constants';
 import {ErrorPage} from '../../container/error';
 import {routes} from '../../routes';
-import {translationsOrderStatus} from '../../translations';
-import {AppState, Attribute, Category} from '../../types/common';
+import {translations, translationsOrderStatus} from '../../translations';
+import {AppState, Attribute} from '../../types/common';
 import {CustomOrder, OrderAction} from '../../types/order';
 import {parseOrderStatus} from '../../utils/orderFormatter';
 import {ApplicationPageFooter} from './blocks';
@@ -15,7 +15,6 @@ import {ApplicationPageFooter} from './blocks';
 export type OrderPageProps = {
   order: CustomOrder;
   attributes: Attribute[];
-  categories: Category[];
   onOrderProcess: OrderAction;
   onOrderUnprocess: OrderAction;
   onOrderModalAccept: OrderAction;
@@ -26,7 +25,6 @@ export type OrderPageProps = {
 export const OrderPage = ({
   order,
   attributes,
-  categories,
   onOrderProcess,
   onOrderUnprocess,
   onOrderModalAccept,
@@ -62,13 +60,11 @@ export const OrderPage = ({
 
   const formatYearsExperience = useMemo(() => {
     if (!customFields?.years_experience) return '-';
-
     const yearsExp = customFields.years_experience;
     const entries = Object.entries(yearsExp)
       .filter(([, years]) => years !== null)
       .map(([category, years]) => {
-        const categoryObj = categories.find(cat => cat.name === category);
-        const categoryName = categoryObj ? categoryObj.description : category;
+        const categoryName = translations.categories[category as keyof typeof translations.categories];
 
         let yearsText = '';
         switch (years) {
@@ -95,10 +91,10 @@ export const OrderPage = ({
       });
 
     return entries.join('　、');
-  }, [customFields?.years_experience, categories]);
+  }, [customFields?.years_experience]);
 
   const formatCompensation = useMemo(() => {
-    if (!customFields?.compensation_type || !customFields?.compensation_amount) return {amount: '-'};
+    if (!customFields?.compensation_type || !customFields?.compensation_amount) return {amount: '-', type: '-'};
 
     const compensationType = compensationTypeValues?.find(type => type.value === customFields.compensation_type)?.label;
     const compensationAmount = compensationAmountValues[

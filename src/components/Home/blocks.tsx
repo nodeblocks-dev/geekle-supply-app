@@ -155,9 +155,11 @@ export const FAQ = () => {
           },
         ]}
       />
-      <Button className="faq-button" textEmphasis fill="fill">
-        無料で利用申し込み
-      </Button>
+      <div className="faq-button-container">
+        <Button className="faq-button" textEmphasis fill="fill">
+          無料で利用申し込み
+        </Button>
+      </div>
     </div>
   );
 };

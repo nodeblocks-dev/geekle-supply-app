@@ -118,7 +118,7 @@ export const ProductPage = ({product, onRedirectToProductPage, ...props}: Produc
 
   const conditionalInfo = [
     {
-      key: '勤務地',
+      key: '勤務地に関する備考',
       value: (
         <React.Fragment>
           <div className="info-group">

@@ -28,9 +28,9 @@ export type OrdersListProps = {
 
 const labels = {
   headerRow: {
-    createdAt: '応募日',
-    title: 'タイトル',
-    productName: '求人名',
+    createdAt: '応募日時',
+    title: 'タイトル氏名/フリガナ',
+    productName: '応募求人',
   },
   rowActions: {
     accepted: '選考を通過',

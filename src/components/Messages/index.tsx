@@ -2,10 +2,10 @@ import './styles.css';
 
 import {DesktopChat} from '@nodeblocks/frontend-chat-block';
 
-import {NoIconUrl} from '../../constants';
 import {routes} from '../../routes';
 import {Message, Topic} from '../../types/common';
 import {AsideBar} from '../../ui-kit/AsideBar';
+import {messageFormatter, topicFormatter} from '../../utils/chatFormatter';
 import {getAvatarColor} from '../../utils/common';
 
 export type MessagesPageProps = {
@@ -40,6 +40,9 @@ export const MessagesPage = ({
     await onSendMessage(message);
   };
 
+  const formattedMessages = messageFormatter(messages, selectedTopic);
+  const formattedTopics = topicFormatter(topics, messages, selectedTopic);
+
   return (
     <div className="chat-block-container">
       <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
@@ -58,12 +61,7 @@ export const MessagesPage = ({
           onScrollTop: onLoadMoreMessages,
         }}
         onMessage={handleSendMessage}
-        messages={messages?.map(message => ({
-          ...message,
-          avatarColor: getAvatarColor(message?.topicId),
-          avatarUrl: message?.organizationId ? NoIconUrl : undefined,
-          isOwnMessage: !!message?.organizationId,
-        }))}
+        messages={formattedMessages}
         labels={{
           chatViewHeadingButtonText: '応募詳細',
           chatViewHeadingText: selectedTopic?.name || '-',
@@ -80,18 +78,7 @@ export const MessagesPage = ({
           isLoading: isLoading.topics,
           onScrollBottom: onLoadMoreTopics,
         }}
-        topics={topics?.map(topic => ({
-          id: topic.id || '',
-          title: topic?.name || '-',
-          avatar: {
-            avatarColor: getAvatarColor(topic?.id || ''),
-            avatarSize: 'medium',
-          },
-          href: routes.topicMessages(topic.id),
-          dateTime: new Date(topic?.lastMessage?.createdAt || topic?.createdAt || '').toLocaleString() || '-',
-          content: selectedTopic?.id === topic.id ? messages?.[0]?.content : topic?.lastMessage?.content,
-          unreadCount: selectedTopic?.id === topic.id ? 0 : topic?.unreadCount || 0,
-        }))}
+        topics={formattedTopics}
       />
     </div>
   );

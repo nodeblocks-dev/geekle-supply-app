@@ -1,0 +1,32 @@
+import {NoIconUrl} from '../constants';
+import {routes} from '../routes';
+import {Message, Topic} from '../types/common';
+import {CustomOrganization} from '../types/organization';
+import {getAvatarColor} from './common';
+
+export const messageFormatter = (messages: Message[], selectedTopic?: Topic) => {
+  return messages?.map(message => ({
+    ...message,
+    avatarColor: getAvatarColor(message?.topicId),
+    avatarUrl: message?.organizationId
+      ? (selectedTopic?.owners?.[0] as CustomOrganization)?.iconImageUri || NoIconUrl
+      : undefined,
+    isOwnMessage: !!message?.organizationId,
+    title: message?.organizationId ? selectedTopic?.owners?.[0]?.name : '',
+  }));
+};
+
+export const topicFormatter = (topics: Topic[], messages: Message[], selectedTopic?: Topic) => {
+  return topics?.map(topic => ({
+    id: topic.id || '',
+    title: topic?.name || '-',
+    avatar: {
+      avatarColor: getAvatarColor(topic?.id || ''),
+      avatarSize: 'medium' as const,
+    },
+    href: routes.topicMessages(topic.id),
+    dateTime: new Date(topic?.lastMessage?.createdAt || topic?.createdAt || '').toLocaleString() || '-',
+    content: selectedTopic?.id === topic.id ? messages?.[0]?.content : topic?.lastMessage?.content,
+    unreadCount: selectedTopic?.id === topic.id ? 0 : topic?.unreadCount || 0,
+  }));
+};

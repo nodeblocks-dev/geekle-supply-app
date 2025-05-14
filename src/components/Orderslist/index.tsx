@@ -33,10 +33,10 @@ const labels = {
     productName: '求人名',
   },
   rowActions: {
-    accepted: '承認',
-    canceled: '不採用',
-    processing: '検討中',
-    pending: '未対応',
+    accepted: '選考を通過',
+    canceled: '不採用にする',
+    processing: '検討中にする',
+    pending: '検討中を解除',
   },
   tabs: {
     accepted: '選考通過',

@@ -73,10 +73,10 @@ export const Table: React.FC<TableProps> = ({
           text: labels.rowActions.canceled,
         },
         {
-          icon: currentTab === 'processing' ? 'bookmark_add' : 'bookmark_remove',
+          icon: currentTab === 'processing' ? 'bookmark_remove' : 'bookmark_add',
           onClick: () =>
-            currentTab === 'processing' ? onOrderProcessing(cell.id, cell.title) : onOrderPending(cell.id, cell.title),
-          text: currentTab === 'processing' ? labels.rowActions.processing : labels.rowActions.pending,
+            currentTab === 'processing' ? onOrderPending(cell.id, cell.title) : onOrderProcessing(cell.id, cell.title),
+          text: currentTab === 'processing' ? labels.rowActions.pending : labels.rowActions.processing,
         },
       ];
     }

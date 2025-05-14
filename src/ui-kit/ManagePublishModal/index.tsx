@@ -85,6 +85,7 @@ export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitM
   };
 
   const isStartLowerThanEnd = !time.start_date || !time.end_date ? true : start < end;
+  const dates = `${formatDate(product.publication.since, true)} 〜 ${formatDate(product.publication.until, true)}`;
 
   if (status === 'schedule') {
     return (
@@ -188,9 +189,7 @@ export const ManagePublishModal = ({product, status, onClose, onSubmit}: SubmitM
           <Spacing className="publish-modal-content" direction="row" alignItems="start">
             <Typography weight="bold">
               公開期間 :{' '}
-              <Typography>
-                {formatDate(product.publication.since, true)} 〜 {formatDate(product.publication.until, true)}
-              </Typography>
+              <Typography>{!product.publication.since && !product.publication.until ? '未設定' : dates}</Typography>
             </Typography>
           </Spacing>
         }

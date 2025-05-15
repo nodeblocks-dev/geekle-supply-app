@@ -36,6 +36,7 @@ export const errorMessages = {
   NO_SINGLE_EMAIL_ADDRESS: 'メールアドレスが存在しません',
   LOGIN_ERROR: 'ログイン情報が正しくありません',
   PASSWORD_RESET_INVALID: 'パスワードの再設定に失敗しました',
+  PASSWORD_REQUIRED: 'パスワードを入力してください',
 };
 
 export const successMessages = {

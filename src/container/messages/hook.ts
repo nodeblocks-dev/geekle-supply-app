@@ -13,6 +13,7 @@ export const useMessagesPage = (
   const searchParams = new URLSearchParams(window.location.search);
   const topicId = searchParams.get('topicId') || state.topicId || '';
   const selectedTopic = state.topics.find(topic => topic.id === topicId);
+  const loggedInUserName = state.loggedInUser?.name || '';
 
   const [isLoading, setIsLoading] = useState({
     topics: false,
@@ -140,6 +141,7 @@ export const useMessagesPage = (
       onLoadMoreMessages,
       onLoadMoreTopics,
       isLoading,
+      loggedInUserName,
     },
   };
 };

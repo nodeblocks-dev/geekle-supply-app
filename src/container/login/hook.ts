@@ -1,9 +1,10 @@
 import {useState} from 'react';
 
+import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {getErrorMessage} from '../../utils/common';
-import {validateEmail, validatePassword} from '../../utils/validation';
+import {validateEmail} from '../../utils/validation';
 import {PageResult} from '../types';
 import {LoginPageResultData} from './types';
 
@@ -57,11 +58,8 @@ export const useLoginPage = (
       }
     }
 
-    if (name === 'password') {
-      const validationResult = validatePassword(value);
-      if (!validationResult.isValid) {
-        errorMessage = validationResult.errorMessage || '';
-      }
+    if (name === 'password' && (!value || !value.trim())) {
+      errorMessage = errorMessages.PASSWORD_REQUIRED;
     }
 
     return errorMessage;

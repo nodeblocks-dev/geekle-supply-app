@@ -26,7 +26,7 @@ export const translations = {
 };
 
 export const translationsOrderStatus: Record<OrderStatus, string> = {
-  [OrderStatus.PENDING]: '未応募',
+  [OrderStatus.PENDING]: '未対応',
   [OrderStatus.ACCEPTED]: '選考通過',
   [OrderStatus.CLOSED]: '不採用',
   [OrderStatus.PROCESSING]: '検討中',

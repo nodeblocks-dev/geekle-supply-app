@@ -118,3 +118,6 @@ a {
 [class*="_modal--title--size--large"] {
     font-size: 22px !important;
 }
+#root [class*="_menu--items_"]:hover {
+    background-color: var(--color-grey-50);
+}

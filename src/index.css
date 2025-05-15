@@ -118,6 +118,22 @@ a {
 [class*="_modal--title--size--large"] {
     font-size: 22px !important;
 }
+
 #root [class*="_menu--items_"]:hover {
     background-color: var(--color-grey-50);
+}
+
+[class*="MuiSelect-listbox"] {
+    border-color: var(--color-grey-75) !important;
+    box-shadow: 0px 8px 10px 0px rgba(2, 23, 66, 0.12) !important;
+
+    > li {
+        font-size: 14px;
+        border-radius: 6px;
+        padding: 10px 12px;
+        &:hover {
+            border: 2px solid var(--color-grey-50) !important;
+            background-color: var(--color-grey-50) !important;
+        }
+    }
 }

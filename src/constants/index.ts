@@ -86,6 +86,8 @@ export const pageSize = {
   productsList: 20,
   usersList: 20,
   organizationProducts: 20,
+  myPageProductsList: 10,
+  homeProductsList: 5,
   categories: 100,
 };
 

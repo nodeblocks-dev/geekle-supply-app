@@ -4,7 +4,7 @@ import {Message, Topic} from '../types/common';
 import {CustomOrganization} from '../types/organization';
 import {getAvatarColor} from './common';
 
-export const messageFormatter = (messages: Message[], selectedTopic?: Topic) => {
+export const messageFormatter = (messages: Message[], loggedInUserName: string, selectedTopic?: Topic) => {
   return messages?.map(message => ({
     ...message,
     avatarColor: getAvatarColor(message?.topicId),
@@ -12,7 +12,7 @@ export const messageFormatter = (messages: Message[], selectedTopic?: Topic) => 
       ? (selectedTopic?.owners?.[0] as CustomOrganization)?.iconImageUri || NoIconUrl
       : undefined,
     isOwnMessage: !!message?.organizationId,
-    title: message?.organizationId ? selectedTopic?.owners?.[0]?.name : '',
+    title: loggedInUserName,
   }));
 };
 

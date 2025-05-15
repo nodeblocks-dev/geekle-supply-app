@@ -25,6 +25,7 @@ export const MessagesPageContainer: React.FC<MessagesPageContainerProps> = ({sta
       onLoadMoreMessages={messagesPage.data.onLoadMoreMessages}
       onLoadMoreTopics={messagesPage.data.onLoadMoreTopics}
       isLoading={messagesPage.data.isLoading}
+      loggedInUserName={messagesPage.data.loggedInUserName}
     />
   );
 };

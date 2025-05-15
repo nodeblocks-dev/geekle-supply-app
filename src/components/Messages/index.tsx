@@ -22,6 +22,7 @@ export type MessagesPageProps = {
     topics: boolean;
     messages: boolean;
   };
+  loggedInUserName: string;
 };
 
 export const MessagesPage = ({
@@ -35,12 +36,13 @@ export const MessagesPage = ({
   onLoadMoreMessages,
   onLoadMoreTopics,
   isLoading,
+  loggedInUserName,
 }: MessagesPageProps) => {
   const handleSendMessage = async (message: string) => {
     await onSendMessage(message);
   };
 
-  const formattedMessages = messageFormatter(messages, selectedTopic);
+  const formattedMessages = messageFormatter(messages, loggedInUserName, selectedTopic);
   const formattedTopics = topicFormatter(topics, messages, selectedTopic);
 
   return (

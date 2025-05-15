@@ -14,4 +14,5 @@ export type MessagesPageResultData = {
     topics: boolean;
     messages: boolean;
   };
+  loggedInUserName: string;
 };

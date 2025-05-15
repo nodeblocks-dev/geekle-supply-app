@@ -1,11 +1,15 @@
 import {useEffect, useState} from 'react';
 
 import {routes} from '../../routes';
-import {AppMiddleware, AppState, Message} from '../../types/common';
+import {AppMiddleware, AppState, Message, UpdateState} from '../../types/common';
 import {ResultRender} from '../types';
 import {MessagesPageResultData} from './types';
 
-export const useMessagesPage = (state: AppState, middleware: AppMiddleware): ResultRender<MessagesPageResultData> => {
+export const useMessagesPage = (
+  state: AppState,
+  middleware: AppMiddleware,
+  updateState: UpdateState,
+): ResultRender<MessagesPageResultData> => {
   const searchParams = new URLSearchParams(window.location.search);
   const topicId = searchParams.get('topicId') || state.topicId || '';
   const selectedTopic = state.topics.find(topic => topic.id === topicId);
@@ -56,26 +60,33 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
 
   useEffect(() => {
     const lookForTopic = async () => {
-      const searchParams = new URLSearchParams(window.location.search);
-      const orderId = searchParams.get('orderId');
-      const userName = searchParams.get('userName');
-      const productName = searchParams.get('productName');
+      try {
+        updateState('isLoading', true);
+        const searchParams = new URLSearchParams(window.location.search);
+        const orderId = searchParams.get('orderId');
+        const userName = searchParams.get('userName');
+        const productName = searchParams.get('productName');
 
-      const topic = state?.topics?.find(topic => topic.customFields?.order_id === orderId);
-      if (topic) {
-        middleware.redirect(routes.topicMessages(topic.id));
-      } else {
-        if (!state.sessionState?.tenantId || !userName || !productName || !orderId) return;
-        //clean search params
-        window.history.replaceState({}, '', window.location.pathname);
-        const res = await middleware.onCreateTopic(
-          'geekle',
-          state.sessionState?.tenantId,
-          userName,
-          productName,
-          orderId,
-        );
-        if (res.ok) middleware.redirect(routes.topicMessages(res.value.id));
+        const topic = state?.topics?.find(topic => topic.customFields?.order_id === orderId);
+        if (topic) {
+          middleware.redirect(routes.topicMessages(topic.id));
+        } else {
+          if (!state.sessionState?.tenantId || !userName || !productName || !orderId) return;
+          //clean search params
+          window.history.replaceState({}, '', window.location.pathname);
+          const res = await middleware.onCreateTopic(
+            'geekle',
+            state.sessionState?.tenantId,
+            userName,
+            productName,
+            orderId,
+          );
+          if (res.ok) middleware.redirect(routes.topicMessages(res.value.id));
+        }
+      } catch (error) {
+        console.error(error);
+      } finally {
+        updateState('isLoading', false);
       }
     };
 

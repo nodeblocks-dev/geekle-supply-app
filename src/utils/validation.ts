@@ -178,7 +178,7 @@ export const validateRequired = (value: string): ValidationResult => {
 export const validatePassword = (value: string, repeatPassword?: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: 'パスワードを入力してください'};
+    return {isValid: false, errorMessage: errorMessages.PASSWORD_REQUIRED};
   }
 
   // Minimum length of 8 characters

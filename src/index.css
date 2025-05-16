@@ -123,6 +123,17 @@ a {
     background-color: var(--color-grey-50);
 }
 
+/* fix checkbox fields */
+[class*="_checkbox-field_"] {
+    > :nth-child(2) {
+        display: contents;
+        > :nth-child(1) {
+            display: contents;
+        }
+    }
+}
+
+/* fix select dropdown */
 [class*="MuiSelect-listbox"] {
     border-color: var(--color-grey-75) !important;
     box-shadow: 0px 8px 10px 0px rgba(2, 23, 66, 0.12) !important;
@@ -137,6 +148,7 @@ a {
         }
     }
 }
+
 .nav-back-button span, [class*="_menu--container"] [class*="_icon--hover_"] {
     display: inline-block;
     align-items: center;
@@ -147,5 +159,33 @@ a {
 
     &:hover {
         background-color: #C9D0DA80;
+    }
+}
+
+.MuiInput-multiline, .MuiSelect-listbox {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-grey-75) transparent;
+
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+        border-radius: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var(--color-grey-75);
+        border-radius: 6px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background-color: var(--color-grey-100);
+        border: 2px solid transparent;
+        background-clip: padding-box;
     }
 }

@@ -137,3 +137,15 @@ a {
         }
     }
 }
+[class*="_menu--container"] [class*="_icon--hover_"] {
+    display: inline-block;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.3s;
+
+    &:hover {
+        background-color: #C9D0DA80;
+    }
+}

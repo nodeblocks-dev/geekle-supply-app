@@ -3,14 +3,14 @@ body [class*="_modal--medium_"] {
     max-width: 496px;
 }
 body [class*="_modal--padding--size--medium_"] {
-    padding: 48px;
+    padding: var(--spacing-xxl);
 }
 body [class*="_icon--size--x--large_"] {
-    font-size: 40px
+    font-size: var(--font-size-1000);
 }
 body [class*="_modal--header_"] [class*="_modal--title--icon_"] {
-    margin-bottom: 16px;
+    margin-bottom: var(--spacing-xs);
 }
 body [class*="_modal--header_"] {
-    margin-bottom: 32px;
+    margin-bottom: var(--spacing-l);
 }

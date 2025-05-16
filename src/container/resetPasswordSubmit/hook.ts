@@ -13,6 +13,8 @@ export const useResetPasswordSubmitPage = (
   middleware: AppMiddleware,
   toast: Toast,
 ): PageResult<ResetPasswordSubmitPageResultData> => {
+  const searchParams = new URLSearchParams(window.location.search);
+  const email = (searchParams.get('email') || '').replace(' ', '+');
   const [data, setData] = useState({
     password: '',
     confirmPassword: '',
@@ -63,7 +65,8 @@ export const useResetPasswordSubmitPage = (
       token: state.resetPasswordToken,
     });
     if (res.ok) {
-      middleware.redirect(routes.resetPasswordSuccess);
+      await middleware.onActionLogin({email, password});
+      middleware.onSuccessLogin(routes.resetPasswordSuccess);
     } else {
       // @ts-expect-error todo: change type
       const errorCode = res.error.response.data.code;

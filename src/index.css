@@ -148,3 +148,31 @@ a {
         }
     }
 }
+
+.MuiInput-multiline, .MuiSelect-listbox {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-grey-75) transparent;
+
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+        border-radius: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var(--color-grey-75);
+        border-radius: 6px;
+        border: 2px solid transparent;
+        background-clip: padding-box;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background-color: var(--color-grey-100);
+        border: 2px solid transparent;
+        background-clip: padding-box;
+    }
+}

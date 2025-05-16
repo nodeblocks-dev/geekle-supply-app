@@ -1,0 +1,16 @@
+body [class*="_modal--medium_"] {
+    width: 496px;
+    max-width: 496px;
+}
+body [class*="_modal--padding--size--medium_"] {
+    padding: 48px;
+}
+body [class*="_icon--size--x--large_"] {
+    font-size: 40px
+}
+body [class*="_modal--header_"] [class*="_modal--title--icon_"] {
+    margin-bottom: 16px;
+}
+body [class*="_modal--header_"] {
+    margin-bottom: 32px;
+}

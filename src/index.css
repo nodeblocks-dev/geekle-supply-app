@@ -137,7 +137,7 @@ a {
         }
     }
 }
-[class*="_menu--container"] [class*="_icon--hover_"] {
+.nav-back-button span, [class*="_menu--container"] [class*="_icon--hover_"] {
     display: inline-block;
     align-items: center;
     justify-content: center;

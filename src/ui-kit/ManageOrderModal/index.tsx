@@ -1,3 +1,5 @@
+import './style.css';
+
 import {Modal} from '@basaldev/blocks-frontend-framework';
 
 import {ManageOrderModalType} from '../../hooks/order';
@@ -21,7 +23,7 @@ export const ManageOrderModal = ({modal, onCancel, onSubmit}: ManageOrderModalPr
         titleSize="M"
         paddingSize="M"
         description2="不採用にした応募を未対応、検討中に戻すことはできません。"
-        size="L"
+        size="M"
         actionItems={[
           {
             actionItemType: 'modalButtonPair',
@@ -57,7 +59,7 @@ export const ManageOrderModal = ({modal, onCancel, onSubmit}: ManageOrderModalPr
       titleSize="M"
       paddingSize="M"
       description2="選考通過にした応募を未対応、検討中に戻すことはできません。"
-      size="L"
+      size="M"
       actionItems={[
         {
           actionItemType: 'modalButtonPair',

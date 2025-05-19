@@ -1,6 +1,6 @@
 import {api} from '@basaldev/blocks-frontend-sdk';
 
-export type CapitalRange = 'lt1000000' | '1000000-3000000' | '3000000-5000000' | '5000000-10000000' | 'gt10000000';
+export type CapitalRange = 'lt1000000' | '1000000-9990000' | '10000000-99990000' | 'gt100000000';
 
 export type ApplicationUserInfo = {
   contact_name: string;

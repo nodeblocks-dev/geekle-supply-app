@@ -278,7 +278,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
             CheckPrivacyAgreement: {
               name: 'privacy_agreement',
               label: (
-                <div onClick={onOpenPolicy('PRIVACY_POLICY')}>
+                <div role="link" onClick={onOpenPolicy('PRIVACY_POLICY')}>
                   <Typography color="link" size="S">
                     プライバシーポリシ<Typography>に同意</Typography>
                   </Typography>
@@ -293,7 +293,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
             CheckUserAgreement: {
               name: 'user_agreement',
               label: (
-                <div onClick={onOpenPolicy('USER_AGREEMENT')}>
+                <div role="link" onClick={onOpenPolicy('USER_AGREEMENT')}>
                   <Typography color="link" size="S">
                     利用規約<Typography>に同意</Typography>
                   </Typography>

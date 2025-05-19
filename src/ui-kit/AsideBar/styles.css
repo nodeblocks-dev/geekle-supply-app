@@ -1,34 +1,50 @@
 #root .nbb-side-navigation {
     z-index: 9;
-    overflow: hidden;
     min-height: calc(100dvh - var(--navbar-height) - var(--footer-height));
     height: 100%;
+
+    &.closed {
+        min-width: 80px;
+    }
+
+    .nbb-hidden-when-closed {
+        width: 0;
+        flex-grow: 1;
+        overflow: hidden;
+    }
 
     button {
         padding: 16px;
         display: flex;
         justify-content: start;
         align-items: center;
-        padding-left: 24px;
+        padding-left: 28px;
      }
- }
- 
- #root .nbb-side-navigation > .element-container {
-     a {
+
+    .side-navigation-item {
         display: flex;
         flex-direction: row;
         justify-content: start;
         align-items: center;
-        width: 100%;
         gap: 15px;
         font-size: 14px;
         font-weight: 600;
- 
+        padding-left: 14px;
+        padding-right: 14px;
+        width: calc(100% - 28px);
+        border-radius: 8px;
+        margin-right: 14px;
+        margin-left: 14px;
+        
+        &.active {
+            background-color: rgba(187, 224, 254, 0.5);
+        }
+
         .material-symbols-outlined {
             font-size: 22px;
             font-weight: 400;
             color: var(--color-text-mid-emphasis);
-            padding-left: 8px;
         }
-     }
+    }
+     
  }

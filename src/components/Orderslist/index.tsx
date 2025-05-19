@@ -107,7 +107,7 @@ export const OrdersList = ({
   return (
     <React.Fragment>
       <div className="orders-list-wrapper">
-        <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
+        <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.applications} />
         <ListOrderTable
           title="応募"
           rowData={data}

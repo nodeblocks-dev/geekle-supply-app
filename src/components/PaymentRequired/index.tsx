@@ -38,7 +38,7 @@ export const PaymentRequired = ({billingCycleDay, priceAmount, priceCurrency, ur
           毎月{billingCycleDay}日
         </Typography>
       </div>
-      <div className="payment-required-item">
+      <div role="link" className="payment-required-item" onClick={onPaymentMethodSetting}>
         <Typography size="S" weight="bold">
           支払い方法
         </Typography>

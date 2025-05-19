@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 
 import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
@@ -23,6 +23,16 @@ export const useResetPasswordSubmitPage = (
     password: '',
     confirmPassword: '',
   });
+
+  const expiredAt = Number(searchParams.get('expiredAt') || 0);
+  const isValid = expiredAt > new Date().getTime();
+
+  useEffect(() => {
+    if (!isValid) {
+      toast.error(errorMessages.LINK_EXPIRED);
+      middleware.redirect(routes.login);
+    }
+  }, [isValid, middleware, toast]);
 
   const isSubmitDisabled =
     Object.values(data).some(value => value === '') || Object.values(errors).some(value => value !== '');

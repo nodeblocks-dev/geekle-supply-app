@@ -47,7 +47,7 @@ export const MessagesPage = ({
 
   return (
     <div className="chat-block-container">
-      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
+      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.messages} />
       <DesktopChat
         chatView={{
           heading: {

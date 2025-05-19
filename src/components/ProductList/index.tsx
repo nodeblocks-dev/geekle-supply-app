@@ -55,7 +55,7 @@ export function ProductsList({
   }));
   return (
     <div className="products-list-wrapper">
-      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
+      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.products} />
       <ListProducts.Root>
         <ListProducts.TableLayout
           onProductUnarchive={onProductUnarchive}

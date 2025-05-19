@@ -4,7 +4,7 @@ import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 
 import {NoIconUrl} from '../../constants';
-import {externalRoutes} from '../../routes';
+import {externalRoutes, routes} from '../../routes';
 import {OrganizationCustomFields} from '../../types/organization';
 import {AsideBar} from '../../ui-kit/AsideBar';
 import {formatDateWithKangi} from '../../utils/dateFormatter';
@@ -78,7 +78,7 @@ export const OrganizationShowPage = ({
 
   return (
     <div className="view-organization-wrapper">
-      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} />
+      <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.myOrganization} />
       <div className="view-organization-page-container">
         <ViewOrganization
           gap="6XS"

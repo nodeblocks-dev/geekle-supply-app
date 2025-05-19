@@ -89,6 +89,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
     window.open(links[policy], '_blank');
   };
 
+  //todo: remove translate="no" after create organization block is fixed
   return (
     <div style={{display: 'contents'}} translate="no">
       <CreateOrganization

@@ -253,6 +253,20 @@ export const validatePassword = (value: string, repeatPassword?: string): Valida
   return {isValid: true};
 };
 
+export const validateLoginPassword = (value: string) => {
+  // Empty check
+  if (!value || !value.trim()) {
+    return {isValid: false, errorMessage: errorMessages.PASSWORD_REQUIRED};
+  }
+
+  // Maximum length of 100 characters
+  const maxLength = limits.common.singleLineInput.maxLength;
+  if (value.length > maxLength) {
+    return {isValid: false, errorMessage: `パスワードは${maxLength}文字以内で入力してください`};
+  }
+  return {isValid: true};
+};
+
 export const validateDescription = (value: string): ValidationResult => {
   if (!value || !value.trim()) {
     return {isValid: false, errorMessage: '説明を入力してください'};

@@ -25,6 +25,15 @@ export const SettingsPageContainer: React.FC<SettingsPageContainerProps> = ({sta
           onPhoneChange={settingsPage.data.onPhoneChange}
           onPasswordChange={settingsPage.data.onPasswordChange}
           user={settingsPage.data.user}
+          data={settingsPage.data.data}
+          errors={settingsPage.data.errors}
+          onInputChange={settingsPage.data.onInputChange}
+          isModalOpen={settingsPage.data.isModalOpen}
+          handleCloseModal={settingsPage.data.handleCloseModal}
+          handleOpenModal={settingsPage.data.handleOpenModal}
+          defaultModalValue={settingsPage.data.defaultModalValue}
+          showPassword={settingsPage.data.showPassword}
+          onShowPassword={settingsPage.data.onShowPassword}
         />
       );
     }

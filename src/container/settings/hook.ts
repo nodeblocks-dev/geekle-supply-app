@@ -1,15 +1,59 @@
+import {useState} from 'react';
+
+import {ModalType} from '../../components/Settings';
 import {errorMessages, successMessages} from '../../constants';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
-import {validateEmail, validateName, validatePassword, validatePhoneNumber} from '../../utils/validation';
+import {
+  validateEmail,
+  validateLoginPassword,
+  validateName,
+  validatePassword,
+  validatePhoneNumber,
+  ValidationResult,
+} from '../../utils/validation';
 import {PageResult} from '../types';
-import {SettingsPageResultData} from './types';
+import {SettingsPageResultData, UserSettingField, UserSettingFields} from './types';
+
+const validatorMap: Record<keyof Omit<UserSettingFields, 'repeatPassword'>, (value: string) => ValidationResult> = {
+  name: validateName,
+  email: validateEmail,
+  phone: validatePhoneNumber,
+  password: validateLoginPassword,
+  newPassword: validatePassword,
+};
 
 export const useSettingsPage = (
   state: AppState,
   middleware: AppMiddleware,
   toast: Toast,
 ): PageResult<SettingsPageResultData> => {
+  const [isModalOpen, setIsModalOpen] = useState<ModalType | undefined>(undefined);
+  const [modalValue, setModalValue] = useState('');
+
   const user = state.loggedInUser;
+
+  const [data, setData] = useState<UserSettingFields>({
+    name: user?.name ?? '',
+    email: user?.email ?? '',
+    phone: user?.phoneNumber ?? '',
+    password: '',
+    newPassword: '',
+    repeatPassword: '',
+  });
+  const [errors, setErrors] = useState<Record<UserSettingField, string>>({
+    name: '',
+    email: '',
+    phone: '',
+    password: '',
+    newPassword: '',
+    repeatPassword: '',
+  });
+  const [showPassword, setShowPassword] = useState({
+    password: false,
+    newPassword: false,
+    repeatPassword: false,
+  });
+
   if (!user) {
     return {
       type: 'render',
@@ -83,6 +127,50 @@ export const useSettingsPage = (
     toast.error(errorMessages.ERROR_PASSWORD_CHANGE);
   };
 
+  const handleOpenModal = (modalType: ModalType) => {
+    if (modalType === 'phone') setModalValue(user.phoneNumber ?? '');
+    if (modalType === 'email') setModalValue(user.email ?? '');
+    if (modalType === 'name') setModalValue(user.name ?? '');
+    setIsModalOpen(modalType);
+  };
+
+  const handleCloseModal = () => {
+    setShowPassword({
+      password: false,
+      newPassword: false,
+      repeatPassword: false,
+    });
+    setIsModalOpen(undefined);
+  };
+
+  const onInputChange = (name: UserSettingField) => (value: string) => {
+    setData(prev => ({...prev, [name]: value}));
+
+    if (name === 'repeatPassword') {
+      const validationResult = validatePassword(value, data.newPassword);
+      if (!validationResult.isValid) {
+        setErrors(prev => ({...prev, [name]: validationResult.errorMessage || ''}));
+        return;
+      }
+      setErrors(prev => ({...prev, [name]: ''}));
+      return;
+    }
+
+    const validationResult = validatorMap[name](value);
+    if (!validationResult.isValid) {
+      setErrors(prev => ({...prev, [name]: validationResult.errorMessage || ''}));
+      return;
+    }
+    setErrors(prev => ({...prev, [name]: ''}));
+  };
+
+  const onShowPassword = (type: 'password' | 'newPassword' | 'repeatPassword') => {
+    if (type === 'password') setShowPassword(({password, ...rest}) => ({...rest, password: !password}));
+    if (type === 'newPassword') setShowPassword(({newPassword, ...rest}) => ({...rest, newPassword: !newPassword}));
+    if (type === 'repeatPassword')
+      setShowPassword(({repeatPassword, ...rest}) => ({...rest, repeatPassword: !repeatPassword}));
+  };
+
   return {
     type: 'render',
     data: {
@@ -92,6 +180,15 @@ export const useSettingsPage = (
       onEmailChange,
       onPhoneChange,
       onPasswordChange,
+      data,
+      errors,
+      onInputChange,
+      isModalOpen,
+      handleCloseModal,
+      handleOpenModal,
+      defaultModalValue: modalValue,
+      showPassword,
+      onShowPassword,
     },
   };
 };

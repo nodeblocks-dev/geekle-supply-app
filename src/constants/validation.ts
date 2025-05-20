@@ -1,0 +1,13 @@
+export const limits = {
+  common: {
+    singleLineInput: {
+      maxLength: 100,
+    },
+    multiLineInput: {
+      maxLength: 500,
+    },
+  },
+  email: {
+    maxLength: 256,
+  },
+};

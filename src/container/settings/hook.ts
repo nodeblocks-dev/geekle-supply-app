@@ -5,6 +5,7 @@ import {errorMessages, successMessages} from '../../constants';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {
   validateEmail,
+  validateLoginPassword,
   validateName,
   validatePassword,
   validatePhoneNumber,
@@ -17,7 +18,7 @@ const validatorMap: Record<keyof Omit<UserSettingFields, 'repeatPassword'>, (val
   name: validateName,
   email: validateEmail,
   phone: validatePhoneNumber,
-  password: validatePassword,
+  password: validateLoginPassword,
   newPassword: validatePassword,
 };
 

@@ -1,9 +1,10 @@
 import './styles.css';
 
-import {CreateProduct as CreateProductBlock, CreateProductActions} from '@nodeblocks/frontend-create-product-block';
+import {CreateProduct as CreateProductBlock} from '@nodeblocks/frontend-create-product-block';
 import {Category} from '@nodeblocks/matching-app-domain';
-import React, {useState} from 'react';
+import React, {useMemo, useState} from 'react';
 
+import {translations} from '../../translations';
 import {Attribute} from '../../types/common';
 import {CreateProduct, CustomProduct} from '../../types/product';
 import {WarningModal} from '../../ui-kit/WarningModal';
@@ -28,13 +29,14 @@ const validateMap = {
   description: validateRequired,
   position_requirements: validateRequired,
   skills: validateArray,
-  addressLine1: validateRequired,
-  addressLine2: validateRequired,
+  address1: validateRequired,
+  address2: validateRequired,
   work_start_time: validateRequired,
   work_end_time: validateRequired,
   additionalInformation: undefined,
   supports_remote_work: undefined,
   work_compensation: undefined,
+  image: undefined,
 };
 
 const validateFields = (obj: object): {isValid: false; error: {field: string; message: string}} | {isValid: true} => {
@@ -66,8 +68,8 @@ export type ConfigDataT = Partial<{
   description: string;
   position_requirements: string;
   skills: string[];
-  addressLine1: string;
-  addressLine2: string;
+  address1: string;
+  address2: string;
   additionalInformation: string;
   supports_remote_work: string[];
   work_compensation: string;
@@ -88,8 +90,8 @@ const requiredFields: (keyof ConfigDataT)[] = [
   'description',
   'position_requirements',
   'skills',
-  'addressLine1',
-  'addressLine2',
+  'address1',
+  'address2',
   'work_start_time',
   'work_end_time',
 ];
@@ -105,7 +107,8 @@ export const ManageProduct = ({
 }: ProductCreateProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [error, setError] = useState<{field: string; message: string}>({field: '', message: ''});
-  const [configData, setConfigData] = useState<ConfigDataT>({
+
+  const [configData] = useState<ConfigDataT>({
     name: product?.name,
     categoryId: product?.categoryId,
     compensation_type: product?.customFields?.compensation_type,
@@ -114,8 +117,8 @@ export const ManageProduct = ({
     description: product?.description,
     position_requirements: product?.customFields?.position_requirements,
     skills: product?.attributes?.[0]?.value as string[],
-    addressLine1: product?.addressLine1,
-    addressLine2: product?.addressLine2,
+    address1: product?.addressLine1,
+    address2: product?.addressLine2,
     additionalInformation: product?.additionalInformation,
     supports_remote_work: product?.customFields?.supports_remote_work ? ['supports_remote_work'] : [],
     work_compensation: product?.customFields?.work_compensation,
@@ -130,28 +133,12 @@ export const ManageProduct = ({
     },
   });
 
-  const handleChangeConfig = (key: keyof ConfigDataT) => (value: string | null) => {
-    if (key === 'categoryId') {
-      setConfigData(prev => ({...prev, skills: [], [key]: value || ''}));
-      return;
-    }
-    setConfigData(prev => ({...prev, [key]: value || ''}));
-  };
-
-  const handleSelectConfig = (key: keyof ConfigDataT) => (value: string[]) => {
-    setConfigData(prev => ({...prev, [key]: value}));
-  };
-
   const handleUploadAttachment = async (file: File[]) => {
-    const result = await onUploadAttachment(file);
-    if (result) {
-      setConfigData(prev => ({...prev, image: {url: result.url, id: result.id}}));
-    }
+    await onUploadAttachment(file);
   };
 
   const handleDeleteAttachment = async () => {
     await onDeleteAttachment();
-    setConfigData(prev => ({...prev, image: {url: '', id: ''}}));
     setIsModalOpen(false);
   };
 
@@ -175,11 +162,47 @@ export const ManageProduct = ({
     return !value;
   });
 
+  const {categoriesOptions, attributeItemOptions} = useMemo(() => {
+    const attributesSkills = attributes?.[0];
+
+    const categoriesOptions = categories.map(category => ({
+      label: translations.categories[category.name as keyof typeof translations.categories],
+      value: category.id,
+    }));
+
+    const category = categories.find(category => category.id === configData.categoryId);
+
+    const attributeItemGroups = category
+      ? attributesSkills?.itemGroups
+          ?.filter(group => group.categoryIds?.includes(category.name))
+          ?.map(group => group.key) || []
+      : [];
+
+    const attributeItemOptions = attributeItemGroups?.map(group => ({
+      key: group,
+      label: translations.skillGroups[group as keyof typeof translations.skillGroups],
+      items:
+        attributesSkills?.items
+          ?.filter(skills => (skills?.groupName || '') === group)
+          ?.map(item => ({
+            key: item.key,
+            label: item.value,
+          })) || [],
+    }));
+    return {categoriesOptions, attributeItemOptions};
+  }, [categories, configData.categoryId, attributes]);
+
+  console.log('ERROR', error);
+
   return (
     <React.Fragment>
       <CreateProductBlock
-        data={configData}
+        categoryOptions={categoriesOptions}
+        onChange={(_, getValues) => {
+          console.log(getValues());
+        }}
         onSubmit={async forms => {
+          console.log(forms);
           const data = {
             ...configData,
             ...forms,
@@ -201,8 +224,8 @@ export const ManageProduct = ({
                 value: data.skills,
               },
             ],
-            addressLine1: data.addressLine1,
-            addressLine2: data.addressLine2,
+            addressLine1: data.address1,
+            addressLine2: data.address2,
             customFields: {
               contract_months: Number(data.contract_months),
               position_requirements: data.position_requirements,
@@ -219,55 +242,43 @@ export const ManageProduct = ({
           await onSubmit(obj);
         }}
       >
-        {({defaultBlocks, control}) => {
+        {({defaultBlocks, defaultBlockOrder}) => {
           return {
+            blockOrder: defaultBlockOrder,
             blocks: {
               ...defaultBlocks,
               mainInfo: (
                 <MainInfoBlock
-                  control={control as never}
                   isUploading={false}
                   handleDeleteAttachment={onAtachmentModalOpen}
                   handleUploadAttachment={handleUploadAttachment}
                   configData={configData}
                   error={error}
-                  handleChangeConfig={handleChangeConfig}
                 />
               ),
-              basicInfo: (
-                <BasicInfoBlock
-                  control={control as never}
-                  configData={configData}
-                  error={error}
-                  categories={categories}
-                  attributes={attributes}
-                  handleSelectConfig={handleSelectConfig}
-                  handleChangeConfig={handleChangeConfig}
-                />
-              ),
-              additionalInfo: (
-                <AdditionalInfoBlock
-                  control={control as never}
-                  configData={configData}
-                  error={error}
-                  handleChangeConfig={handleChangeConfig}
-                  handleSelectConfig={handleSelectConfig}
-                />
-              ),
+              basicInfo: <BasicInfoBlock configData={configData} error={error} skills={attributeItemOptions} />,
+              additionalInfo: <AdditionalInfoBlock configData={configData} error={error} />,
               actions: (
-                <CreateProductActions
-                  control={control}
-                  buttons={{
-                    submit: {
-                      label: '保存',
-                      icon: 'task_alt',
-                      fill: 'fill',
-                      type: 'submit',
-                      disabled: hasEmptyRequiredFields,
-                    },
+                <CreateProductBlock.Actions>
+                  {({defaultBlockOrder, defaultBlocks}) => {
+                    return {
+                      blockOrder: defaultBlockOrder,
+                      blocks: {
+                        ...defaultBlocks,
+                        submitButton: {
+                          ...defaultBlocks.submitButton,
+                          props: {
+                            isDisabled: hasEmptyRequiredFields,
+                            icon: 'task_alt',
+                            fill: 'fill',
+                            type: 'submit',
+                            children: '保存',
+                          },
+                        },
+                      },
+                    };
                   }}
-                  blockOrder={['submitButton']}
-                />
+                </CreateProductBlock.Actions>
               ),
             },
           };

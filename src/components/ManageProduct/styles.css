@@ -7,9 +7,4 @@
     > :nth-child(1) {
        width: 100%;
     }
-
-    form > div > div > div > div {
-        background-size: cover;
-    }
-
 }

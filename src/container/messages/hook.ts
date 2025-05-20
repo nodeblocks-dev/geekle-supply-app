@@ -53,7 +53,10 @@ export const useMessagesPage = (
     setIsLoading(prev => ({...prev, topics: true}));
     await middleware.onGetMoreTopics(
       state.sessionState?.tenantId,
-      [{asc: 'DESC', field: 'createdAt'}],
+      [
+        {field: 'lastMessageAt', asc: 'DESC'},
+        {field: 'createdAt', asc: 'DESC'},
+      ],
       state.pagination?.topics?.nextToken,
       state.pageSize?.topicsList,
     );

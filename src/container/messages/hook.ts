@@ -33,7 +33,9 @@ export const useMessagesPage = (
   };
 
   const onRedirect = (url: string) => {
-    middleware.redirect(url);
+    // todo: fix backedn redirect logic to be able to use native redirect
+    // middleware.redirect(url);
+    window.location.href = url;
   };
 
   const onLoadMoreMessages = async () => {
@@ -49,11 +51,20 @@ export const useMessagesPage = (
   };
 
   const onLoadMoreTopics = async () => {
-    if (!state.pagination?.topics?.nextToken || isLoading.topics || !state.sessionState?.tenantId) return;
+    if (
+      !state.pagination?.topics?.nextToken ||
+      isLoading.topics ||
+      !state.sessionState?.tenantId ||
+      !state.topics.length
+    )
+      return;
     setIsLoading(prev => ({...prev, topics: true}));
     await middleware.onGetMoreTopics(
       state.sessionState?.tenantId,
-      [{asc: 'DESC', field: 'createdAt'}],
+      [
+        {field: 'lastMessageAt', asc: 'DESC'},
+        {field: 'createdAt', asc: 'DESC'},
+      ],
       state.pagination?.topics?.nextToken,
       state.pageSize?.topicsList,
     );

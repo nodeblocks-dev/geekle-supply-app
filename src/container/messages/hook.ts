@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Message, UpdateState} from '../../types/common';
@@ -10,6 +10,7 @@ export const useMessagesPage = (
   middleware: AppMiddleware,
   updateState: UpdateState,
 ): ResultRender<MessagesPageResultData> => {
+  const refUpdateState = useRef(updateState);
   const searchParams = new URLSearchParams(window.location.search);
   const topicId = searchParams.get('topicId') || state.topicId || '';
   const selectedTopic = state.topics.find(topic => topic.id === topicId);
@@ -62,7 +63,7 @@ export const useMessagesPage = (
   useEffect(() => {
     const lookForTopic = async () => {
       try {
-        updateState('isLoading', true);
+        refUpdateState.current('isLoading', true);
         const searchParams = new URLSearchParams(window.location.search);
         const orderId = searchParams.get('orderId');
         const userName = searchParams.get('userName');
@@ -87,7 +88,7 @@ export const useMessagesPage = (
       } catch (error) {
         console.error(error);
       } finally {
-        updateState('isLoading', false);
+        refUpdateState.current('isLoading', false);
       }
     };
 

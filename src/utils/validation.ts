@@ -1,4 +1,5 @@
 import {errorMessages} from '../constants';
+import {limits} from '../constants/validation';
 
 export type ValidationResult = {
   isValid: boolean;
@@ -11,10 +12,19 @@ export const validateName = (value: string): ValidationResult => {
     return {isValid: false, errorMessage: '名前を入力してください'};
   }
 
+  const maxLength = limits.common.singleLineInput.maxLength;
+  // Maximum length check
+  if (value.length > maxLength) {
+    return {
+      isValid: false,
+      errorMessage: `名前は${maxLength}文字以内で入力してください`,
+    };
+  }
+
   // Check for valid name characters (includes English, Japanese, and spaces)
   // This regex allows Japanese characters, English letters, and spaces
   // Maximum length of 35 characters
-  const nameRegex = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}a-zA-Z\s]{1,35}$/u;
+  const nameRegex = /^[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}a-zA-Z\s]{1,101}$/u;
 
   if (!nameRegex.test(value)) {
     return {
@@ -40,6 +50,15 @@ export const validateEmail = (value: string): ValidationResult => {
     return {isValid: false, errorMessage: 'メールアドレスを入力してください'};
   }
 
+  const maxLength = limits.email.maxLength;
+  // Maximum length check
+  if (value.length > maxLength) {
+    return {
+      isValid: false,
+      errorMessage: `メールアドレスは${maxLength}文字以内で入力してください`,
+    };
+  }
+
   // Email regex
   const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -56,6 +75,15 @@ export const validatePhoneNumber = (value: string): ValidationResult => {
   // Empty check
   if (!value.trim()) {
     return {isValid: false, errorMessage: '電話番号を入力してください'};
+  }
+
+  const maxLength = limits.common.singleLineInput.maxLength;
+  // Maximum length check
+  if (value.length > maxLength) {
+    return {
+      isValid: false,
+      errorMessage: `電話番号は${maxLength}文字以内で入力してください`,
+    };
   }
 
   // Phone number regex - Japanese format
@@ -116,6 +144,15 @@ export const validateAddress = (value: string): ValidationResult => {
     return {isValid: false, errorMessage: '住所を入力してください'};
   }
 
+  const maxLength = limits.common.singleLineInput.maxLength;
+  // Maximum length check
+  if (value.length > maxLength) {
+    return {
+      isValid: false,
+      errorMessage: `住所は${maxLength}文字以内で入力してください`,
+    };
+  }
+
   // For addresses, we just check if it's not empty and has reasonable length
   if (value.length < 2) {
     return {
@@ -131,6 +168,15 @@ export const validateCompanyName = (value: string): ValidationResult => {
   // Empty check
   if (!value.trim()) {
     return {isValid: false, errorMessage: '会社名を入力してください'};
+  }
+
+  const maxLength = limits.common.singleLineInput.maxLength;
+  // Maximum length check
+  if (value.length > maxLength) {
+    return {
+      isValid: false,
+      errorMessage: `会社名は${maxLength}文字以内で入力してください`,
+    };
   }
 
   // For company names, we primarily check if it's not empty and has reasonable length
@@ -210,6 +256,15 @@ export const validatePassword = (value: string, repeatPassword?: string): Valida
 export const validateDescription = (value: string): ValidationResult => {
   if (!value || !value.trim()) {
     return {isValid: false, errorMessage: '説明を入力してください'};
+  }
+
+  const maxLength = limits.common.multiLineInput.maxLength;
+  // Maximum length check
+  if (value.length > maxLength) {
+    return {
+      isValid: false,
+      errorMessage: `説明は${maxLength}文字以内で入力してください`,
+    };
   }
 
   return {isValid: true};

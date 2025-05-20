@@ -2,8 +2,9 @@ import './styles.css';
 
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import {Settings} from '@nodeblocks/frontend-settings-block';
-import React, {useState} from 'react';
+import React from 'react';
 
+import {UserSettingField, UserSettingFields} from '../../container/settings/types';
 import {CustomUser} from '../../types/user';
 import {SettingsChangePasswordModal, SettingsCommonFieldModal} from './blocks';
 
@@ -13,6 +14,19 @@ type SettingsPageProps = {
   onEmailChange: (email: string) => void;
   onPhoneChange: (phone: string) => void;
   onPasswordChange: (password: string, newPassword: string, repeatPassword: string) => void;
+  data: UserSettingFields;
+  errors: Record<UserSettingField, string>;
+  onInputChange: (name: UserSettingField) => (value: string) => void;
+  isModalOpen: ModalType | undefined;
+  handleCloseModal: () => void;
+  handleOpenModal: (modalType: ModalType) => void;
+  defaultModalValue: string;
+  showPassword: boolean;
+  setShowPassword: (showPassword: boolean) => void;
+  showNewPassword: boolean;
+  setShowNewPassword: (showNewPassword: boolean) => void;
+  showRepeatPassword: boolean;
+  setShowRepeatPassword: (showRepeatPassword: boolean) => void;
 };
 
 export type ModalType = 'name' | 'password' | 'email' | 'phone';
@@ -38,10 +52,20 @@ export const SettingsPage = ({
   onEmailChange,
   onPhoneChange,
   onPasswordChange,
+  data,
+  errors,
+  onInputChange,
+  handleCloseModal,
+  handleOpenModal,
+  isModalOpen,
+  defaultModalValue,
+  showPassword,
+  setShowPassword,
+  showNewPassword,
+  setShowNewPassword,
+  showRepeatPassword,
+  setShowRepeatPassword,
 }: SettingsPageProps) => {
-  const [isModalOpen, setIsModalOpen] = useState<ModalType | undefined>(undefined);
-  const [defaultModalValue, setDefaultModalValue] = useState<string>('');
-
   const onSubmitCommonField = (value: string) => {
     if (isModalOpen === 'name') {
       onNameChange(value);
@@ -50,10 +74,6 @@ export const SettingsPage = ({
     } else if (isModalOpen === 'phone') {
       onPhoneChange(value);
     }
-  };
-
-  const onCloseModal = () => {
-    setIsModalOpen(undefined);
   };
 
   const values = {
@@ -70,31 +90,22 @@ export const SettingsPage = ({
           {
             icon: 'abc',
             title: 'プロフィール名',
-            onClick: () => {
-              setDefaultModalValue(user.name);
-              setIsModalOpen('name');
-            },
+            onClick: () => handleOpenModal('name'),
           },
           {
             icon: 'abc',
             title: 'メールアドレス',
-            onClick: () => {
-              setDefaultModalValue(user.email || '');
-              setIsModalOpen('email');
-            },
+            onClick: () => handleOpenModal('email'),
           },
           {
             icon: 'abc',
             title: '電話番号',
-            onClick: () => {
-              setDefaultModalValue(user.phoneNumber || '');
-              setIsModalOpen('phone');
-            },
+            onClick: () => handleOpenModal('phone'),
           },
           {
             icon: 'abc',
             title: 'パスワード',
-            onClick: () => setIsModalOpen('password'),
+            onClick: () => handleOpenModal('password'),
           },
         ]}
         title=""
@@ -118,19 +129,39 @@ export const SettingsPage = ({
           };
         }}
       </Settings>
-      <SettingsCommonFieldModal
-        isOpen={!!isModalOpen && isModalOpen !== 'password'}
-        onClose={onCloseModal}
-        title={modalTexts.title[isModalOpen as keyof typeof modalTexts.title]}
-        label={modalTexts.label[isModalOpen as keyof typeof modalTexts.label]}
-        onSubmit={onSubmitCommonField}
-        defaultValue={defaultModalValue}
-      />
-      <SettingsChangePasswordModal
-        isOpen={!!isModalOpen && isModalOpen === 'password'}
-        onClose={onCloseModal}
-        onSubmit={onPasswordChange}
-      />
+      {!!isModalOpen && (
+        <React.Fragment>
+          <SettingsCommonFieldModal
+            isOpen={!!isModalOpen && isModalOpen !== 'password'}
+            onClose={handleCloseModal}
+            title={modalTexts.title[isModalOpen as keyof typeof modalTexts.title]}
+            label={modalTexts.label[isModalOpen as keyof typeof modalTexts.label]}
+            onSubmit={onSubmitCommonField}
+            defaultValue={defaultModalValue}
+            onInputChange={onInputChange(isModalOpen)}
+            error={errors[isModalOpen]}
+            value={data[isModalOpen]}
+          />
+          <SettingsChangePasswordModal
+            isOpen={!!isModalOpen && isModalOpen === 'password'}
+            onClose={handleCloseModal}
+            onSubmit={onPasswordChange}
+            onInputChange={onInputChange}
+            password={data.password}
+            newPassword={data.newPassword}
+            repeatPassword={data.repeatPassword}
+            passwordError={errors.password}
+            newPasswordError={errors.newPassword}
+            repeatPasswordError={errors.repeatPassword}
+            showPassword={showPassword}
+            setShowPassword={setShowPassword}
+            showNewPassword={showNewPassword}
+            setShowNewPassword={setShowNewPassword}
+            showRepeatPassword={showRepeatPassword}
+            setShowRepeatPassword={setShowRepeatPassword}
+          />
+        </React.Fragment>
+      )}
     </React.Fragment>
   );
 };

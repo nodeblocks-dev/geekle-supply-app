@@ -38,3 +38,32 @@
         }
     }
 }
+
+#root {
+    [class*='_input--date--calendar_'] {
+        padding: 16px;
+        top: -355px;
+        border-color: var(--calendar-border-color);
+        box-shadow: var(--calendar-box-shadow);
+    }
+    [class*='_input--date--calendar--header_'] {
+        justify-content: space-between;
+    }
+    [class*='_input--date--calendar--header--button_'] {
+        width: 36px;
+        height: 36px;
+
+        span {
+            padding-top: 1px;
+        }
+    }
+    [class*='_input--date--calendar--header--select_'] {
+        padding-right: 35px;
+        height: 36px;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        -ms-appearance: none;
+        background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTEiIGhlaWdodD0iOCIgdmlld0JveD0iMCAwIDExIDgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xLjE5MDYyIDAuOTEyMTA5TDUuMDE1NjIgNC43Mjg3OEw4Ljg0MDYyIDAuOTEyMTA5TDEwLjAxNTYgMi4wODcxMUw1LjAxNTYyIDcuMDg3MTFMMC4wMTU2MjUgMi4wODcxMUwxLjE5MDYyIDAuOTEyMTA5WiIgZmlsbD0iIzczN0Q5MCIvPgo8L3N2Zz4K) no-repeat 85%;
+    }
+}

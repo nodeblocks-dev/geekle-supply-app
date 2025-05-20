@@ -16,12 +16,12 @@ export type SettingsPageResultData =
       handleCloseModal: () => void;
       handleOpenModal: (modalType: ModalType) => void;
       defaultModalValue: string;
-      showPassword: boolean;
-      setShowPassword: (showPassword: boolean) => void;
-      showNewPassword: boolean;
-      setShowNewPassword: (showNewPassword: boolean) => void;
-      showRepeatPassword: boolean;
-      setShowRepeatPassword: (showRepeatPassword: boolean) => void;
+      showPassword: {
+        password: boolean;
+        newPassword: boolean;
+        repeatPassword: boolean;
+      };
+      onShowPassword: (type: 'password' | 'newPassword' | 'repeatPassword') => void;
     }
   | {
       isLoading: true;

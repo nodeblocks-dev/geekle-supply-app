@@ -28,9 +28,6 @@ export const useSettingsPage = (
   toast: Toast,
 ): PageResult<SettingsPageResultData> => {
   const [isModalOpen, setIsModalOpen] = useState<ModalType | undefined>(undefined);
-  const [showPassword, setShowPassword] = useState(false);
-  const [showNewPassword, setShowNewPassword] = useState(false);
-  const [showRepeatPassword, setShowRepeatPassword] = useState(false);
   const [modalValue, setModalValue] = useState('');
 
   const user = state.loggedInUser;
@@ -50,6 +47,11 @@ export const useSettingsPage = (
     password: '',
     newPassword: '',
     repeatPassword: '',
+  });
+  const [showPassword, setShowPassword] = useState({
+    password: false,
+    newPassword: false,
+    repeatPassword: false,
   });
 
   if (!user) {
@@ -133,9 +135,11 @@ export const useSettingsPage = (
   };
 
   const handleCloseModal = () => {
-    setShowPassword(false);
-    setShowNewPassword(false);
-    setShowRepeatPassword(false);
+    setShowPassword({
+      password: false,
+      newPassword: false,
+      repeatPassword: false,
+    });
     setIsModalOpen(undefined);
   };
 
@@ -160,6 +164,13 @@ export const useSettingsPage = (
     setErrors(prev => ({...prev, [name]: ''}));
   };
 
+  const onShowPassword = (type: 'password' | 'newPassword' | 'repeatPassword') => {
+    if (type === 'password') setShowPassword(({password, ...rest}) => ({...rest, password: !password}));
+    if (type === 'newPassword') setShowPassword(({newPassword, ...rest}) => ({...rest, newPassword: !newPassword}));
+    if (type === 'repeatPassword')
+      setShowPassword(({repeatPassword, ...rest}) => ({...rest, repeatPassword: !repeatPassword}));
+  };
+
   return {
     type: 'render',
     data: {
@@ -177,11 +188,7 @@ export const useSettingsPage = (
       handleOpenModal,
       defaultModalValue: modalValue,
       showPassword,
-      setShowPassword,
-      showNewPassword,
-      setShowNewPassword,
-      showRepeatPassword,
-      setShowRepeatPassword,
+      onShowPassword,
     },
   };
 };

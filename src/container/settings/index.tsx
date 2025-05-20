@@ -33,11 +33,7 @@ export const SettingsPageContainer: React.FC<SettingsPageContainerProps> = ({sta
           handleOpenModal={settingsPage.data.handleOpenModal}
           defaultModalValue={settingsPage.data.defaultModalValue}
           showPassword={settingsPage.data.showPassword}
-          setShowPassword={settingsPage.data.setShowPassword}
-          showNewPassword={settingsPage.data.showNewPassword}
-          setShowNewPassword={settingsPage.data.setShowNewPassword}
-          showRepeatPassword={settingsPage.data.showRepeatPassword}
-          setShowRepeatPassword={settingsPage.data.setShowRepeatPassword}
+          onShowPassword={settingsPage.data.onShowPassword}
         />
       );
     }

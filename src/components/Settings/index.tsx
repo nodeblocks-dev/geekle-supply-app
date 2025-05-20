@@ -21,12 +21,12 @@ type SettingsPageProps = {
   handleCloseModal: () => void;
   handleOpenModal: (modalType: ModalType) => void;
   defaultModalValue: string;
-  showPassword: boolean;
-  setShowPassword: (showPassword: boolean) => void;
-  showNewPassword: boolean;
-  setShowNewPassword: (showNewPassword: boolean) => void;
-  showRepeatPassword: boolean;
-  setShowRepeatPassword: (showRepeatPassword: boolean) => void;
+  showPassword: {
+    password: boolean;
+    newPassword: boolean;
+    repeatPassword: boolean;
+  };
+  onShowPassword: (type: 'password' | 'newPassword' | 'repeatPassword') => void;
 };
 
 export type ModalType = 'name' | 'password' | 'email' | 'phone';
@@ -60,11 +60,7 @@ export const SettingsPage = ({
   isModalOpen,
   defaultModalValue,
   showPassword,
-  setShowPassword,
-  showNewPassword,
-  setShowNewPassword,
-  showRepeatPassword,
-  setShowRepeatPassword,
+  onShowPassword,
 }: SettingsPageProps) => {
   const onSubmitCommonField = (value: string) => {
     if (isModalOpen === 'name') {
@@ -154,11 +150,7 @@ export const SettingsPage = ({
             newPasswordError={errors.newPassword}
             repeatPasswordError={errors.repeatPassword}
             showPassword={showPassword}
-            setShowPassword={setShowPassword}
-            showNewPassword={showNewPassword}
-            setShowNewPassword={setShowNewPassword}
-            showRepeatPassword={showRepeatPassword}
-            setShowRepeatPassword={setShowRepeatPassword}
+            onShowPassword={onShowPassword}
           />
         </React.Fragment>
       )}

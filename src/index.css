@@ -126,16 +126,6 @@ a {
     background-color: var(--color-grey-50);
 }
 
-/* fix checkbox fields */
-[class*="_checkbox-field_"] {
-    > :nth-child(2) {
-        display: contents;
-        > :nth-child(1) {
-            display: contents;
-        }
-    }
-}
-
 /* fix select input */
 #root .MuiSelect-root {
     transition-duration: 0s;

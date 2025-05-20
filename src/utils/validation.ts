@@ -232,9 +232,9 @@ export const validatePassword = (value: string, repeatPassword?: string): Valida
     return {isValid: false, errorMessage: 'パスワードは8文字以上で入力してください'};
   }
 
-  // Maximum length of 24 characters
-  if (value.length > 24) {
-    return {isValid: false, errorMessage: 'パスワードは24文字以内で入力してください'};
+  // Maximum length of 64 characters
+  if (value.length > 64) {
+    return {isValid: false, errorMessage: 'パスワードは64文字以内で入力してください'};
   }
 
   // Check if repeat password matches
@@ -243,11 +243,11 @@ export const validatePassword = (value: string, repeatPassword?: string): Valida
   }
 
   // Check if password contains at least one lowercase letter, and one number
-  if (!/[a-z]/.test(value) || !/\d/.test(value)) {
-    return {isValid: false, errorMessage: 'パスワードは小文字と数字を含めてください'};
-  }
-  if (!/^[a-zA-Z0-9!@#$%^&*()_+\-=]+$/.test(value)) {
-    return {isValid: false, errorMessage: 'パスワードは英数字と記号を含めてください'};
+  if (!/[a-z]/.test(value) || !/[A-Z]/.test(value) || !/\d/.test(value) || !/[!@#$%^&*()_+\-=]/.test(value)) {
+    return {
+      isValid: false,
+      errorMessage: 'パスワードは小文字、大文字、数字、記特殊文字(!@#$%^&*()_+\\-=を含めてください',
+    };
   }
 
   return {isValid: true};

@@ -14,5 +14,9 @@
     .nbb-chat-chatviewheading {
         min-height: 79px;
     }
+
+    [class*="_bubble-primary_"] {
+        max-width: 85%;
+    }
 }
 

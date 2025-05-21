@@ -82,7 +82,7 @@ export const pageSize = {
   organizationList: 20,
   productFilteredList: 20,
   topicMessagesList: 20,
-  topicsList: 20,
+  topicsList: 999,
   invitations: 20,
   productsList: 20,
   usersList: 20,

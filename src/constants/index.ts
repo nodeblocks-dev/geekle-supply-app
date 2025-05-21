@@ -94,7 +94,7 @@ export const pageSize = {
 
 export const capitalRangeOptions = [
   {
-    label: '100万円以下',
+    label: '100万円未満',
     value: 'lt1000000',
   },
   {

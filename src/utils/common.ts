@@ -9,7 +9,7 @@ export const getErrorMessage = (errors: unknown[]): string => {
 };
 
 export const getTotalPages = (total: number, pageSize: number) => {
-  return Math.ceil(total / pageSize);
+  return Math.ceil(total / pageSize) || 1;
 };
 
 export function getAvatarColor(topicId: string) {

@@ -14,12 +14,24 @@ export const useMessagesPage = (
   const searchParams = new URLSearchParams(window.location.search);
   const topicId = searchParams.get('topicId') || state.topicId || '';
   const selectedTopic = state.topics.find(topic => topic.id === topicId);
+
   const loggedInUserName = state.loggedInUser?.name || '';
 
   const [isLoading, setIsLoading] = useState({
-    topics: false,
-    messages: false,
+    topics: true,
+    messages: true,
   });
+
+  //to normalize the loading state
+  useEffect(() => {
+    const initLoading = async () => {
+      refUpdateState.current('isLoading', true);
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      setIsLoading(prev => ({...prev, topics: false, messages: false}));
+      refUpdateState.current('isLoading', false);
+    };
+    initLoading();
+  }, []);
 
   const onActionToggleMenu = () => {
     middleware.onActionToggleMenu(!state.isMenuOpen);
@@ -33,8 +45,6 @@ export const useMessagesPage = (
   };
 
   const onRedirect = (url: string) => {
-    // todo: fix backedn redirect logic to be able to use native redirect
-    // middleware.redirect(url);
     window.location.href = url;
   };
 
@@ -51,13 +61,9 @@ export const useMessagesPage = (
   };
 
   const onLoadMoreTopics = async () => {
-    if (
-      !state.pagination?.topics?.nextToken ||
-      isLoading.topics ||
-      !state.sessionState?.tenantId ||
-      !state.topics.length
-    )
-      return;
+    if (!state.pagination?.topics?.nextToken || isLoading.topics) return;
+    if (!state.sessionState?.tenantId || !state.topics.length) return;
+
     setIsLoading(prev => ({...prev, topics: true}));
     await middleware.onGetMoreTopics(
       state.sessionState?.tenantId,
@@ -74,7 +80,7 @@ export const useMessagesPage = (
   useEffect(() => {
     const lookForTopic = async () => {
       try {
-        refUpdateState.current('isLoading', true);
+        if (state.isLoading) return;
         const searchParams = new URLSearchParams(window.location.search);
         const orderId = searchParams.get('orderId');
         const userName = searchParams.get('userName');
@@ -98,13 +104,11 @@ export const useMessagesPage = (
         }
       } catch (error) {
         console.error(error);
-      } finally {
-        refUpdateState.current('isLoading', false);
       }
     };
 
     lookForTopic();
-  }, [middleware, state?.topics, state.sessionState?.tenantId]);
+  }, [middleware, state?.topics, state.sessionState?.tenantId, state.isLoading]);
 
   useEffect(() => {
     const updateMessages = (message: Message) => {
@@ -120,7 +124,6 @@ export const useMessagesPage = (
       if (!state.sessionState?.tenantId) return;
       await middleware.onSocketUnSubscribeToOrganizationId(state.sessionState?.tenantId);
     };
-
     subscribe();
 
     return () => {
@@ -136,7 +139,6 @@ export const useMessagesPage = (
         userId: state.sessionState?.userId,
       });
     };
-
     readMessages();
   }, [middleware, selectedTopic, state.sessionState?.userId]);
 

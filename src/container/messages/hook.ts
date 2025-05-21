@@ -74,6 +74,7 @@ export const useMessagesPage = (
   useEffect(() => {
     const lookForTopic = async () => {
       try {
+        if (state.isLoading) return;
         refUpdateState.current('isLoading', true);
         const searchParams = new URLSearchParams(window.location.search);
         const orderId = searchParams.get('orderId');
@@ -104,7 +105,7 @@ export const useMessagesPage = (
     };
 
     lookForTopic();
-  }, [middleware, state?.topics, state.sessionState?.tenantId]);
+  }, [middleware, state?.topics, state.sessionState?.tenantId, state.isLoading]);
 
   useEffect(() => {
     const updateMessages = (message: Message) => {

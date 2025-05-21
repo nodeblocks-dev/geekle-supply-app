@@ -108,7 +108,7 @@ export const ManageProduct = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [error, setError] = useState<{field: string; message: string}>({field: '', message: ''});
 
-  const [configData] = useState<ConfigDataT>({
+  const [configData, setConfigData] = useState<ConfigDataT>({
     name: product?.name,
     categoryId: product?.categoryId,
     compensation_type: product?.customFields?.compensation_type,
@@ -192,14 +192,12 @@ export const ManageProduct = ({
     return {categoriesOptions, attributeItemOptions};
   }, [categories, configData.categoryId, attributes]);
 
-  console.log('ERROR', error);
-
   return (
     <React.Fragment>
       <CreateProductBlock
         categoryOptions={categoriesOptions}
         onChange={(_, getValues) => {
-          console.log(getValues());
+          setConfigData(getValues());
         }}
         onSubmit={async forms => {
           console.log(forms);

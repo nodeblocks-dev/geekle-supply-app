@@ -12,7 +12,7 @@ export const messageFormatter = (messages: Message[], loggedInUserName: string, 
       ? (selectedTopic?.owners?.[0] as CustomOrganization)?.iconImageUri || NoIconUrl
       : undefined,
     isOwnMessage: !!message?.organizationId,
-    title: loggedInUserName,
+    title: message?.organizationId ? loggedInUserName : selectedTopic?.name?.split('/')?.[0],
   }));
 };
 

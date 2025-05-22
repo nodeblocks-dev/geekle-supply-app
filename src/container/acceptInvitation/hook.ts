@@ -1,11 +1,12 @@
 import {useState} from 'react';
 
-import {errorMessages, successMessages} from '../../constants';
+import {errorMessages, successMessages, validationErrors} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {validateName, validatePassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {AcceptInvitationPageResultData} from './types';
+
 export const useAcceptInvitationPage = (
   state: AppState,
   middleware: AppMiddleware,
@@ -94,7 +95,7 @@ export const useAcceptInvitationPage = (
         ...state.errors,
         {
           code: 'ALL_FIELDS_REQUIRED',
-          message: errorMessages.ALL_FIELDS_REQUIRED,
+          message: validationErrors.ALL_FIELDS_REQUIRED,
         },
       ]);
       return;
@@ -105,8 +106,8 @@ export const useAcceptInvitationPage = (
       updateState('errors', [
         ...state.errors,
         {
-          code: 'PASSWORD_NOT_VALID',
-          message: validationResult.errorMessage || errorMessages.PASSWORD_NOT_VALID,
+          code: 'PASSWORD_INVALID',
+          message: validationResult.errorMessage || validationErrors.PASSWORD_INVALID,
         },
       ]);
       return;

@@ -1,7 +1,7 @@
+import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {CustomOrganization} from '../../types/organization';
-import {getErrorMessage} from '../../utils/common';
 import {PageResult} from '../types';
 import {OrganizationUpdatePageResultData} from './types';
 
@@ -23,7 +23,7 @@ export const useOrganizationUpdatePage = (
       },
     });
     if (result.ok) return true;
-    toast.error(getErrorMessage([result.error]));
+    toast.error(errorMessages.COMMON_ERROR);
     return false;
   };
 

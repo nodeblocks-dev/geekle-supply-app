@@ -1,8 +1,7 @@
-import {successMessages} from '../../constants';
+import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {CreateProduct} from '../../types/product';
-import {getErrorMessage} from '../../utils/common';
 import {PageResult} from '../types';
 import {ProductUpdatePageResultData} from './types';
 
@@ -21,8 +20,7 @@ export const useProductUpdatePage = (
       toast.success(successMessages.PRODUCT_CREATED);
       middleware.redirect(routes.productById(res.value.id));
     } else {
-      //todo: fix error output
-      toast.error(getErrorMessage([res.error]));
+      toast.error(errorMessages.COMMON_ERROR);
     }
   };
 
@@ -31,8 +29,7 @@ export const useProductUpdatePage = (
     const mainFile = file[0];
     const res = await middleware.onCreateProductAttachment(state.sessionState.tenantId, mainFile);
     if (!res.ok) {
-      //todo: fix error output
-      toast.error(getErrorMessage([res.error]));
+      toast.error(errorMessages.COMMON_ERROR);
       return undefined;
     }
 
@@ -73,7 +70,7 @@ export const useProductUpdatePage = (
     }
     const res = await middleware.onDeleteProductAttachment(state.sessionState.tenantId, id);
     if (!res.ok) {
-      toast.error(getErrorMessage([res.error]));
+      toast.error(errorMessages.COMMON_ERROR);
       return false;
     }
     toast.success(successMessages.IMAGE_DELETED);

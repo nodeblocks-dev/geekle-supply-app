@@ -2,7 +2,6 @@ import './styles.css';
 
 import * as ListProducts from '@nodeblocks/frontend-list-products-block';
 
-import {customMessages} from '../../constants';
 import {routes} from '../../routes';
 import {translations} from '../../translations';
 import {CustomProduct, PublicationStatusTabs} from '../../types/product';
@@ -71,7 +70,7 @@ export function ProductsList({
           pagination={pagination}
           onNavigate={onRowClick}
           labels={{
-            emptyStateMessage: customMessages.NO_PRODUCTS,
+            emptyStateMessage: '求人はまだ登録されていません',
             headerRow: {
               createdAt: '作成',
               numberOfApplicants: '応募人数',

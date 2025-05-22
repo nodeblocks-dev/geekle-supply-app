@@ -1,8 +1,8 @@
 import {useState} from 'react';
 
+import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
-import {getErrorMessage} from '../../utils/common';
 import {validateEmail, validateLoginPassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {LoginPageResultData} from './types';
@@ -41,9 +41,7 @@ export const useLoginPage = (
         middleware.onSuccessLogin(routes.products);
       }
     } else {
-      // @ts-expect-error todo: fix backend types
-      const errorCode = res.error.response.data.code;
-      toast.error(getErrorMessage([{code: errorCode}]));
+      toast.error(errorMessages.FAILED_LOGIN);
     }
   };
 

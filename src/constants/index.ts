@@ -14,9 +14,6 @@ export const links = {
 
 export const errorMessages = {
   COMMON_ERROR: 'エラーが発生しました',
-  ERROR_CREATING_INVITATION: 'メールアドレスはすでに存在します',
-  PASSWORD_NOT_MATCH: 'パスワードが一致しません',
-  ALL_FIELDS_REQUIRED: 'すべての欄にご記入ください',
   ERROR_ACCEPTING_INVITATION: 'アカウント作成に失敗しました',
   INVITATION_NOT_FOUND: '招待が見つかりません',
   FAILED_LOGIN: 'ログイン情報が正しくありません',
@@ -32,7 +29,6 @@ export const errorMessages = {
   ORDER_UNPROCESS_ERROR: '未対応にできませんでした',
   FILE_SIZE_TOO_LARGE: 'ファイルサイズが大きすぎます',
   FILE_WIDTH_HEIGHT_TOO_SMALL: `画像サイズが小さすぎます\n（横幅${MIN_IMAGE_WIDTH}px以上が必要です）`,
-  PASSWORD_NOT_VALID: '数字とアルファベットを1文字以上含めてください',
   NO_SINGLE_EMAIL_ADDRESS: 'メールアドレスが存在しません',
   LOGIN_ERROR: 'ログイン情報が正しくありません',
   PASSWORD_RESET_INVALID: 'パスワードの再設定に失敗しました',
@@ -43,10 +39,6 @@ export const errorMessages = {
 export const successMessages = {
   ACCOUNT_CREATED: 'アカウント作成が完了しました',
   INVITATION_SENT: '招待メールの送信が完了しました',
-  REJECT_APPLICATION: (organizationName: string) => `${organizationName}を却下しました`,
-  APPROVE_APPLICATION: (organizationName: string) => `${organizationName}を承認しました`,
-  USER_UNLOCKED: (name: string) => `${name}の利用を再開しました。`,
-  USER_LOCKED: (name: string) => `${name}の利用を停止しました。`,
   NAME_CHANGED: 'プロフィール名の変更が完了しました。',
   EMAIL_CHANGED: '変更後のメールアドレスに確認メールを送信しました。',
   PHONE_CHANGED: '電話番号の変更が完了しました。',
@@ -71,9 +63,38 @@ export const successMessages = {
   LOGOUT_SUCCESS: 'ログアウトしました',
 };
 
-export const customMessages = {
-  NO_PRODUCTS: '求人はまだ登録されていません',
-  NO_ORDERS: '応募はまだありません',
+export const validationErrors = {
+  ALL_FIELDS_REQUIRED: 'すべての欄にご記入ください',
+  PASSWORD_TOO_SHORT: (limit: number) => `パスワードは${limit}文字以上で入力してください`,
+  PASSWORD_TOO_LONG: (limit: number) => `パスワードは${limit}文字以下で入力してください`,
+  PASSWORD_INVALID: 'パスワードは小文字、大文字、数字、記特殊文字(!@#$%^&*()_+\\-=)を含めてください',
+  PASSWORD_NOT_MATCH: 'パスワードが一致しません',
+  STRING_TOO_SHORT: (limit: number) => `文字数は${limit}文字以上で入力してください`,
+  STRING_TOO_LONG: (limit: number) => `文字数は${limit}文字以下で入力してください`,
+  INVALID_STRING: '文字列を入力してください',
+  PASSWORD_REQUIRED: 'パスワードを入力してください',
+  NAME_TOO_LONG: (limit: number) => `名前は${limit}文字以内で入力してください`,
+  NAME_INVALID: '名前に無効な文字が含まれています',
+  NAME_REQUIRED: '名前を入力してください',
+  NUMBER_REQUIRED: '数値を入力してください',
+  EMAIL_REQUIRED: 'メールアドレスを入力してください',
+  EMAIL_INVALID: '有効なメールアドレスを入力してください',
+  PHONE_NUMBER_REQUIRED: '電話番号を入力してください',
+  PHONE_NUMBER_INVALID: '有効な電話番号を入力してください',
+  URL_REQUIRED: 'URLを入力してください',
+  URL_INVALID: '有効なURLを入力してください',
+  POSTAL_CODE_REQUIRED: '郵便番号を入力してください',
+  POSTAL_CODE_INVALID: '有効な郵便番号を入力してください（例：123-4567）',
+  ADDRESS_REQUIRED: '住所を入力してください',
+  ADDRESS_TOO_LONG: (limit: number) => `住所は${limit}文字以内で入力してください`,
+  ADDRESS_INVALID: '住所に無効な文字が含まれています',
+  COMPANY_NAME_REQUIRED: '会社名を入力してください',
+  COMPANY_NAME_INVALID: '正しい会社名を入力してください',
+  SELECTED_OPTION_REQUIRED: 'オプションを選択してください',
+  REQUIRED_FIELD: '必須項目です',
+  DESCRIPTION_REQUIRED: '説明を入力してください',
+  SUMMARY_REQUIRED: '概要を入力してください',
+  DATE_REQUIRED: '日付を入力してください',
 };
 
 export const pageSize = {

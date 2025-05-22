@@ -7,6 +7,9 @@ export const limits = {
       maxLength: 500,
     },
   },
+  textInput: {
+    maxLength: 100,
+  },
   email: {
     maxLength: 256,
   },

@@ -3,7 +3,6 @@ import './styles.css';
 import {ListOrderTable} from '@nodeblocks/frontend-list-order-block';
 import React from 'react';
 
-import {customMessages} from '../../constants';
 import {routes} from '../../routes';
 import {Pagination} from '../../types/common';
 import {CustomOrder, OrderAction, OrdersListTabs} from '../../types/order';
@@ -44,8 +43,8 @@ const labels = {
     processing: '検討中',
     pending: '未対応',
   },
-  unsetDateMessage: customMessages.NO_ORDERS,
-  emptyStateMessage: customMessages.NO_ORDERS,
+  unsetDateMessage: '応募はまだありません',
+  emptyStateMessage: '応募はまだありません',
   actions: {
     headerAction: 'フィルター',
   },

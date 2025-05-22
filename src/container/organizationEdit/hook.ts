@@ -2,7 +2,6 @@ import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {UpdateOrganizationInput} from '../../types/organization';
-import {getErrorMessage} from '../../utils/common';
 import {checkFileWidth, checkMaxSizeBase64} from '../../utils/fileFormatter';
 import {fileToBase64} from '../../utils/fileFormatter';
 import {PageResult} from '../types';
@@ -30,7 +29,7 @@ export const useOrganizationUpdatePage = (
       toast.success(successMessages.ORGANIZATION_UPDATED);
       return true;
     }
-    toast.error(getErrorMessage([result.error]));
+    toast.error(errorMessages.COMMON_ERROR);
     return false;
   };
 

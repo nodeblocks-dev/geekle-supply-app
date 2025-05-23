@@ -39,26 +39,6 @@ const validateMap = {
   image: undefined,
 };
 
-const validateFields = (obj: object): {isValid: false; error: {field: string; message: string}} | {isValid: true} => {
-  const error = {field: '', message: ''};
-  Object.keys(validateMap).every(key => {
-    const validate = validateMap[key as keyof typeof validateMap];
-    if (validate) {
-      const res = validate(obj[key as keyof typeof obj]);
-      if (res.errorMessage) {
-        error.field = key;
-        error.message = res.errorMessage;
-        return false;
-      }
-    }
-    return true;
-  });
-  if (error.field) {
-    return {isValid: false, error};
-  }
-  return {isValid: true};
-};
-
 export type ConfigDataT = Partial<{
   name: string;
   categoryId: string;
@@ -106,9 +86,26 @@ export const ManageProduct = ({
   onDeleteAttachment,
 }: ProductCreateProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [error, setError] = useState<{field: string; message: string}>({field: '', message: ''});
+  const [errors, setErrors] = useState<Record<keyof ConfigDataT, string>>({
+    name: '',
+    categoryId: '',
+    compensation_type: '',
+    compensation_amount: '',
+    contract_months: '',
+    description: '',
+    position_requirements: '',
+    skills: '',
+    address1: '',
+    address2: '',
+    additionalInformation: '',
+    supports_remote_work: '',
+    work_compensation: '',
+    work_start_time: '',
+    work_end_time: '',
+    image: '',
+  });
 
-  const [configData, setConfigData] = useState<ConfigDataT>({
+  const defaultData = {
     name: product?.name,
     categoryId: product?.categoryId,
     compensation_type: product?.customFields?.compensation_type,
@@ -131,7 +128,9 @@ export const ManageProduct = ({
       //@ts-ignore
       id: product?.images?.[0]?.id || '',
     },
-  });
+  };
+
+  const [configData, setConfigData] = useState<ConfigDataT>(defaultData);
 
   const handleUploadAttachment = async (file: File[]) => {
     await onUploadAttachment(file);
@@ -192,24 +191,66 @@ export const ManageProduct = ({
     return {categoriesOptions, attributeItemOptions};
   }, [categories, configData.categoryId, attributes]);
 
+  const formatSkills = (data: ConfigDataT) => {
+    const skills = Object.keys(data)
+      .filter(key => key.startsWith('skills_') && data[key as keyof ConfigDataT])
+      .map(key => key.slice(7));
+
+    return skills;
+  };
+
+  const validateInput = (name: keyof ConfigDataT, value: string & string[]) => {
+    let errorMessage = '';
+    if (validateMap[name]) {
+      const res = validateMap[name](value);
+      if (!res.isValid) {
+        errorMessage = res.errorMessage || '';
+      }
+    }
+    return errorMessage;
+  };
+
+  const getActiveField = (data: ConfigDataT, previousData: ConfigDataT): keyof ConfigDataT => {
+    return Object.keys(data).filter(
+      key => data[key as keyof ConfigDataT] !== previousData[key as keyof ConfigDataT],
+    )[0] as keyof ConfigDataT;
+  };
+
+  const clearSkills = (data: ConfigDataT) => {
+    return Object.fromEntries(Object.entries(data).filter(([key, _]) => !key.startsWith('skills_')));
+  };
+
+  const isFormValid = Object.entries(configData).every(([key, value]) => {
+    return validateInput(key as keyof ConfigDataT, value as string & string[]) === '';
+  });
+
+  const onFormChange = (values: ConfigDataT) => {
+    const skills = formatSkills(values);
+    const cleanValues = clearSkills(values);
+
+    cleanValues.skills = skills.length > 0 ? skills : defaultData.skills;
+    const previousValues = {...configData};
+
+    const activeField = getActiveField(cleanValues, previousValues);
+    const errorMessage = validateInput(activeField, cleanValues[activeField] as string & string[]);
+
+    setErrors({...errors, [activeField]: errorMessage});
+
+    setConfigData(cleanValues);
+  };
+
   return (
     <React.Fragment>
       <CreateProductBlock
         categoryOptions={categoriesOptions}
-        onChange={(_, getValues) => {
-          setConfigData(getValues());
-        }}
+        onChange={(_, getValues) => onFormChange(getValues())}
         onSubmit={async forms => {
-          console.log(forms);
           const data = {
             ...configData,
             ...forms,
           };
-          const result = validateFields(data);
-          if (!result.isValid) {
-            setError(result.error);
-            return;
-          }
+
+          const skills = formatSkills(data);
 
           const obj = {
             name: data.name,
@@ -219,7 +260,7 @@ export const ManageProduct = ({
             attributes: [
               {
                 attributeId: attributes?.[0]?.id,
-                value: data.skills,
+                value: skills,
               },
             ],
             addressLine1: data.address1,
@@ -250,12 +291,19 @@ export const ManageProduct = ({
                   isUploading={false}
                   handleDeleteAttachment={onAtachmentModalOpen}
                   handleUploadAttachment={handleUploadAttachment}
-                  configData={configData}
-                  error={error}
+                  configData={defaultData}
+                  errors={errors}
                 />
               ),
-              basicInfo: <BasicInfoBlock configData={configData} error={error} skills={attributeItemOptions} />,
-              additionalInfo: <AdditionalInfoBlock configData={configData} error={error} />,
+              basicInfo: (
+                <BasicInfoBlock
+                  configData={configData}
+                  defaultData={defaultData}
+                  errors={errors}
+                  skills={attributeItemOptions}
+                />
+              ),
+              additionalInfo: <AdditionalInfoBlock defaultData={defaultData} errors={errors} />,
               actions: (
                 <CreateProductBlock.Actions>
                   {({defaultBlockOrder, defaultBlocks}) => {
@@ -266,7 +314,7 @@ export const ManageProduct = ({
                         submitButton: {
                           ...defaultBlocks.submitButton,
                           props: {
-                            isDisabled: hasEmptyRequiredFields,
+                            isDisabled: hasEmptyRequiredFields || !isFormValid,
                             icon: 'task_alt',
                             fill: 'fill',
                             type: 'submit',

@@ -50,6 +50,10 @@
                 padding: 0 16px;
                 gap: 24px;
                 align-items: center;
+
+                h5 {
+                    word-break: break-all;
+                }
         }
     
         .product-header-row {
@@ -102,6 +106,7 @@
 
     .nbb-corp-value {
         font-size: 14px;
+        word-break: break-all;
     }
 
     .nbb-descriptionn-detail-title {

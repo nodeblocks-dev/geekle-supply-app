@@ -10,4 +10,7 @@ export const limits = {
   email: {
     maxLength: 256,
   },
+  contractMonths: {
+    max: 36,
+  },
 };

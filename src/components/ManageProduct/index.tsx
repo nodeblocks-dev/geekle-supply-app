@@ -8,7 +8,14 @@ import {translations} from '../../translations';
 import {Attribute} from '../../types/common';
 import {CreateProduct, CustomProduct} from '../../types/product';
 import {WarningModal} from '../../ui-kit/WarningModal';
-import {validateArray, validateNumber, validateRequired} from '../../utils/validation';
+import {
+  validateArray,
+  validateContractMonths,
+  validateMultiLineField,
+  validateRequired,
+  validateRequiredMultiLineField,
+  validateRequiredSingleLineField,
+} from '../../utils/validation';
 import {AdditionalInfoBlock, BasicInfoBlock, MainInfoBlock} from './blocks';
 
 export type ProductCreateProps = {
@@ -21,21 +28,21 @@ export type ProductCreateProps = {
 };
 
 const validateMap = {
-  name: validateRequired,
+  name: validateRequiredSingleLineField,
   categoryId: validateRequired,
   compensation_type: validateRequired,
   compensation_amount: validateRequired,
-  contract_months: validateNumber,
-  description: validateRequired,
-  position_requirements: validateRequired,
+  contract_months: validateContractMonths,
+  description: validateRequiredMultiLineField,
+  position_requirements: validateRequiredMultiLineField,
   skills: validateArray,
   address1: validateRequired,
-  address2: validateRequired,
+  address2: validateRequiredSingleLineField,
   work_start_time: validateRequired,
   work_end_time: validateRequired,
-  additionalInformation: undefined,
+  additionalInformation: validateMultiLineField,
   supports_remote_work: undefined,
-  work_compensation: undefined,
+  work_compensation: validateMultiLineField,
   image: undefined,
 };
 
@@ -132,7 +139,10 @@ export const ManageProduct = ({
   const [configData, setConfigData] = useState<ConfigDataT>(defaultData);
 
   const handleUploadAttachment = async (file: File[]) => {
-    await onUploadAttachment(file);
+    const res = await onUploadAttachment(file);
+    if (res) {
+      setConfigData({...configData, image: res});
+    }
   };
 
   const handleDeleteAttachment = async () => {
@@ -246,7 +256,6 @@ export const ManageProduct = ({
   });
 
   const onFormChange = (values: ConfigDataT) => {
-    console.log(values);
     const previousValues = {...configData};
     const activeField = getActiveField(values, previousValues);
 
@@ -275,6 +284,8 @@ export const ManageProduct = ({
         categoryOptions={categoriesOptions}
         onChange={(_, getValues) => onFormChange(getValues())}
         defaultData={defaultData}
+        onUploadAttachment={handleUploadAttachment}
+        onClearAttachment={onDeleteAttachment}
         onSubmit={async forms => {
           const data = {
             ...configData,

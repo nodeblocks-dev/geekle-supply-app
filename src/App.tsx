@@ -111,7 +111,7 @@ const invertBackButtonData = ({
     },
     user_settings: {
       title: 'アカウント設定',
-      onClick: () => onRedirect(routes.products),
+      onClick: () => onRedirect(routes.home),
     },
     organization_update: {
       title: '会社情報を編集',

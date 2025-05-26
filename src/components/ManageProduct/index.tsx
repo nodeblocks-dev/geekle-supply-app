@@ -63,8 +63,8 @@ export type ConfigDataT = Partial<{
   work_start_time: string;
   work_end_time: string;
   image: {
-    url: string;
-    id: string;
+    url?: string;
+    id?: string;
   };
 }>;
 
@@ -111,6 +111,11 @@ export const ManageProduct = ({
     image: '',
   });
 
+  const imageUrl = product?.images?.[0]?.url;
+  // @ts-expect-error todo: fix return type of the api
+  const imageId = product?.images?.[0]?.id;
+  const image = imageUrl && imageId ? {url: imageUrl, id: imageId} : undefined;
+
   const defaultData = {
     name: product?.name,
     categoryId: product?.categoryId,
@@ -126,13 +131,7 @@ export const ManageProduct = ({
     work_compensation: product?.customFields?.work_compensation,
     work_start_time: product?.customFields?.work_start_time,
     work_end_time: product?.customFields?.work_end_time,
-    image: {
-      url: product?.images?.[0]?.url || '',
-      //todo: fix return type of the api
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      //@ts-ignore
-      id: product?.images?.[0]?.id || '',
-    },
+    image,
     ...Object.fromEntries((product?.attributes?.[0]?.value as string[])?.map(key => ['skills_' + key, true]) ?? []),
   };
 

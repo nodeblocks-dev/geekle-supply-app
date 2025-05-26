@@ -9,6 +9,8 @@ import {
   Typography,
 } from '@basaldev/blocks-frontend-framework';
 import {useRef} from 'react';
+
+import {MIN_IMAGE_WIDTH} from '../../constants';
 type FileProps = {
   label: string;
   url: string;
@@ -106,10 +108,12 @@ export const CompanyInformation = ({
 }) => {
   return (
     <div className="company-information-block">
+      <Typography color="low-emphasis" className="company-image-info" weight="regular" size="S">
+        アイコンとロゴには横幅80{MIN_IMAGE_WIDTH}以上の画像を設定してください
+      </Typography>
       <Typography weight="bold" size="L" type="heading">
         本社所在地
       </Typography>
-
       <InputText {...PostCode} />
 
       <Select {...Prefecture} />

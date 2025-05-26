@@ -200,7 +200,7 @@ export const validatePassword = (value: string, repeatPassword?: string): Valida
     return {isValid: false, errorMessage: validationErrors.PASSWORD_NOT_MATCH};
   }
   // Check if password contains at least one lowercase one uppercase letter, special character and one number
-  if (!/^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+-=])[a-zA-Z0-9!@#$%^&*()_+-=]{8,64}$/.test(value)) {
+  if (!/^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-=])[a-zA-Z0-9!@#$%^&*()_+\-=]{8,64}$/.test(value)) {
     return {
       isValid: false,
       errorMessage: validationErrors.PASSWORD_INVALID,

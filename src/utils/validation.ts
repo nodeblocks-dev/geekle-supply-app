@@ -22,6 +22,22 @@ export const validateName = (value: string): ValidationResult => {
   return {isValid: true};
 };
 
+export const validateContractMonths = (value: string): ValidationResult => {
+  if (!value || isNaN(Number(value))) {
+    return {isValid: false, errorMessage: '数値を入力してください'};
+  }
+
+  if (Number(value) < 1) {
+    return {isValid: false, errorMessage: '契約月数は1ヶ月以上で入力してください'};
+  }
+
+  if (Number(value) > limits.contractMonths.max) {
+    return {isValid: false, errorMessage: `契約月数は${limits.contractMonths.max}ヶ月以内で入力してください`};
+  }
+
+  return {isValid: true};
+};
+
 export const validateNumber = (value: string): ValidationResult => {
   if (!value || isNaN(Number(value))) {
     return {isValid: false, errorMessage: validationErrors.NUMBER_REQUIRED};
@@ -138,7 +154,7 @@ export const validateCompanyName = (value: string): ValidationResult => {
   }
 
   // For company names, we primarily check if it's not empty and has reasonable length
-  if (value.length < 2) {
+  if (value.length < 1) {
     return {
       isValid: false,
       errorMessage: validationErrors.COMPANY_NAME_INVALID,
@@ -239,4 +255,38 @@ export const validateDate = (value: string): ValidationResult => {
   }
 
   return {isValid: true};
+};
+
+export const validateSingleLineField = (value: string): ValidationResult => {
+  const maxLength = limits.common.singleLineInput.maxLength;
+  if (value && value.length > maxLength) {
+    return {isValid: false, errorMessage: `文字数は${maxLength}文字以内で入力してください`};
+  }
+
+  return {isValid: true};
+};
+
+export const validateRequiredSingleLineField = (value: string): ValidationResult => {
+  if (!value || !value.trim()) {
+    return {isValid: false, errorMessage: '必須項目です'};
+  }
+
+  return validateSingleLineField(value);
+};
+
+export const validateMultiLineField = (value: string): ValidationResult => {
+  const maxLength = limits.common.multiLineInput.maxLength;
+  if (value && value.length > maxLength) {
+    return {isValid: false, errorMessage: `文字数は${maxLength}文字以内で入力してください`};
+  }
+
+  return {isValid: true};
+};
+
+export const validateRequiredMultiLineField = (value: string): ValidationResult => {
+  if (!value || !value.trim()) {
+    return {isValid: false, errorMessage: '必須項目です'};
+  }
+
+  return validateMultiLineField(value);
 };

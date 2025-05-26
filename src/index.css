@@ -126,6 +126,7 @@ a {
     background-color: var(--color-grey-50);
 }
 
+
 /* fix select input */
 #root .MuiSelect-root {
     transition-duration: 0s;

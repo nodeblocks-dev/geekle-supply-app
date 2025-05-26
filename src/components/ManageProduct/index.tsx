@@ -1,13 +1,21 @@
 import './styles.css';
 
-import {CreateProduct as CreateProductBlock, CreateProductActions} from '@nodeblocks/frontend-create-product-block';
+import {CreateProduct as CreateProductBlock} from '@nodeblocks/frontend-create-product-block';
 import {Category} from '@nodeblocks/matching-app-domain';
-import React, {useState} from 'react';
+import React, {useMemo, useState} from 'react';
 
+import {translations} from '../../translations';
 import {Attribute} from '../../types/common';
 import {CreateProduct, CustomProduct} from '../../types/product';
 import {WarningModal} from '../../ui-kit/WarningModal';
-import {validateArray, validateNumber, validateRequired} from '../../utils/validation';
+import {
+  validateArray,
+  validateContractMonths,
+  validateMultiLineField,
+  validateRequired,
+  validateRequiredMultiLineField,
+  validateRequiredSingleLineField,
+} from '../../utils/validation';
 import {AdditionalInfoBlock, BasicInfoBlock, MainInfoBlock} from './blocks';
 
 export type ProductCreateProps = {
@@ -20,41 +28,22 @@ export type ProductCreateProps = {
 };
 
 const validateMap = {
-  name: validateRequired,
+  name: validateRequiredSingleLineField,
   categoryId: validateRequired,
   compensation_type: validateRequired,
   compensation_amount: validateRequired,
-  contract_months: validateNumber,
-  description: validateRequired,
-  position_requirements: validateRequired,
+  contract_months: validateContractMonths,
+  description: validateRequiredMultiLineField,
+  position_requirements: validateRequiredMultiLineField,
   skills: validateArray,
-  addressLine1: validateRequired,
-  addressLine2: validateRequired,
+  address1: validateRequired,
+  address2: validateRequiredSingleLineField,
   work_start_time: validateRequired,
   work_end_time: validateRequired,
-  additionalInformation: undefined,
+  additionalInformation: validateMultiLineField,
   supports_remote_work: undefined,
-  work_compensation: undefined,
-};
-
-const validateFields = (obj: object): {isValid: false; error: {field: string; message: string}} | {isValid: true} => {
-  const error = {field: '', message: ''};
-  Object.keys(validateMap).every(key => {
-    const validate = validateMap[key as keyof typeof validateMap];
-    if (validate) {
-      const res = validate(obj[key as keyof typeof obj]);
-      if (res.errorMessage) {
-        error.field = key;
-        error.message = res.errorMessage;
-        return false;
-      }
-    }
-    return true;
-  });
-  if (error.field) {
-    return {isValid: false, error};
-  }
-  return {isValid: true};
+  work_compensation: validateMultiLineField,
+  image: undefined,
 };
 
 export type ConfigDataT = Partial<{
@@ -62,20 +51,20 @@ export type ConfigDataT = Partial<{
   categoryId: string;
   compensation_type: string;
   compensation_amount: string;
-  contract_months: number;
+  contract_months: string;
   description: string;
   position_requirements: string;
   skills: string[];
-  addressLine1: string;
-  addressLine2: string;
+  address1: string;
+  address2: string;
   additionalInformation: string;
-  supports_remote_work: string[];
+  supports_remote_work: boolean;
   work_compensation: string;
   work_start_time: string;
   work_end_time: string;
   image: {
-    url: string;
-    id: string;
+    url?: string;
+    id?: string;
   };
 }>;
 
@@ -87,9 +76,8 @@ const requiredFields: (keyof ConfigDataT)[] = [
   'contract_months',
   'description',
   'position_requirements',
-  'skills',
-  'addressLine1',
-  'addressLine2',
+  'address1',
+  'address2',
   'work_start_time',
   'work_end_time',
 ];
@@ -104,54 +92,60 @@ export const ManageProduct = ({
   onDeleteAttachment,
 }: ProductCreateProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [error, setError] = useState<{field: string; message: string}>({field: '', message: ''});
-  const [configData, setConfigData] = useState<ConfigDataT>({
+  const [errors, setErrors] = useState<Record<keyof ConfigDataT, string>>({
+    name: '',
+    categoryId: '',
+    compensation_type: '',
+    compensation_amount: '',
+    contract_months: '',
+    description: '',
+    position_requirements: '',
+    skills: '',
+    address1: '',
+    address2: '',
+    additionalInformation: '',
+    supports_remote_work: '',
+    work_compensation: '',
+    work_start_time: '',
+    work_end_time: '',
+    image: '',
+  });
+
+  const imageUrl = product?.images?.[0]?.url;
+  // @ts-expect-error todo: fix return type of the api
+  const imageId = product?.images?.[0]?.id;
+  const image = imageUrl && imageId ? {url: imageUrl, id: imageId} : undefined;
+
+  const defaultData = {
     name: product?.name,
     categoryId: product?.categoryId,
     compensation_type: product?.customFields?.compensation_type,
     compensation_amount: product?.customFields?.compensation_amount,
-    contract_months: product?.customFields?.contract_months,
+    contract_months: product?.customFields?.contract_months?.toString(),
     description: product?.description,
     position_requirements: product?.customFields?.position_requirements,
-    skills: product?.attributes?.[0]?.value as string[],
-    addressLine1: product?.addressLine1,
-    addressLine2: product?.addressLine2,
+    address1: product?.addressLine1,
+    address2: product?.addressLine2,
     additionalInformation: product?.additionalInformation,
-    supports_remote_work: product?.customFields?.supports_remote_work ? ['supports_remote_work'] : [],
+    supports_remote_work: product?.customFields?.supports_remote_work ?? false,
     work_compensation: product?.customFields?.work_compensation,
     work_start_time: product?.customFields?.work_start_time,
     work_end_time: product?.customFields?.work_end_time,
-    image: {
-      url: product?.images?.[0]?.url || '',
-      //todo: fix return type of the api
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      //@ts-ignore
-      id: product?.images?.[0]?.id || '',
-    },
-  });
-
-  const handleChangeConfig = (key: keyof ConfigDataT) => (value: string | null) => {
-    if (key === 'categoryId') {
-      setConfigData(prev => ({...prev, skills: [], [key]: value || ''}));
-      return;
-    }
-    setConfigData(prev => ({...prev, [key]: value || ''}));
+    image,
+    ...Object.fromEntries((product?.attributes?.[0]?.value as string[])?.map(key => ['skills_' + key, true]) ?? []),
   };
 
-  const handleSelectConfig = (key: keyof ConfigDataT) => (value: string[]) => {
-    setConfigData(prev => ({...prev, [key]: value}));
-  };
+  const [configData, setConfigData] = useState<ConfigDataT>(defaultData);
 
   const handleUploadAttachment = async (file: File[]) => {
-    const result = await onUploadAttachment(file);
-    if (result) {
-      setConfigData(prev => ({...prev, image: {url: result.url, id: result.id}}));
+    const res = await onUploadAttachment(file);
+    if (res) {
+      setConfigData({...configData, image: res});
     }
   };
 
   const handleDeleteAttachment = async () => {
     await onDeleteAttachment();
-    setConfigData(prev => ({...prev, image: {url: '', id: ''}}));
     setIsModalOpen(false);
   };
 
@@ -163,32 +157,143 @@ export const ManageProduct = ({
     setIsModalOpen(true);
   };
 
-  const hasEmptyRequiredFields = requiredFields.some(field => {
-    const value = configData[field];
-    if (typeof value === 'string') {
-      return value.trim() === '';
-    }
-    if (Array.isArray(value)) {
-      return value.length === 0;
-    }
+  const getActiveCategorySkills = (
+    skills: string[],
+    categories: Category[],
+    attributes: Attribute[],
+    categoryId?: string,
+  ) => {
+    if (!categoryId) return [];
+    const categoryName = categories.find(category => category.id === categoryId)?.name;
+    if (!categoryName) return [];
 
-    return !value;
+    const validGroupNames = attributes[0]?.itemGroups
+      ?.filter(item => item.categoryIds?.includes(categoryName))
+      .map(({key}) => key);
+    if (!validGroupNames) return [];
+
+    const validSkills = attributes[0]?.items
+      ?.filter(item => item.groupName && validGroupNames.includes(item.groupName))
+      ?.map(({key}) => key);
+    if (!validSkills) return [];
+
+    return skills.filter(skill => validSkills.includes(skill));
+  };
+
+  const extractSkills = (data: ConfigDataT) => {
+    const skills = Object.keys(data)
+      .filter(key => key.startsWith('skills_') && data[key as keyof ConfigDataT])
+      .map(key => key.slice(7));
+
+    return skills;
+  };
+
+  const hasEmptyRequiredFields =
+    requiredFields.some(field => {
+      const value = configData[field];
+      if (typeof value === 'string') {
+        return value.trim() === '';
+      }
+
+      if (Array.isArray(value)) {
+        return value.length === 0;
+      }
+
+      return !value;
+    }) ||
+    getActiveCategorySkills(extractSkills(configData), categories, attributes, configData.categoryId).length === 0;
+
+  const {categoriesOptions, attributeItemOptions} = useMemo(() => {
+    const attributesSkills = attributes?.[0];
+
+    const categoriesOptions = categories.map(category => ({
+      label: translations.categories[category.name as keyof typeof translations.categories],
+      value: category.id,
+    }));
+
+    const category = categories.find(category => category.id === configData.categoryId);
+
+    const attributeItemGroups = category
+      ? attributesSkills?.itemGroups
+          ?.filter(group => group.categoryIds?.includes(category.name))
+          ?.map(group => group.key) || []
+      : [];
+
+    const attributeItemOptions = attributeItemGroups?.map(group => ({
+      key: group,
+      label: translations.skillGroups[group as keyof typeof translations.skillGroups],
+      items:
+        attributesSkills?.items
+          ?.filter(skills => (skills?.groupName || '') === group)
+          ?.map(item => ({
+            key: item.key,
+            label: item.value,
+          })) || [],
+    }));
+    return {categoriesOptions, attributeItemOptions};
+  }, [categories, configData.categoryId, attributes]);
+
+  const validateInput = (name: keyof ConfigDataT, value: string & string[]) => {
+    let errorMessage = '';
+    if (validateMap[name]) {
+      const res = validateMap[name](value);
+      if (!res.isValid) {
+        errorMessage = res.errorMessage || '';
+      }
+    }
+    return errorMessage;
+  };
+
+  const getActiveField = (data: ConfigDataT, previousData: ConfigDataT): keyof ConfigDataT => {
+    return Object.keys(data).filter(
+      key => JSON.stringify(data[key as keyof ConfigDataT]) !== JSON.stringify(previousData[key as keyof ConfigDataT]),
+    )[0] as keyof ConfigDataT;
+  };
+
+  const isFormValid = Object.entries(configData).every(([key, value]) => {
+    return validateInput(key as keyof ConfigDataT, value as string & string[]) === '';
   });
+
+  const onFormChange = (values: ConfigDataT) => {
+    const previousValues = {...configData};
+    const activeField = getActiveField(values, previousValues);
+
+    const validateField = (field: keyof ConfigDataT, categoryId?: string) => {
+      const isSkillField = field?.toString().includes('skills_');
+      const fieldToValidate = isSkillField ? 'skills' : field;
+      const valueToValidate = isSkillField
+        ? getActiveCategorySkills(extractSkills(values), categories, attributes, categoryId)
+        : values[field];
+      return {
+        field: fieldToValidate,
+        value: valueToValidate,
+      };
+    };
+
+    const {field, value} = validateField(activeField, values.categoryId);
+    const errorMessage = validateInput(field, value as string & string[]);
+
+    setErrors({...errors, [field]: errorMessage});
+    setConfigData(values);
+  };
 
   return (
     <React.Fragment>
       <CreateProductBlock
-        data={configData}
+        categoryOptions={categoriesOptions}
+        onChange={(_, getValues) => onFormChange(getValues())}
+        defaultData={defaultData}
+        onUploadAttachment={handleUploadAttachment}
+        onClearAttachment={onDeleteAttachment}
         onSubmit={async forms => {
           const data = {
             ...configData,
             ...forms,
           };
-          const result = validateFields(data);
-          if (!result.isValid) {
-            setError(result.error);
-            return;
-          }
+
+          // since the checkbox are not controlled, we need to prepare the skills for the submit
+          // by removing skills that are not in the valid group
+          const skills = getActiveCategorySkills(extractSkills(data), categories, attributes, data.categoryId);
 
           const obj = {
             name: data.name,
@@ -198,15 +303,15 @@ export const ManageProduct = ({
             attributes: [
               {
                 attributeId: attributes?.[0]?.id,
-                value: data.skills,
+                value: skills,
               },
             ],
-            addressLine1: data.addressLine1,
-            addressLine2: data.addressLine2,
+            addressLine1: data.address1,
+            addressLine2: data.address2,
             customFields: {
               contract_months: Number(data.contract_months),
               position_requirements: data.position_requirements,
-              supports_remote_work: Boolean((data.supports_remote_work || []).length > 0),
+              supports_remote_work: data.supports_remote_work,
               work_compensation: data.work_compensation,
               work_start_time: data.work_start_time,
               work_end_time: data.work_end_time,
@@ -219,55 +324,42 @@ export const ManageProduct = ({
           await onSubmit(obj);
         }}
       >
-        {({defaultBlocks, control}) => {
+        {({defaultBlocks, defaultBlockOrder}) => {
           return {
+            blockOrder: defaultBlockOrder,
             blocks: {
               ...defaultBlocks,
               mainInfo: (
                 <MainInfoBlock
-                  control={control as never}
                   isUploading={false}
                   handleDeleteAttachment={onAtachmentModalOpen}
                   handleUploadAttachment={handleUploadAttachment}
-                  configData={configData}
-                  error={error}
-                  handleChangeConfig={handleChangeConfig}
+                  errors={errors}
                 />
               ),
-              basicInfo: (
-                <BasicInfoBlock
-                  control={control as never}
-                  configData={configData}
-                  error={error}
-                  categories={categories}
-                  attributes={attributes}
-                  handleSelectConfig={handleSelectConfig}
-                  handleChangeConfig={handleChangeConfig}
-                />
-              ),
-              additionalInfo: (
-                <AdditionalInfoBlock
-                  control={control as never}
-                  configData={configData}
-                  error={error}
-                  handleChangeConfig={handleChangeConfig}
-                  handleSelectConfig={handleSelectConfig}
-                />
-              ),
+              basicInfo: <BasicInfoBlock configData={configData} errors={errors} skills={attributeItemOptions} />,
+              additionalInfo: <AdditionalInfoBlock errors={errors} />,
               actions: (
-                <CreateProductActions
-                  control={control}
-                  buttons={{
-                    submit: {
-                      label: '保存',
-                      icon: 'task_alt',
-                      fill: 'fill',
-                      type: 'submit',
-                      disabled: hasEmptyRequiredFields,
-                    },
+                <CreateProductBlock.Actions>
+                  {({defaultBlockOrder, defaultBlocks}) => {
+                    return {
+                      blockOrder: defaultBlockOrder,
+                      blocks: {
+                        ...defaultBlocks,
+                        submitButton: {
+                          ...defaultBlocks.submitButton,
+                          props: {
+                            isDisabled: hasEmptyRequiredFields || !isFormValid,
+                            icon: 'task_alt',
+                            fill: 'fill',
+                            type: 'submit',
+                            children: '保存',
+                          },
+                        },
+                      },
+                    };
                   }}
-                  blockOrder={['submitButton']}
-                />
+                </CreateProductBlock.Actions>
               ),
             },
           };

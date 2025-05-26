@@ -315,12 +315,8 @@ export const validateDate = (value: string): ValidationResult => {
 };
 
 export const validateSingleLineField = (value: string): ValidationResult => {
-  if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: '必須項目です'};
-  }
-
   const maxLength = limits.common.singleLineInput.maxLength;
-  if (value.length > maxLength) {
+  if (value && value.length > maxLength) {
     return {isValid: false, errorMessage: `文字数は${maxLength}文字以内で入力してください`};
   }
 
@@ -337,7 +333,7 @@ export const validateRequiredSingleLineField = (value: string): ValidationResult
 
 export const validateMultiLineField = (value: string): ValidationResult => {
   const maxLength = limits.common.multiLineInput.maxLength;
-  if (value.length > maxLength) {
+  if (value && value.length > maxLength) {
     return {isValid: false, errorMessage: `文字数は${maxLength}文字以内で入力してください`};
   }
 

@@ -7,7 +7,6 @@ import {ConfigDataT} from './index';
 
 export type MainInfoBlockProps = {
   isUploading: boolean;
-  configData: ConfigDataT;
   errors: Record<keyof ConfigDataT, string>;
   handleDeleteAttachment: () => void;
   handleUploadAttachment: (file: File[]) => void;
@@ -17,7 +16,6 @@ export const MainInfoBlock = ({
   // isUploading,
   // handleDeleteAttachment,
   // handleUploadAttachment,
-  configData,
   errors,
 }: MainInfoBlockProps) => {
   return (
@@ -55,6 +53,8 @@ export const MainInfoBlock = ({
                 afterUploadOptionsButton: '画像をアップロードする',
                 replaceFileButton: '画像を選択する',
                 deleteFileButton: '画像を削除する',
+                accept: 'image/png, image/jpg',
+                maxSize: 1024 * 1024 * 2, // 2MB
               },
             },
             sectionTitle: undefined,
@@ -67,7 +67,6 @@ export const MainInfoBlock = ({
                 nameCharacterLimit: 100,
                 isRequired: true,
                 errorText: errors.name,
-                defaultValue: configData.name,
               },
             },
           },
@@ -79,7 +78,6 @@ export const MainInfoBlock = ({
 
 export type BasicInfoBlockProps = {
   configData: ConfigDataT;
-  defaultData: ConfigDataT;
   errors: Record<keyof ConfigDataT, string>;
   skills: {
     key: string;
@@ -95,7 +93,7 @@ const styleWithWidth = {
   width: '100%',
 };
 
-export const BasicInfoBlock = ({configData, errors, skills, defaultData}: BasicInfoBlockProps) => {
+export const BasicInfoBlock = ({configData, errors, skills}: BasicInfoBlockProps) => {
   const compensationAmountOptions = configData?.compensation_type
     ? compensationAmountValues[configData.compensation_type as keyof typeof compensationAmountValues]
     : [];
@@ -128,7 +126,6 @@ export const BasicInfoBlock = ({configData, errors, skills, defaultData}: BasicI
                 label: '募集職種',
                 placeholder: '募集職種を選択してください',
                 errorText: errors.categoryId,
-                defaultValue: defaultData.categoryId,
               },
             },
             compensation: (
@@ -140,7 +137,6 @@ export const BasicInfoBlock = ({configData, errors, skills, defaultData}: BasicI
                   placeholder="希望報酬タイプを選択してください"
                   selectOptionValues={compensationTypeValues}
                   errorText={errors.compensation_type}
-                  defaultValue={defaultData.compensation_type}
                 />
                 <CreateProduct.SelectField
                   name="compensation_amount"
@@ -149,7 +145,6 @@ export const BasicInfoBlock = ({configData, errors, skills, defaultData}: BasicI
                   placeholder="報酬額を入力してください"
                   selectOptionValues={compensationAmountOptions}
                   isDisabled={!configData.compensation_type}
-                  defaultValue={defaultData.compensation_amount}
                   errorText={errors.compensation_amount}
                 />
               </Spacing>
@@ -161,7 +156,6 @@ export const BasicInfoBlock = ({configData, errors, skills, defaultData}: BasicI
                 placeholder="契約期間を入力してください"
                 postfixText="ヶ月"
                 name="contract_months"
-                defaultValue={defaultData.contract_months?.toString()}
                 errorText={errors.contract_months}
               />
             ),
@@ -180,7 +174,6 @@ export const BasicInfoBlock = ({configData, errors, skills, defaultData}: BasicI
                               key={item.key}
                               name={`skills_${item.key}`}
                               label={item.label}
-                              defaultValue={'qwe'}
                             />
                           );
                         }),
@@ -207,7 +200,6 @@ export const BasicInfoBlock = ({configData, errors, skills, defaultData}: BasicI
                 label: '業務内容',
                 placeholder: ' 業務内容を入力してください',
                 errorText: errors.description,
-                defaultValue: defaultData.description,
               },
             },
             positionRequirements: (
@@ -217,7 +209,6 @@ export const BasicInfoBlock = ({configData, errors, skills, defaultData}: BasicI
                 inputType="multiline"
                 label="募集要項"
                 placeholder=" 募集要項を入力してください"
-                defaultValue={defaultData.position_requirements}
                 errorText={errors.position_requirements}
               />
             ),
@@ -229,11 +220,10 @@ export const BasicInfoBlock = ({configData, errors, skills, defaultData}: BasicI
 };
 
 export type AdditionalInfoBlockProps = {
-  defaultData: ConfigDataT;
   errors: Record<keyof ConfigDataT, string>;
 };
 
-export const AdditionalInfoBlock = ({defaultData, errors}: AdditionalInfoBlockProps) => {
+export const AdditionalInfoBlock = ({errors}: AdditionalInfoBlockProps) => {
   return (
     <CreateProduct.AdditionalInfo direction="column">
       {({defaultBlocks}) => {
@@ -270,7 +260,6 @@ export const AdditionalInfoBlock = ({defaultData, errors}: AdditionalInfoBlockPr
                   selectOptionValues={prefecturesOptions}
                   labelWeight="regular"
                   errorText={errors.address1}
-                  defaultValue={defaultData.address1}
                 />
                 <CreateProduct.TextField
                   name="address2"
@@ -279,7 +268,6 @@ export const AdditionalInfoBlock = ({defaultData, errors}: AdditionalInfoBlockPr
                   placeholder="市区町村を選択してください"
                   labelWeight="regular"
                   errorText={errors.address2}
-                  defaultValue={defaultData.address2}
                 />
               </Spacing>
             ),
@@ -291,7 +279,6 @@ export const AdditionalInfoBlock = ({defaultData, errors}: AdditionalInfoBlockPr
                 labelWeight="regular"
                 inputType={'multiline'}
                 errorText={errors.additionalInformation}
-                defaultValue={defaultData.additionalInformation}
               />
             ),
             supports_remote_work: (
@@ -309,13 +296,7 @@ export const AdditionalInfoBlock = ({defaultData, errors}: AdditionalInfoBlockPr
                     label="勤務開始時間"
                     isRequired
                     errorText={errors.work_start_time}
-                    defaultValue={defaultData.work_start_time}
                   />
-                  {errors.work_start_time && (
-                    <Typography type="paragraph" weight="bold" color="error" size="S">
-                      {errors.work_start_time}
-                    </Typography>
-                  )}
                 </div>
                 <div style={styleWithWidth}>
                   <CreateProduct.TimeField
@@ -323,13 +304,7 @@ export const AdditionalInfoBlock = ({defaultData, errors}: AdditionalInfoBlockPr
                     label="勤務終了時間"
                     isRequired
                     errorText={errors.work_end_time}
-                    defaultValue={defaultData.work_end_time}
                   />
-                  {errors.work_end_time && (
-                    <Typography type="paragraph" weight="bold" color="error" size="S">
-                      {errors.work_end_time}
-                    </Typography>
-                  )}
                 </div>
               </Spacing>
             ),
@@ -339,7 +314,6 @@ export const AdditionalInfoBlock = ({defaultData, errors}: AdditionalInfoBlockPr
                 label="待遇・福利厚生"
                 inputType="multiline"
                 errorText={errors.work_compensation}
-                defaultValue={defaultData.work_compensation}
               />
             ),
           },

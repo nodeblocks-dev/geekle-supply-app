@@ -44,14 +44,14 @@ export type ConfigDataT = Partial<{
   categoryId: string;
   compensation_type: string;
   compensation_amount: string;
-  contract_months: number;
+  contract_months: string;
   description: string;
   position_requirements: string;
   skills: string[];
   address1: string;
   address2: string;
   additionalInformation: string;
-  supports_remote_work: string[];
+  supports_remote_work: boolean;
   work_compensation: string;
   work_start_time: string;
   work_end_time: string;
@@ -69,7 +69,6 @@ const requiredFields: (keyof ConfigDataT)[] = [
   'contract_months',
   'description',
   'position_requirements',
-  'skills',
   'address1',
   'address2',
   'work_start_time',
@@ -110,14 +109,13 @@ export const ManageProduct = ({
     categoryId: product?.categoryId,
     compensation_type: product?.customFields?.compensation_type,
     compensation_amount: product?.customFields?.compensation_amount,
-    contract_months: product?.customFields?.contract_months,
+    contract_months: product?.customFields?.contract_months?.toString(),
     description: product?.description,
     position_requirements: product?.customFields?.position_requirements,
-    skills: product?.attributes?.[0]?.value as string[],
     address1: product?.addressLine1,
     address2: product?.addressLine2,
     additionalInformation: product?.additionalInformation,
-    supports_remote_work: product?.customFields?.supports_remote_work ? ['supports_remote_work'] : [],
+    supports_remote_work: product?.customFields?.supports_remote_work ?? false,
     work_compensation: product?.customFields?.work_compensation,
     work_start_time: product?.customFields?.work_start_time,
     work_end_time: product?.customFields?.work_end_time,
@@ -128,6 +126,7 @@ export const ManageProduct = ({
       //@ts-ignore
       id: product?.images?.[0]?.id || '',
     },
+    ...Object.fromEntries((product?.attributes?.[0]?.value as string[])?.map(key => ['skills_' + key, true]) ?? []),
   };
 
   const [configData, setConfigData] = useState<ConfigDataT>(defaultData);
@@ -149,17 +148,51 @@ export const ManageProduct = ({
     setIsModalOpen(true);
   };
 
-  const hasEmptyRequiredFields = requiredFields.some(field => {
-    const value = configData[field];
-    if (typeof value === 'string') {
-      return value.trim() === '';
-    }
-    if (Array.isArray(value)) {
-      return value.length === 0;
-    }
+  const getActiveCategorySkills = (
+    skills: string[],
+    categories: Category[],
+    attributes: Attribute[],
+    categoryId?: string,
+  ) => {
+    if (!categoryId) return [];
+    const categoryName = categories.find(category => category.id === categoryId)?.name;
+    if (!categoryName) return [];
 
-    return !value;
-  });
+    const validGroupNames = attributes[0]?.itemGroups
+      ?.filter(item => item.categoryIds?.includes(categoryName))
+      .map(({key}) => key);
+    if (!validGroupNames) return [];
+
+    const validSkills = attributes[0]?.items
+      ?.filter(item => item.groupName && validGroupNames.includes(item.groupName))
+      ?.map(({key}) => key);
+    if (!validSkills) return [];
+
+    return skills.filter(skill => validSkills.includes(skill));
+  };
+
+  const extractSkills = (data: ConfigDataT) => {
+    const skills = Object.keys(data)
+      .filter(key => key.startsWith('skills_') && data[key as keyof ConfigDataT])
+      .map(key => key.slice(7));
+
+    return skills;
+  };
+
+  const hasEmptyRequiredFields =
+    requiredFields.some(field => {
+      const value = configData[field];
+      if (typeof value === 'string') {
+        return value.trim() === '';
+      }
+
+      if (Array.isArray(value)) {
+        return value.length === 0;
+      }
+
+      return !value;
+    }) ||
+    getActiveCategorySkills(extractSkills(configData), categories, attributes, configData.categoryId).length === 0;
 
   const {categoriesOptions, attributeItemOptions} = useMemo(() => {
     const attributesSkills = attributes?.[0];
@@ -191,14 +224,6 @@ export const ManageProduct = ({
     return {categoriesOptions, attributeItemOptions};
   }, [categories, configData.categoryId, attributes]);
 
-  const formatSkills = (data: ConfigDataT) => {
-    const skills = Object.keys(data)
-      .filter(key => key.startsWith('skills_') && data[key as keyof ConfigDataT])
-      .map(key => key.slice(7));
-
-    return skills;
-  };
-
   const validateInput = (name: keyof ConfigDataT, value: string & string[]) => {
     let errorMessage = '';
     if (validateMap[name]) {
@@ -212,12 +237,8 @@ export const ManageProduct = ({
 
   const getActiveField = (data: ConfigDataT, previousData: ConfigDataT): keyof ConfigDataT => {
     return Object.keys(data).filter(
-      key => data[key as keyof ConfigDataT] !== previousData[key as keyof ConfigDataT],
+      key => JSON.stringify(data[key as keyof ConfigDataT]) !== JSON.stringify(previousData[key as keyof ConfigDataT]),
     )[0] as keyof ConfigDataT;
-  };
-
-  const clearSkills = (data: ConfigDataT) => {
-    return Object.fromEntries(Object.entries(data).filter(([key, _]) => !key.startsWith('skills_')));
   };
 
   const isFormValid = Object.entries(configData).every(([key, value]) => {
@@ -225,18 +246,27 @@ export const ManageProduct = ({
   });
 
   const onFormChange = (values: ConfigDataT) => {
-    const skills = formatSkills(values);
-    const cleanValues = clearSkills(values);
-
-    cleanValues.skills = skills.length > 0 ? skills : defaultData.skills;
+    console.log(values);
     const previousValues = {...configData};
+    const activeField = getActiveField(values, previousValues);
 
-    const activeField = getActiveField(cleanValues, previousValues);
-    const errorMessage = validateInput(activeField, cleanValues[activeField] as string & string[]);
+    const validateField = (field: keyof ConfigDataT, categoryId?: string) => {
+      const isSkillField = field?.toString().includes('skills_');
+      const fieldToValidate = isSkillField ? 'skills' : field;
+      const valueToValidate = isSkillField
+        ? getActiveCategorySkills(extractSkills(values), categories, attributes, categoryId)
+        : values[field];
+      return {
+        field: fieldToValidate,
+        value: valueToValidate,
+      };
+    };
 
-    setErrors({...errors, [activeField]: errorMessage});
+    const {field, value} = validateField(activeField, values.categoryId);
+    const errorMessage = validateInput(field, value as string & string[]);
 
-    setConfigData(cleanValues);
+    setErrors({...errors, [field]: errorMessage});
+    setConfigData(values);
   };
 
   return (
@@ -244,13 +274,16 @@ export const ManageProduct = ({
       <CreateProductBlock
         categoryOptions={categoriesOptions}
         onChange={(_, getValues) => onFormChange(getValues())}
+        defaultData={defaultData}
         onSubmit={async forms => {
           const data = {
             ...configData,
             ...forms,
           };
 
-          const skills = formatSkills(data);
+          // since the checkbox are not controlled, we need to prepare the skills for the submit
+          // by removing skills that are not in the valid group
+          const skills = getActiveCategorySkills(extractSkills(data), categories, attributes, data.categoryId);
 
           const obj = {
             name: data.name,
@@ -268,7 +301,7 @@ export const ManageProduct = ({
             customFields: {
               contract_months: Number(data.contract_months),
               position_requirements: data.position_requirements,
-              supports_remote_work: Boolean((data.supports_remote_work || []).length > 0),
+              supports_remote_work: data.supports_remote_work,
               work_compensation: data.work_compensation,
               work_start_time: data.work_start_time,
               work_end_time: data.work_end_time,
@@ -291,19 +324,11 @@ export const ManageProduct = ({
                   isUploading={false}
                   handleDeleteAttachment={onAtachmentModalOpen}
                   handleUploadAttachment={handleUploadAttachment}
-                  configData={defaultData}
                   errors={errors}
                 />
               ),
-              basicInfo: (
-                <BasicInfoBlock
-                  configData={configData}
-                  defaultData={defaultData}
-                  errors={errors}
-                  skills={attributeItemOptions}
-                />
-              ),
-              additionalInfo: <AdditionalInfoBlock defaultData={defaultData} errors={errors} />,
+              basicInfo: <BasicInfoBlock configData={configData} errors={errors} skills={attributeItemOptions} />,
+              additionalInfo: <AdditionalInfoBlock errors={errors} />,
               actions: (
                 <CreateProductBlock.Actions>
                   {({defaultBlockOrder, defaultBlocks}) => {

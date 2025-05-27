@@ -53,6 +53,8 @@ const invertNavBar = [
   'order_by_id',
 ] as const;
 
+const disableLogout = ['login'] as const;
+
 const showFooter = ['home'] as const;
 
 type InvertNavBarReturn = Partial<
@@ -339,7 +341,8 @@ function App() {
                   : 'main-container-default',
               )}
             >
-              {(state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
+              {!disableLogout.includes(state.currentPage as (typeof disableLogout)[number]) &&
+                (state.isLoading || state.currentPage === 'launch_screen') && <LoadingScreen />}
               {Page}
               {backButton?.onModalClose && backButton?.onModalSubmit && state.isMenuOpen && (
                 <WarningModal onClose={backButton?.onModalClose} onSubmit={backButton?.onModalSubmit} />

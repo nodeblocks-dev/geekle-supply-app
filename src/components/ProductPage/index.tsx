@@ -121,11 +121,11 @@ export const ProductPage = ({product, onRedirectToProductPage, ...props}: Produc
       key: '勤務地に関する備考',
       value: (
         <React.Fragment>
-          <div className="info-group">
+          {/* <div className="info-group">
             <Typography>
               {product?.addressLine1} {product?.addressLine2}
             </Typography>
-          </div>
+          </div> */}
           <div className="info-group">
             <Typography>{product?.additionalInformation}</Typography>
           </div>
@@ -134,14 +134,20 @@ export const ProductPage = ({product, onRedirectToProductPage, ...props}: Produc
     },
     {
       key: '勤務時間',
-      value: product.customFields?.work_start_time + ' 〜 ' + product.customFields?.work_end_time,
+      value: (
+        <div className="info-group">
+          <Typography>
+            {product.customFields?.work_start_time + ' 〜 ' + product.customFields?.work_end_time}
+          </Typography>
+        </div>
+      ),
     },
     {
       key: '待遇・福利厚生',
       value: (
         <React.Fragment>
           <div className="info-group">
-            <Typography>{product?.customFields?.work_compensation}</Typography>
+            <Typography>{product?.customFields?.work_compensation || '-'}</Typography>
           </div>
         </React.Fragment>
       ),

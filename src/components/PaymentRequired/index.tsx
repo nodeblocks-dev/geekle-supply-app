@@ -6,7 +6,7 @@ import {PaymentDashboardData} from '../../types/organization';
 
 export const PaymentRequired = ({billingCycleDay, priceAmount, priceCurrency, url}: PaymentDashboardData) => {
   const onPaymentMethodSetting = () => {
-    window.open(url, '_self');
+    window.open(url, '_blank');
   };
 
   return (

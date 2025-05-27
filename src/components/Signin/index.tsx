@@ -5,6 +5,7 @@ import {SignInBlock} from '@nodeblocks/frontend-signin-block';
 import React from 'react';
 
 import {routes} from '../../routes';
+import {LoadingIcon} from '../../ui-kit/LoadingIcon';
 
 export type LoginPageProps = {
   isLoading: boolean;
@@ -69,7 +70,7 @@ export function SigninPage({onLogin, isLoading, data, errors, isSubmitDisabled, 
         },
         LoginButton: {
           disable: isLoading || isSubmitDisabled,
-          children: <React.Fragment>ログイン</React.Fragment>,
+          children: <React.Fragment>{isLoading && <LoadingIcon />} ログイン</React.Fragment>,
         },
       }}
     />

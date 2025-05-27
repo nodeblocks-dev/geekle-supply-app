@@ -71,7 +71,7 @@ export const ApplicationPageFooter = ({
             ]}
             position="top"
           />
-          <Button width="XL" fill="fill" icon="task_alt" onClick={onRedirectToProductUpdatePage}>
+          <Button width="XL" fill="fill" icon="edit" onClick={onRedirectToProductUpdatePage}>
             求人内容を編集
           </Button>
         </React.Fragment>

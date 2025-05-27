@@ -15,6 +15,10 @@
         min-height: 79px;
     }
 
+    .nbb-chat-topiclist {
+        flex-shrink: 0;
+    }
+
     [class*="_bubble-primary_"], [class*="_bubble-neutral_"] {
         max-width: 85%;
 

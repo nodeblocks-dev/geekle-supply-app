@@ -159,7 +159,7 @@ export const ImageBlock = ({imageUrl}: {imageUrl: string}) => {
       <Typography weight="bold" size="S" color="low-emphasis">
         タイトル画像
       </Typography>
-      <img src={imageUrl} alt="product" />
+      <img key={imageUrl + new Date().getTime()} src={imageUrl} alt="product" />
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import './styles.css';
 
-import * as ListProducts from '@nodeblocks/frontend-list-products-block';
+import ListProducts from '@nodeblocks/frontend-list-products-table-block';
 
 import {routes} from '../../routes';
 import {translations} from '../../translations';
@@ -55,57 +55,61 @@ export function ProductsList({
   return (
     <div className="products-list-wrapper">
       <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.products} />
-      <ListProducts.Root>
-        <ListProducts.TableLayout
-          onProductUnarchive={onProductUnarchive}
-          onProductPrivate={onProductPrivate}
-          onProductPublic={onProductPublic}
-          onProductArchive={onProductArchive}
-          createHref={routes.productCreate}
-          title="求人"
-          updateRowHref={row => `${row.id}/update`}
-          rowHref={row => row.id}
-          onTabChange={onTabChange}
-          currentTab={tab}
-          pagination={pagination}
-          onNavigate={onRowClick}
-          labels={{
-            emptyStateMessage: '求人はまだ登録されていません',
-            headerRow: {
-              createdAt: '作成',
-              numberOfApplicants: '応募人数',
-              publicationPeriod: '公開期間',
-              title: 'タイトル',
-              updatedAt: '最終更新',
+      <ListProducts
+        onProductUnarchive={onProductUnarchive}
+        onProductPrivate={onProductPrivate}
+        onProductPublic={onProductPublic}
+        onProductArchive={onProductArchive}
+        createHref={routes.productCreate}
+        title="求人"
+        updateRowHref={row => `${row.id}/update`}
+        rowHref={row => row.id}
+        onTabChange={onTabChange}
+        currentTab={tab}
+        pagination={pagination}
+        onNavigate={onRowClick}
+        labels={{
+          emptyStateMessage: '求人はまだ登録されていません',
+          headerRow: {
+            createdAt: '作成',
+            numberOfApplicants: '応募人数',
+            publicationPeriod: '公開期間',
+            title: 'タイトル',
+            updatedAt: '最終更新',
+          },
+          rowActions: {
+            archive: 'アーカイブ',
+            edit: '編集',
+            private: '非公開',
+            public: '公開',
+            unarchive: 'アーカイブから復元',
+          },
+          tabs: {
+            archive: 'アーカイブ',
+            beforePublication: '公開前',
+            notPublished: '非公開',
+            publicationEnded: '公開終了',
+            published: '公開中',
+          },
+          unsetData: {
+            since: '',
+            until: '',
+            date: '未設定',
+          },
+          actions: {
+            createProduct: '新規求人を作成',
+          },
+        }}
+        rowData={data}
+      >
+        {({defaultBlocks}) => {
+          return {
+            blocks: {
+              ...defaultBlocks,
             },
-            rowActions: {
-              archive: 'アーカイブ',
-              edit: '編集',
-              private: '非公開',
-              public: '公開',
-              unarchive: 'アーカイブから復元',
-            },
-            tabs: {
-              archive: 'アーカイブ',
-              beforePublication: '公開前',
-              notPublished: '非公開',
-              publicationEnded: '公開終了',
-              published: '公開中',
-            },
-            unsetDateMessage: '',
-            actions: {
-              createProduct: '新規求人を作成',
-            },
-          }}
-          rowData={data}
-        >
-          {({defaultBlocks}) => {
-            return {
-              blocks: {...defaultBlocks},
-            };
-          }}
-        </ListProducts.TableLayout>
-      </ListProducts.Root>
+          };
+        }}
+      </ListProducts>
     </div>
   );
 }

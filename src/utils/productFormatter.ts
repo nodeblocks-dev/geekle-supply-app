@@ -1,3 +1,4 @@
+import {JobStatus} from '../constants';
 import {CustomProduct} from '../types/product';
 
 export const getPublicationStatus = (status: CustomProduct['publication']['status'], since: string, until: string) => {
@@ -6,17 +7,25 @@ export const getPublicationStatus = (status: CustomProduct['publication']['statu
   const untilDate = new Date(until).getTime();
 
   if (status === 'ACTIVE') {
-    if (!since && !until) return {isActive: true, text: '公開中'};
-    if (date > sinceDate && date < untilDate) return {isActive: true, text: '公開中'};
-    if (date > sinceDate && !until) return {isActive: true, text: '公開中'};
-    if (date < untilDate && !since) return {isActive: true, text: '公開中'};
-    return {isActive: false, text: '公開前'};
+    if (!since && !until) return {isActive: true, text: JobStatus.ACTIVE};
+
+    if (!since && date < untilDate) return {isActive: true, text: JobStatus.ACTIVE};
+    if (!since && date >= untilDate) return {isActive: false, text: JobStatus.AFTER_PUBLISH};
+
+    if (!until && date > sinceDate) return {isActive: true, text: JobStatus.ACTIVE};
+    if (!until && date <= sinceDate) return {isActive: false, text: JobStatus.BEFORE_PUBLISH};
+
+    if (date >= sinceDate && date <= untilDate) return {isActive: true, text: JobStatus.ACTIVE};
+    if (date > untilDate) return {isActive: false, text: JobStatus.AFTER_PUBLISH};
+
+    // (date < sinceDate)
+    return {isActive: false, text: JobStatus.BEFORE_PUBLISH};
   }
   if (status === 'ARCHIVED') {
-    return {isActive: false, text: 'アーカイブ'};
+    return {isActive: false, text: JobStatus.ARCHIVED};
   }
   if (status === 'DRAFT') {
-    return {isActive: false, text: '非公開'};
+    return {isActive: false, text: JobStatus.DRAFT};
   }
   return {isActive: true, text: ''};
 };

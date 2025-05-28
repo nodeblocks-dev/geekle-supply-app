@@ -20,7 +20,7 @@ export const errorMessages = {
   ERROR_PASSWORD_CHANGE: 'パスワードの変更に失敗しました',
   ERROR_PHONE_CHANGE: '電話番号の変更に失敗しました',
   ERROR_EMAIL_CHANGE: 'メールアドレスの変更に失敗しました',
-  ERROR_NAME_CHANGE: 'プロフィール名の変更に失敗しました',
+  ERROR_NAME_CHANGE: '氏名の変更に失敗しました',
   ALREADY_EXISTS: `メールアドレスはすでに存在します。`,
   ON_TOPIC_CREATION_ERROR: 'メッセージを送信できませんでした',
   ORDER_REJECT_ERROR: '不採用にできませんでした',
@@ -39,7 +39,7 @@ export const errorMessages = {
 export const successMessages = {
   ACCOUNT_CREATED: 'アカウント作成が完了しました',
   INVITATION_SENT: '招待メールの送信が完了しました',
-  NAME_CHANGED: 'プロフィール名の変更が完了しました。',
+  NAME_CHANGED: '氏名の変更が完了しました。',
   EMAIL_CHANGED: '変更後のメールアドレスに確認メールを送信しました。',
   PHONE_CHANGED: '電話番号の変更が完了しました。',
   PASSWORD_CHANGED: 'パスワードの変更が完了しました。',

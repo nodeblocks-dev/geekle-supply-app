@@ -33,13 +33,13 @@ export type ModalType = 'name' | 'password' | 'email' | 'phone';
 
 const modalTexts = {
   title: {
-    name: 'プロフィール名を編集',
+    name: '氏名を編集',
     password: 'パスワードを編集',
     email: 'メールアドレスを編集',
     phone: '電話番号を編集',
   },
   label: {
-    name: 'プロフィール名',
+    name: '氏名',
     password: 'パスワード',
     email: 'メールアドレス',
     phone: '電話番号',
@@ -73,7 +73,7 @@ export const SettingsPage = ({
   };
 
   const values = {
-    プロフィール名: user.name,
+    氏名: user.name,
     メールアドレス: user.email,
     電話番号: user.phoneNumber,
     パスワード: '・・・・・・・・・・',
@@ -85,7 +85,7 @@ export const SettingsPage = ({
         items={[
           {
             icon: 'abc',
-            title: 'プロフィール名',
+            title: '氏名',
             onClick: () => handleOpenModal('name'),
           },
           {

@@ -32,3 +32,11 @@ export const translationsOrderStatus: Record<OrderStatus, string> = {
   [OrderStatus.PROCESSING]: '検討中',
   [OrderStatus.CANCELED]: '不採用',
 };
+
+export const jobStatus = {
+  active: '公開中',
+  archived: 'アーカイブ',
+  draft: '非公開',
+  beforePublish: '公開前',
+  afterPublish: '公開終了',
+};

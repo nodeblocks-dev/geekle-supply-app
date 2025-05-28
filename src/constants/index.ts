@@ -319,11 +319,3 @@ export const industriesOptions = [
   {label: '農林・水産', value: '農林・水産', category: '行政・教育・農水産'},
   {label: 'その他', value: 'その他', category: '行政・教育・農水産'},
 ];
-
-export enum JobStatus {
-  ACTIVE = '公開中',
-  ARCHIVED = 'アーカイブ',
-  DRAFT = '非公開',
-  BEFORE_PUBLISH = '公開前',
-  AFTER_PUBLISH = '公開終了',
-}

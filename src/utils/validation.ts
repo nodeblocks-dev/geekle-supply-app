@@ -153,15 +153,14 @@ export const validateAddress = (value: string): ValidationResult => {
 
 export const validateCompanyName = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.COMPANY_NAME_REQUIRED};
   }
 
-  // For company names, we primarily check if it's not empty and has reasonable length
-  if (value.length < 1) {
+  if (value.length > limits.textInput.maxLength) {
     return {
       isValid: false,
-      errorMessage: validationErrors.COMPANY_NAME_INVALID,
+      errorMessage: validationErrors.STRING_TOO_LONG(limits.textInput.maxLength),
     };
   }
 

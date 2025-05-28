@@ -95,6 +95,10 @@ export const validationErrors = {
   DESCRIPTION_REQUIRED: '説明を入力してください',
   SUMMARY_REQUIRED: '概要を入力してください',
   DATE_REQUIRED: '日付を入力してください',
+  TEXT_TOO_LONG: (limit: number) => `文字数は${limit}文字以内で入力してください`,
+  CONTRACT_MONTHS_MIN: '契約期間は1ヶ月以上で入力してください',
+  CONTRACT_MONTHS_MAX: (limit: number) => `契約期間は${limit}ヶ月以内で入力してください`,
+  EMAIL_TOO_LONG: (limit: number) => `文字数は${limit}文字以内で入力してください`,
 };
 
 export const pageSize = {

@@ -53,7 +53,7 @@ export const MainInfoBlock = ({
                 afterUploadOptionsButton: '画像をアップロードする',
                 replaceFileButton: '画像を選択する',
                 deleteFileButton: '画像を削除する',
-                accept: 'image/png, image/jpg',
+                accept: 'image/png, image/jpg, image/jpeg',
                 maxSize: 1024 * 1024 * 2, // 2MB
               },
             },

@@ -70,7 +70,7 @@ export const validateEmail = (value: string): ValidationResult => {
 
 export const validatePhoneNumber = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.PHONE_NUMBER_REQUIRED};
   }
 

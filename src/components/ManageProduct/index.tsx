@@ -276,7 +276,7 @@ export const ManageProduct = ({
     const errorMessage = validateInput(field, value as string & string[]);
 
     setErrors({...errors, [field]: errorMessage});
-    setConfigData(values);
+    setConfigData({...values, image: previousValues.image});
   };
 
   return (

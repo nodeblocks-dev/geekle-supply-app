@@ -36,6 +36,7 @@
       height: auto;
       width: 100%;
       aspect-ratio: calc(1368 / 540);
+      white-space: pre;
     }
 }
 

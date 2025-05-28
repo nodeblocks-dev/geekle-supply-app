@@ -34,6 +34,9 @@ export const errorMessages = {
   PASSWORD_RESET_INVALID: 'パスワードの再設定に失敗しました',
   PASSWORD_REQUIRED: 'パスワードを入力してください',
   LINK_EXPIRED: 'リンクが期限切れです。',
+  IMAGE_UPLOAD_ERROR: '画像のアップロードに失敗しました',
+  IMAGE_TYPE_NOT_ACCEPTED: '画像の形式が無効です',
+  IMAGE_SIZE_TOO_LARGE: '画像のサイズが無効です',
 };
 
 export const successMessages = {

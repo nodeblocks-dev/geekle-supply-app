@@ -116,7 +116,7 @@ export const validateUrl = (value: string): ValidationResult => {
 
 export const validatePostalCode = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.POSTAL_CODE_REQUIRED};
   }
 

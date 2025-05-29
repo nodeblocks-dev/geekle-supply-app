@@ -23,6 +23,7 @@ export function Image(props: {fieldOptions: FileProps}) {
 
   function onChange(e: React.ChangeEvent<HTMLInputElement>) {
     props.fieldOptions.onChange(Array.from(e.target.files || []));
+    ref.current!.value = '';
   }
 
   const handleClick = () => {

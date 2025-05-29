@@ -14,13 +14,12 @@ import {
 import {CustomOrganization, UpdateOrganizationInput} from '../../types/organization';
 import {
   validateAddress,
-  validateDate,
-  validateDescription,
   validateName,
   validatePhoneNumber,
   validatePostalCode,
+  validateRequired,
+  validateRequiredMultiLineField,
   validateSelectedOption,
-  validateSummary,
   validateUrl,
 } from '../../utils/validation';
 import {ValidationResult} from '../../utils/validation';
@@ -54,11 +53,11 @@ export type keys =
   | 'url';
 
 const validatorMap: Record<keys, (data: string) => ValidationResult> = {
-  description: validateDescription,
-  organization_summary: validateSummary,
+  description: validateRequiredMultiLineField,
+  organization_summary: validateRequiredMultiLineField,
   industry_category: validateSelectedOption,
   industry: validateSelectedOption,
-  establishment_date: validateDate,
+  establishment_date: validateRequired,
   postalCode: validatePostalCode,
   addressLine1: validateSelectedOption,
   addressLine2: validateAddress,
@@ -115,8 +114,7 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
   );
 
   const validateHandler = (name: keys, validator: (data: string) => ValidationResult) => (value: string | null) => {
-    if (value === null) return false;
-    const result = validator(value);
+    const result = validator(value || '');
     setFormErrors(prev => {
       if (!result.isValid) {
         return {...prev, [name]: result.errorMessage || ''};
@@ -315,7 +313,7 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
             isRequired: true,
             onChange: (value: string) => {
               setEstablishmentDate(value);
-              validateHandler('establishment_date', validatorMap.establishment_date);
+              validateHandler('establishment_date', validatorMap.establishment_date)(value);
             },
             errorText: formErrors.establishment_date,
             value: establishmentDate,

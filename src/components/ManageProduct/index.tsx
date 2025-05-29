@@ -25,6 +25,7 @@ export type ProductCreateProps = {
   onSubmit: (product: CreateProduct) => Promise<void>;
   onUploadAttachment: (file: File[]) => Promise<{url: string; id: string} | undefined>;
   onDeleteAttachment: () => Promise<boolean>;
+  onRejectAttachment: (file: File, message: string) => void;
 };
 
 const validateMap = {
@@ -90,6 +91,7 @@ export const ManageProduct = ({
   onSubmit,
   onUploadAttachment,
   onDeleteAttachment,
+  onRejectAttachment,
 }: ProductCreateProps) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [errors, setErrors] = useState<Record<keyof ConfigDataT, string>>({
@@ -274,7 +276,7 @@ export const ManageProduct = ({
     const errorMessage = validateInput(field, value as string & string[]);
 
     setErrors({...errors, [field]: errorMessage});
-    setConfigData(values);
+    setConfigData({...values, image: previousValues.image});
   };
 
   return (
@@ -285,6 +287,7 @@ export const ManageProduct = ({
         defaultData={defaultData}
         onUploadAttachment={handleUploadAttachment}
         onClearAttachment={onDeleteAttachment}
+        onRejectAttachment={onRejectAttachment}
         onSubmit={async forms => {
           const data = {
             ...configData,

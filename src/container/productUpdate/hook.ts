@@ -2,6 +2,7 @@ import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {CreateProduct} from '../../types/product';
+import {getAttachmentRejectionErrorMessage, parseAttachmentRejectionError} from '../../utils/common';
 import {PageResult} from '../types';
 import {ProductUpdatePageResultData} from './types';
 
@@ -77,6 +78,12 @@ export const useProductUpdatePage = (
     return true;
   };
 
+  const onRejectAttachment = (_: File, message: string) => {
+    const error = parseAttachmentRejectionError(message);
+    const errorMessage = getAttachmentRejectionErrorMessage(error);
+    toast.error(errorMessage);
+  };
+
   return {
     type: 'render',
     data: {
@@ -86,6 +93,7 @@ export const useProductUpdatePage = (
       attributes: state?.attributes || [],
       onUploadAttachment,
       onDeleteAttachment,
+      onRejectAttachment,
     },
   };
 };

@@ -16,4 +16,8 @@ body [class*="_modal--header_"] {
 }
 body div[class*="_modal--action--items_"] button[class*="_button_"][class*="_button"][class*="_button--primary--color_"] {
     border: 1px solid var(--color-object-accent-primary);
+
+    &:disabled {
+        border-color: var(--color-object-disable);
+    }
 }

@@ -15,7 +15,7 @@ import React, {useState} from 'react';
 
 import {industriesOptions, industryCategoryOptions} from '../../constants';
 import {CustomOrganization} from '../../types/organization';
-import {validateRequired, ValidationResult} from '../../utils/validation';
+import {validateRequired, validateRequiredMultiLineField, ValidationResult} from '../../utils/validation';
 import {CompanyName} from '../OrganizationEdit/blocks';
 
 export type OrganizationUpdatePageProps = {
@@ -27,8 +27,8 @@ export type OrganizationUpdatePageProps = {
 export type keys = 'description' | 'organization_summary' | 'industry_category' | 'industry' | 'establishment_date';
 
 const validatorMap: Record<keys, (data: never) => ValidationResult> = {
-  description: validateRequired,
-  organization_summary: validateRequired,
+  description: validateRequiredMultiLineField,
+  organization_summary: validateRequiredMultiLineField,
   establishment_date: validateRequired,
   industry_category: validateRequired,
   industry: validateRequired,
@@ -75,11 +75,6 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect, companyName}: Orga
   });
 
   const validateHandler = (name: keys, validator: (data: never) => ValidationResult) => (value: unknown) => {
-    if (value === null) {
-      setFilledFields(prev => ({...prev, [name]: false}));
-      return false;
-    }
-
     const result = validator(value as never);
     const isValid = result.isValid;
 

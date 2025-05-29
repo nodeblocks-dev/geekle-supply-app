@@ -28,6 +28,7 @@ export const ProductCreatePageContainer: React.FC<ProductCreatePageContainerProp
         onSubmit={createProductPage.data.onCreate}
         onUploadAttachment={createProductPage.data.onUploadAttachment}
         onDeleteAttachment={createProductPage.data.onDeleteAttachment}
+        onRejectAttachment={createProductPage.data.onRejectAttachment}
       />
     );
   }

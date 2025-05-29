@@ -47,7 +47,14 @@
         box-shadow: var(--calendar-box-shadow);
     }
     [class*='_input--date--calendar--header_'] {
-        justify-content: space-between;
+        gap: 8px;
+
+        > :first-child {
+        margin-right: 22px;
+        }
+        > :last-child {
+        margin-left: 24px;
+        }
     }
     [class*='_input--date--calendar--header--button_'] {
         width: 36px;

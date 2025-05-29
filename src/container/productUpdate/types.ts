@@ -8,4 +8,5 @@ export type ProductUpdatePageResultData = {
   attributes: Attribute[];
   onUploadAttachment: (file: File[]) => Promise<{url: string; id: string} | undefined>;
   onDeleteAttachment: () => Promise<boolean>;
+  onRejectAttachment: (file: File, message: string) => void;
 };

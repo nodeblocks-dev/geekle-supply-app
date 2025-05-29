@@ -70,7 +70,7 @@ export const validateEmail = (value: string): ValidationResult => {
 
 export const validatePhoneNumber = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.PHONE_NUMBER_REQUIRED};
   }
 
@@ -90,8 +90,15 @@ export const validatePhoneNumber = (value: string): ValidationResult => {
 
 export const validateUrl = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.URL_REQUIRED};
+  }
+
+  if (value.length > limits.url.maxLength) {
+    return {
+      isValid: false,
+      errorMessage: validationErrors.STRING_TOO_LONG(limits.url.maxLength),
+    };
   }
 
   // URL regex
@@ -109,7 +116,7 @@ export const validateUrl = (value: string): ValidationResult => {
 
 export const validatePostalCode = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.POSTAL_CODE_REQUIRED};
   }
 
@@ -128,7 +135,7 @@ export const validatePostalCode = (value: string): ValidationResult => {
 
 export const validateAddress = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.ADDRESS_REQUIRED};
   }
 
@@ -140,28 +147,19 @@ export const validateAddress = (value: string): ValidationResult => {
     };
   }
 
-  // For addresses, we just check if it's not empty and has reasonable length
-  if (value.length < 2) {
-    return {
-      isValid: false,
-      errorMessage: validationErrors.ADDRESS_INVALID,
-    };
-  }
-
   return {isValid: true};
 };
 
 export const validateCompanyName = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.COMPANY_NAME_REQUIRED};
   }
 
-  // For company names, we primarily check if it's not empty and has reasonable length
-  if (value.length < 1) {
+  if (value.length > limits.textInput.maxLength) {
     return {
       isValid: false,
-      errorMessage: validationErrors.COMPANY_NAME_INVALID,
+      errorMessage: validationErrors.STRING_TOO_LONG(limits.textInput.maxLength),
     };
   }
 

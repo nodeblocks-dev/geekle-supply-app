@@ -49,7 +49,7 @@ export const MainInfoBlock = ({
               props: {
                 ...defaultBlocks.dropzone.props,
                 beforeUploadMessage: 'タイトル画像を追加する',
-                beforeUploadSubtitle: '推奨サイズ : 1368×540',
+                beforeUploadSubtitle: '推奨サイズ : 1368×540\r\nファイル形式：JPGまたはPNG（最大2MB）',
                 afterUploadOptionsButton: '画像をアップロードする',
                 replaceFileButton: '画像を選択する',
                 deleteFileButton: '画像を削除する',

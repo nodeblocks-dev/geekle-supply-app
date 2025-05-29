@@ -33,7 +33,7 @@ export const WarningModal = ({
             label: 'キャンセル',
             onClick: onClose,
             variant: 'outline',
-            size: 'S',
+            size: 'M',
             textWeight: 'normal',
           },
           button1: {

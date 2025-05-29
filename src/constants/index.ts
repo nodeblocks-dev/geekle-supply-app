@@ -3,6 +3,7 @@ import NoImage from '../assets/no_image.png';
 
 export const MAX_IMAGE_SIZE_BASE64 = 70;
 export const MIN_IMAGE_WIDTH = 80;
+export const SUPPORTED_IMAGE_TYPES = ['jpg', 'jpeg', 'png', 'svg'];
 
 export const NoImageUrl = NoImage;
 export const NoIconUrl = NoIcon;
@@ -34,6 +35,9 @@ export const errorMessages = {
   PASSWORD_RESET_INVALID: 'パスワードの再設定に失敗しました',
   PASSWORD_REQUIRED: 'パスワードを入力してください',
   LINK_EXPIRED: 'リンクが期限切れです。',
+  IMAGE_UPLOAD_ERROR: '画像のアップロードに失敗しました',
+  IMAGE_TYPE_NOT_ACCEPTED: '画像の形式が無効です',
+  IMAGE_SIZE_TOO_LARGE: '画像のサイズが無効です',
 };
 
 export const successMessages = {

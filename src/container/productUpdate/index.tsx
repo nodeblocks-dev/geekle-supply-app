@@ -34,6 +34,7 @@ export const ProductUpdatePageContainer: React.FC<ProductUpdatePageContainerProp
         onSubmit={updateProductPage.data.onUpdate}
         onUploadAttachment={updateProductPage.data.onUploadAttachment}
         onDeleteAttachment={updateProductPage.data.onDeleteAttachment}
+        onRejectAttachment={updateProductPage.data.onRejectAttachment}
       />
     );
   }

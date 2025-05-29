@@ -90,8 +90,15 @@ export const validatePhoneNumber = (value: string): ValidationResult => {
 
 export const validateUrl = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.URL_REQUIRED};
+  }
+
+  if (value.length > limits.url.maxLength) {
+    return {
+      isValid: false,
+      errorMessage: validationErrors.STRING_TOO_LONG(limits.url.maxLength),
+    };
   }
 
   // URL regex

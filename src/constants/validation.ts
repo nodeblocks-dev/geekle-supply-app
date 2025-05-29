@@ -16,4 +16,7 @@ export const limits = {
   contractMonths: {
     max: 36,
   },
+  url: {
+    maxLength: 256,
+  },
 };

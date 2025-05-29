@@ -128,7 +128,7 @@ export const validatePostalCode = (value: string): ValidationResult => {
 
 export const validateAddress = (value: string): ValidationResult => {
   // Empty check
-  if (!value.trim()) {
+  if (!value || !value.trim()) {
     return {isValid: false, errorMessage: validationErrors.ADDRESS_REQUIRED};
   }
 
@@ -137,14 +137,6 @@ export const validateAddress = (value: string): ValidationResult => {
     return {
       isValid: false,
       errorMessage: validationErrors.ADDRESS_TOO_LONG(limits.textInput.maxLength),
-    };
-  }
-
-  // For addresses, we just check if it's not empty and has reasonable length
-  if (value.length < 2) {
-    return {
-      isValid: false,
-      errorMessage: validationErrors.ADDRESS_INVALID,
     };
   }
 

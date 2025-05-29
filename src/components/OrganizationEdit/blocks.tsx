@@ -109,7 +109,7 @@ export const CompanyInformation = ({
   return (
     <div className="company-information-block">
       <Typography color="low-emphasis" className="company-image-info" weight="regular" size="S">
-        アイコンとロゴには横幅{MIN_IMAGE_WIDTH}以上の画像を設定してください
+        アイコンとロゴには横幅{MIN_IMAGE_WIDTH}px以上の画像を設定してください
       </Typography>
       <Typography weight="bold" size="L" type="heading">
         本社所在地

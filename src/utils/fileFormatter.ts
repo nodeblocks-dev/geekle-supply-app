@@ -1,4 +1,4 @@
-import {MAX_IMAGE_SIZE_BASE64, MIN_IMAGE_WIDTH} from '../constants';
+import {MAX_IMAGE_SIZE_BASE64, MIN_IMAGE_WIDTH, SUPPORTED_IMAGE_TYPES} from '../constants';
 
 export const fileToBase64 = (file: File): Promise<string> => {
   return new Promise((resolve, reject) => {
@@ -41,4 +41,10 @@ export const checkFileWidth = async (file: File, width = MIN_IMAGE_WIDTH) => {
     // Start loading the image
     img.src = objectUrl;
   });
+};
+
+export const checkFileType = (file: File, types: string[] = SUPPORTED_IMAGE_TYPES) => {
+  const extension = file.name.split('.').pop()?.toLowerCase();
+  if (!extension) return false;
+  return types.includes(extension);
 };

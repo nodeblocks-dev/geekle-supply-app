@@ -2,7 +2,7 @@ import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {UpdateOrganizationInput} from '../../types/organization';
-import {checkFileWidth, checkMaxSizeBase64} from '../../utils/fileFormatter';
+import {checkFileType, checkFileWidth, checkMaxSizeBase64} from '../../utils/fileFormatter';
 import {fileToBase64} from '../../utils/fileFormatter';
 import {PageResult} from '../types';
 import {OrganizationUpdatePageResultData} from './types';
@@ -35,8 +35,12 @@ export const useOrganizationUpdatePage = (
 
   const onCreateFile = async (file: File, type: 'iconImage' | 'logoImage') => {
     const base64 = await fileToBase64(file);
-    if (!checkMaxSizeBase64(base64)) {
+    if (!checkMaxSizeBase64(base64, 1024)) {
       toast.error(errorMessages.FILE_SIZE_TOO_LARGE);
+      return undefined;
+    }
+    if (!checkFileType(file)) {
+      toast.error(errorMessages.IMAGE_TYPE_NOT_ACCEPTED);
       return undefined;
     }
     const isWidthValid = await checkFileWidth(file);

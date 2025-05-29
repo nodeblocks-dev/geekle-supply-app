@@ -10,6 +10,7 @@ import {
   validateAddress,
   validateCompanyName,
   validateEmail,
+  validateMultiLineField,
   validateName,
   validatePhoneNumber,
   validatePostalCode,
@@ -38,7 +39,8 @@ type keys =
   | 'size'
   | 'url'
   | 'user_agreement'
-  | 'privacy_agreement';
+  | 'privacy_agreement'
+  | 'additional_information';
 
 const validatorMap: Record<keys, (data: never) => ValidationResult> = {
   contact_name: validateName,
@@ -56,6 +58,7 @@ const validatorMap: Record<keys, (data: never) => ValidationResult> = {
   url: validateUrl,
   user_agreement: validateSelectedOption,
   privacy_agreement: validateSelectedOption,
+  additional_information: validateMultiLineField,
 };
 
 export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: OrganizationSignupPageProps) => {
@@ -272,6 +275,8 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
               name: 'additional_information',
               label: '募集予定のポジション概要',
               placeholder: '募集予定のポジションの概要を入力',
+              onChange: validateHandler('additional_information', validatorMap.additional_information),
+              errorText: formErrors.additional_information,
             },
           },
           Compliance: {

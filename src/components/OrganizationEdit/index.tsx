@@ -175,7 +175,7 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
             defaultValue: organization.name,
           },
           IconImage: {
-            label: 'アイコン画像',
+            label: 'アイコン',
             buttonLabel: 'アイコンを追加',
             url: files.iconImage.localUrl,
             size: 'small',

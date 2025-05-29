@@ -33,11 +33,15 @@ export function Image(props: {fieldOptions: FileProps}) {
   return (
     <div className="image-block-container">
       <div className="image-info">
-        <Typography>{props.fieldOptions.label || 'Label'}</Typography>
+        <Typography weight="bold" size="S" color="mid-emphasis">
+          {props.fieldOptions.label || 'Label'}
+        </Typography>
         {props.fieldOptions.url ? (
           <img src={props.fieldOptions.url} className={props.fieldOptions.size} alt="icon" />
         ) : (
-          <Typography>未登録</Typography>
+          <Typography size="M" color="low-emphasis">
+            未登録
+          </Typography>
         )}
       </div>
       <input ref={ref} hidden type="file" accept="image/*" onChange={onChange} />

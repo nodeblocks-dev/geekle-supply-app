@@ -1,4 +1,4 @@
-.nbb-create-organization {
+#root .nbb-create-organization {
     background-color: var(--color-surface-primary);
     border-radius: 12px;
     margin-top: 32px;

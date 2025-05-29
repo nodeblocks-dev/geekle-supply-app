@@ -91,7 +91,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
 
   //todo: remove translate="no" after create organization block is fixed
   return (
-    <div style={{display: 'contents'}} translate="no">
+    <div className="nbb-create-organization-signup" style={{display: 'contents'}} translate="no">
       <CreateOrganization
         onCreateOrganization={async data => {
           const isAllValid = Object.keys(validatorMap).every(key => {

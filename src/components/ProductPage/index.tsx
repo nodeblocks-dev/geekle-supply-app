@@ -127,7 +127,7 @@ export const ProductPage = ({product, onRedirectToProductPage, ...props}: Produc
             </Typography>
           </div> */}
           <div className="info-group">
-            <Typography>{product?.additionalInformation}</Typography>
+            <Typography>{product?.additionalInformation || '-'}</Typography>
           </div>
         </React.Fragment>
       ),

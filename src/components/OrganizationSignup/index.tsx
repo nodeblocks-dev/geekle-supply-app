@@ -65,7 +65,9 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
   const [formErrors, setFormErrors] = useState<Partial<Record<keys, string>>>({});
   const [isFilled, setIsFilled] = useState<Partial<Record<keys, boolean>>>({});
 
-  const isAllFilled = Object.keys(validatorMap).every(key => !!isFilled[key as keys]);
+  const isAllFilled = Object.keys(validatorMap)
+    .filter(key => key !== 'additional_information')
+    .every(key => !!isFilled[key as keys]);
 
   const validateHandler = (name: keys, validator: (data: never) => ValidationResult) => (value: string | null) => {
     const result = validator(value as never);

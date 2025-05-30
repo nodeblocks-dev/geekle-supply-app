@@ -73,7 +73,7 @@ export const useManageOrderStatus = ({
     }
   };
   const onOrderAccept = async () => {
-    const order = ordersList.find(order => order.id === modal?.id);
+    const order = state.order;
     if (!order) return;
     const {id, organizationId, userName} = getOrderInfo(order);
 
@@ -92,7 +92,7 @@ export const useManageOrderStatus = ({
     }
   };
   const onOrderReject = async () => {
-    const order = ordersList.find(order => order.id === modal?.id);
+    const order = state.order;
     if (!order) return;
     const {id, organizationId, userName} = getOrderInfo(order);
 

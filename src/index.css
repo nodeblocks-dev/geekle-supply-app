@@ -169,7 +169,6 @@ a {
 }
 
 .MuiInput-multiline, .MuiSelect-listbox {
-    scrollbar-width: thin;
     scrollbar-color: var(--color-grey-75) transparent;
 
     &::-webkit-scrollbar {

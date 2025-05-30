@@ -1,4 +1,4 @@
-import NoIcon from '../assets/no_icon.png';
+import NoIcon from '../assets/no_icon.svg';
 import NoImage from '../assets/no_image.png';
 
 export const MAX_IMAGE_SIZE_BASE64 = 70;

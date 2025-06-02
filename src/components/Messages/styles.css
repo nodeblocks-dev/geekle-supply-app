@@ -11,6 +11,13 @@
         min-height: 0;
     }
 
+    [class*="_normal-comment-input_"] {
+        position: sticky;
+        bottom: 0;
+        z-index: 100;
+        background-color: #fff;
+    }
+
     .nbb-chat-chatviewheading {
         min-height: 79px;
     }

@@ -10,8 +10,8 @@ export type MessagesPageContainerProps = {
   updateState: UpdateState;
 };
 
-export const MessagesPageContainer: React.FC<MessagesPageContainerProps> = ({state, middleware, updateState}) => {
-  const messagesPage = useMessagesPage(state, middleware, updateState);
+export const MessagesPageContainer: React.FC<MessagesPageContainerProps> = ({state, middleware}) => {
+  const messagesPage = useMessagesPage(state, middleware);
 
   return (
     <MessagesPage

@@ -1,16 +1,12 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useState} from 'react';
 
 import {routes} from '../../routes';
-import {AppMiddleware, AppState, Message, UpdateState} from '../../types/common';
+import {AppMiddleware, AppState, Message} from '../../types/common';
 import {ResultRender} from '../types';
 import {MessagesPageResultData} from './types';
 
-export const useMessagesPage = (
-  state: AppState,
-  middleware: AppMiddleware,
-  updateState: UpdateState,
-): ResultRender<MessagesPageResultData> => {
-  const refUpdateState = useRef(updateState);
+export const useMessagesPage = (state: AppState, middleware: AppMiddleware): ResultRender<MessagesPageResultData> => {
+  // const refUpdateState = useRef(updateState);
   const searchParams = new URLSearchParams(window.location.search);
   const topicId = searchParams.get('topicId') || state.topicId || '';
   const selectedTopic = state.topics.find(topic => topic.id === topicId);
@@ -18,20 +14,20 @@ export const useMessagesPage = (
   const loggedInUserName = state.loggedInUser?.name || '';
 
   const [isLoading, setIsLoading] = useState({
-    topics: true,
-    messages: true,
+    topics: false,
+    messages: false,
   });
 
   //to normalize the loading state
-  useEffect(() => {
-    const initLoading = async () => {
-      refUpdateState.current('isLoading', true);
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      setIsLoading(prev => ({...prev, topics: false, messages: false}));
-      refUpdateState.current('isLoading', false);
-    };
-    initLoading();
-  }, []);
+  // useEffect(() => {
+  //   const initLoading = async () => {
+  //     refUpdateState.current('isLoading', true);
+  //     await new Promise(resolve => setTimeout(resolve, 1000));
+  //     setIsLoading(prev => ({...prev, topics: false, messages: false}));
+  //     refUpdateState.current('isLoading', false);
+  //   };
+  //   initLoading();
+  // }, []);
 
   const onActionToggleMenu = () => {
     middleware.onActionToggleMenu(!state.isMenuOpen);

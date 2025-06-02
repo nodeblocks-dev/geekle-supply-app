@@ -26,7 +26,7 @@ export const topicFormatter = (topics: Topic[], messages: Message[], selectedTop
     },
     href: routes.topicMessages(topic.id),
     dateTime: new Date(topic?.lastMessage?.createdAt || topic?.createdAt || new Date()?.toISOString()).toLocaleString(),
-    content: selectedTopic?.id === topic.id ? messages?.[0]?.content : topic?.lastMessage?.content,
+    content: selectedTopic?.id === topic.id ? messages?.slice(-1)?.[0]?.content : topic?.lastMessage?.content,
     unreadCount: selectedTopic?.id === topic.id ? 0 : topic?.unreadCount || 0,
   }));
 };

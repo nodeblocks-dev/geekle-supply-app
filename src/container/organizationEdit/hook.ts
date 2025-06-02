@@ -18,7 +18,6 @@ export const useOrganizationUpdatePage = (
   const onFormChangeFlag = (e?: KeyboardEvent) => {
     //if event and not focus on input, return
     if (e && !(e.target instanceof HTMLInputElement)) return;
-    console.log('onFormChangeFlag');
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     //@ts-ignore
     if (state.isFormChanged) return;

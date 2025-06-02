@@ -130,7 +130,11 @@ const invertBackButtonData = ({
     organization_update: {
       title: '会社情報を編集',
       onClick: () => {
-        middleware.onActionToggleMenu(true);
+        if (isChanged) {
+          middleware.onActionToggleMenu(true);
+          return;
+        }
+        onRedirect(routes.myOrganization);
       },
       onModalClose: () => {
         middleware.onActionToggleMenu(false);
@@ -226,7 +230,14 @@ function App() {
             break;
           }
           case 'organization_update': {
-            Page = <OrganizationEditPageContainer state={state} middleware={middleware} toast={toast} />;
+            Page = (
+              <OrganizationEditPageContainer
+                state={state}
+                updateState={updateState}
+                middleware={middleware}
+                toast={toast}
+              />
+            );
             break;
           }
           case 'organization_show_supply': {

@@ -1,16 +1,22 @@
 import {OrganizationEditPage} from '../../components/OrganizationEdit';
-import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {LoadingScreen} from '../../ui-kit/LoadingScreen';
 import {useOrganizationUpdatePage} from './hook';
 
 export type OrganizationEditPageContainerProps = {
   state: AppState;
   middleware: AppMiddleware;
+  updateState: UpdateState;
   toast: Toast;
 };
 
-export const OrganizationEditPageContainer = ({state, middleware, toast}: OrganizationEditPageContainerProps) => {
-  const organizationUpdatePage = useOrganizationUpdatePage(state, middleware, toast);
+export const OrganizationEditPageContainer = ({
+  state,
+  middleware,
+  toast,
+  updateState,
+}: OrganizationEditPageContainerProps) => {
+  const organizationUpdatePage = useOrganizationUpdatePage(state, middleware, updateState, toast);
 
   if (organizationUpdatePage.type === 'render') {
     const organization = organizationUpdatePage.data.organization;

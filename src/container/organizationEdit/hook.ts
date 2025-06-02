@@ -1,6 +1,8 @@
+import {useEffect} from 'react';
+
 import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
-import {AppMiddleware, AppState, Toast} from '../../types/common';
+import {AppMiddleware, AppState, Toast, UpdateState} from '../../types/common';
 import {UpdateOrganizationInput} from '../../types/organization';
 import {checkFileType, checkFileWidth, checkMaxSizeBase64} from '../../utils/fileFormatter';
 import {fileToBase64} from '../../utils/fileFormatter';
@@ -10,8 +12,27 @@ import {OrganizationUpdatePageResultData} from './types';
 export const useOrganizationUpdatePage = (
   state: AppState,
   middleware: AppMiddleware,
+  updateState: UpdateState,
   toast: Toast,
 ): PageResult<OrganizationUpdatePageResultData> => {
+  const onFormChangeFlag = () => {
+    console.log('onFormChangeFlag');
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-ignore
+    if (state.isFormChanged) return;
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-ignore
+    updateState('isFormChanged', true);
+  };
+  //user used keyboard
+  useEffect(() => {
+    window.addEventListener('keydown', onFormChangeFlag, {once: true, passive: true});
+
+    return () => {
+      window.removeEventListener('keydown', onFormChangeFlag);
+    };
+  }, []);
+
   if (!state.sessionState?.tenantId) {
     return {
       type: 'redirect',

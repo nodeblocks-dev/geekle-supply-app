@@ -19,10 +19,9 @@ import {
   OrganizationSignupPageContainer,
   OrganizationUpdatePageContainer,
   PaymentPageContainer,
-  ProductCreatePageContainer,
+  ProductManagePageContainer,
   ProductPageContainer,
   ProductsPageContainer,
-  ProductUpdatePageContainer,
   ResetPasswordRequestPageContainer,
   ResetPasswordSubmitPageContainer,
   ResetPasswordSuccessPageContainer,
@@ -237,7 +236,7 @@ function App() {
           }
           case 'supply_product_create': {
             Page = (
-              <ProductCreatePageContainer
+              <ProductManagePageContainer
                 state={state}
                 middleware={middleware}
                 updateState={updateState}
@@ -254,11 +253,12 @@ function App() {
           }
           case 'supply_product_update': {
             Page = (
-              <ProductUpdatePageContainer
+              <ProductManagePageContainer
                 state={state}
                 middleware={middleware}
                 toast={toast}
                 updateState={updateState}
+                isUpdate
               />
             );
             break;

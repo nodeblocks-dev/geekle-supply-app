@@ -76,11 +76,20 @@ const invertBackButtonData = ({
   middleware,
   updateState,
 }: InvertBackButtonDataProps): InvertNavBarReturn => {
+  //isFormChanged needed to prevent modal show when no data changed
+  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+  //@ts-ignore
+  const isChanged = state.isFormChanged;
+
   return {
     supply_product_create: {
       title: '新規求人を作成',
       onClick: () => {
-        middleware.onActionToggleMenu(true);
+        if (isChanged) {
+          middleware.onActionToggleMenu(true);
+          return;
+        }
+        onRedirect(routes.products);
       },
       onModalClose: () => {
         middleware.onActionToggleMenu(false);
@@ -93,7 +102,11 @@ const invertBackButtonData = ({
     supply_product_update: {
       title: state.product?.name || '',
       onClick: () => {
-        middleware.onActionToggleMenu(true);
+        if (isChanged) {
+          middleware.onActionToggleMenu(true);
+          return;
+        }
+        onRedirect(routes.products);
       },
       onModalClose: () => {
         middleware.onActionToggleMenu(false);

@@ -1,4 +1,4 @@
-import {useMemo, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 
 import {errorMessages, successMessages} from '../../constants';
 import {routes} from '../../routes';
@@ -19,6 +19,8 @@ import {ResultRender} from '../types';
 import {ConfigDataT, ProductManagePageResultData} from './types';
 
 const validateMap = {
+  id: undefined,
+  isInitialDataLoaded: undefined,
   name: validateRequiredSingleLineField,
   categoryId: validateRequired,
   compensation_type: validateRequired,
@@ -88,8 +90,15 @@ const getActiveField = (data: ConfigDataT, previousData: ConfigDataT): keyof Con
   )[0] as keyof ConfigDataT;
 };
 
-const getInitialData = (product: AppState['product'], image?: {url: string; id?: string}) => {
+const getInitialData = (product: AppState['product']) => {
+  const imageUrl = product?.images?.[0]?.url;
+  // @ts-expect-error todo: fix return type of the api
+  const imageId = product?.images?.[0]?.id;
+
+  const image = imageUrl && imageId ? {url: imageUrl || '', id: imageId || ''} : undefined;
   return {
+    isInitialDataLoaded: false,
+    id: product?.id,
     name: product?.name,
     categoryId: product?.categoryId,
     compensation_type: product?.customFields?.compensation_type,
@@ -116,16 +125,24 @@ export const useManageProductPage = (
   toast: Toast,
   isUpdate?: boolean,
 ): ResultRender<ProductManagePageResultData> => {
-  const imageUrl = state?.product?.images?.[0]?.url;
-  // @ts-expect-error todo: fix return type of the api
-  const imageId = state?.product?.images?.[0]?.id;
-  const image = imageUrl && imageId ? {url: imageUrl || '', id: imageId || ''} : undefined;
-
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [configData, setConfigData] = useState<ConfigDataT>(
-    getInitialData(isUpdate ? state?.product : undefined, isUpdate ? image : undefined),
-  );
-  const [errors, setErrors] = useState<Record<keyof ConfigDataT, string>>({
+  const [configData, setConfigData] = useState<ConfigDataT>({});
+
+  const onFormChangeFlag = () => {
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-ignore
+    if (state.isFormChanged) return;
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-ignore
+    updateState('isFormChanged', true);
+  };
+
+  useEffect(() => {
+    if (!isUpdate) return;
+    setConfigData(getInitialData(state?.product));
+  }, [state?.product, isUpdate]);
+
+  const [errors, setErrors] = useState<Record<keyof Omit<ConfigDataT, 'isInitialDataLoaded' | 'id'>, string>>({
     name: '',
     categoryId: '',
     compensation_type: '',
@@ -238,30 +255,43 @@ export const useManageProductPage = (
     const errorMessage = validateInput(field, value as string & string[]);
 
     setErrors({...errors, [field]: errorMessage});
-    setConfigData({...values, image: previousValues.image});
+    //isInitialDataLoaded needed to prevent form onFormChangeFlag flag on initial load, because default data couse onFormChange
+    setConfigData({...values, image: previousValues.image, isInitialDataLoaded: true});
+    if (!configData.isInitialDataLoaded) return;
+    onFormChangeFlag();
   };
 
-  const onCreate = async (data: CreateProduct) => {
-    if (!state.sessionState?.tenantId) {
-      return;
-    }
-    const res = await middleware.onCreateProduct(state.sessionState.tenantId, {
-      ...data,
-      variants: [
-        {
-          description: '',
-          title: '',
-          price: {
-            amount: 0,
-          },
-          sku: '',
-        },
-      ],
-    });
-    if (res.ok) {
-      toast.success(successMessages.PRODUCT_CREATED);
-      middleware.redirect(routes.productById(res.value.id));
-    } else {
+  const onSubmit = async (data: CreateProduct) => {
+    try {
+      let res;
+      if (isUpdate) {
+        if (!configData.id) throw new Error('Product ID is required');
+        res = await middleware.onUpdateProduct(configData.id, {
+          ...data,
+        });
+      } else {
+        if (!state.sessionState?.tenantId) throw new Error('Tenant ID is required');
+        res = await middleware.onCreateProduct(state.sessionState.tenantId, {
+          ...data,
+          variants: [
+            {
+              description: '',
+              title: '',
+              price: {
+                amount: 0,
+              },
+              sku: '',
+            },
+          ],
+        });
+      }
+      if (res.ok) {
+        toast.success(successMessages.PRODUCT_CREATED);
+        middleware.redirect(routes.productById(res.value.id));
+        return;
+      }
+    } catch (error) {
+      console.error(error);
       toast.error(errorMessages.COMMON_ERROR);
     }
   };
@@ -295,7 +325,7 @@ export const useManageProductPage = (
     }).catch(e => {
       console.error(e);
     });
-
+    onFormChangeFlag();
     updateState('isLoading', false);
     toast.success(successMessages.IMAGE_UPLOADED);
   };
@@ -314,6 +344,7 @@ export const useManageProductPage = (
       toast.success(successMessages.IMAGE_DELETED);
     }
     setIsModalOpen(false);
+    onFormChangeFlag();
   };
 
   const onRejectAttachment = (_: File, message: string) => {
@@ -325,7 +356,7 @@ export const useManageProductPage = (
   return {
     type: 'render',
     data: {
-      onCreate,
+      onSubmit,
       categories: state?.categories || [],
       attributes: state?.attributes || [],
       onUploadAttachment,

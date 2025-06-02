@@ -39,6 +39,9 @@ export function Effects({toast, state, middleware, updateState}: EffectsProps) {
 
   useEffect(() => {
     updateStateRef.current('isMenuOpen', false);
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    //@ts-ignore
+    updateStateRef.current('isFormChanged', false);
   }, [state.currentPage]);
 
   useEffect(() => {

@@ -2,6 +2,8 @@ import {Attribute, Category} from '../../types/common';
 import {CreateProduct} from '../../types/product';
 
 export type ConfigDataT = Partial<{
+  id?: string;
+  isInitialDataLoaded?: boolean;
   name: string;
   categoryId: string;
   compensation_type: string;
@@ -24,7 +26,7 @@ export type ConfigDataT = Partial<{
 }>;
 
 export type ProductManagePageResultData = {
-  onCreate: (product: CreateProduct) => Promise<void>;
+  onSubmit: (data: CreateProduct) => Promise<void>;
   categories: Category[];
   attributes: Attribute[];
   onUploadAttachment: (file: File[]) => Promise<{url: string; id: string} | undefined>;
@@ -34,7 +36,7 @@ export type ProductManagePageResultData = {
   onFormChange: (values: ConfigDataT) => void;
   categoriesOptions?: {label: string; value: string}[];
   attributeItemOptions?: {key: string; label: string; items: {key: string; label: string}[]}[];
-  errors: Record<keyof ConfigDataT, string>;
+  errors: Record<keyof Omit<ConfigDataT, 'isInitialDataLoaded' | 'id'>, string>;
   onAtachmentModalOpen: () => void;
   onAtachmentModalClose: () => void;
   isModalOpen: boolean;

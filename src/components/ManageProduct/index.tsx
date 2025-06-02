@@ -13,7 +13,7 @@ export type ProductCreateProps = ProductManagePageResultData;
 export const ManageProduct = ({
   categories,
   attributes,
-  onCreate,
+  onSubmit,
   onDeleteAttachment,
   onRejectAttachment,
   configData,
@@ -75,7 +75,7 @@ export const ManageProduct = ({
             imageIds: configData.image?.id ? [configData.image?.id] : [],
           } as CreateProduct;
 
-          await onCreate(obj);
+          await onSubmit(obj);
         }}
       >
         {({defaultBlocks, defaultBlockOrder}) => {

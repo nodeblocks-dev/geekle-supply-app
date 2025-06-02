@@ -23,7 +23,7 @@ export const ProductManagePageContainer: React.FC<ProductManagePageContainerProp
 }) => {
   const createProductPage = useManageProductPage(state, middleware, updateState, toast, isUpdate);
 
-  if (isUpdate && !state?.product) {
+  if (isUpdate && !createProductPage.data.configData?.id) {
     return <LoadingScreen />;
   }
 

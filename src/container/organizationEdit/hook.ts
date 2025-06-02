@@ -15,7 +15,9 @@ export const useOrganizationUpdatePage = (
   updateState: UpdateState,
   toast: Toast,
 ): PageResult<OrganizationUpdatePageResultData> => {
-  const onFormChangeFlag = () => {
+  const onFormChangeFlag = (e?: KeyboardEvent) => {
+    //if event and not focus on input, return
+    if (e && !(e.target instanceof HTMLInputElement)) return;
     console.log('onFormChangeFlag');
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     //@ts-ignore
@@ -26,7 +28,7 @@ export const useOrganizationUpdatePage = (
   };
   //user used keyboard
   useEffect(() => {
-    window.addEventListener('keydown', onFormChangeFlag, {once: true, passive: true});
+    window.addEventListener('keydown', onFormChangeFlag, {passive: true});
 
     return () => {
       window.removeEventListener('keydown', onFormChangeFlag);
@@ -70,6 +72,7 @@ export const useOrganizationUpdatePage = (
       return undefined;
     }
     const localUrl = URL.createObjectURL(file);
+    onFormChangeFlag();
     return {file, base64, localUrl};
   };
 

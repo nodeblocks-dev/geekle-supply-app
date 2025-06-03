@@ -3,11 +3,11 @@ import {CreateProduct} from '@nodeblocks/frontend-create-product-block';
 import React from 'react';
 
 import {compensationAmountValues, compensationTypeValues, prefecturesOptions} from '../../constants';
-import {ConfigDataT} from './index';
+import {ConfigDataT} from '../../container/productManage/types';
 
 export type MainInfoBlockProps = {
   isUploading: boolean;
-  errors: Record<keyof ConfigDataT, string>;
+  errors: Record<keyof Omit<ConfigDataT, 'id' | 'isInitialDataLoaded'>, string>;
   handleDeleteAttachment: () => void;
   handleUploadAttachment: (file: File[]) => void;
 };
@@ -78,7 +78,7 @@ export const MainInfoBlock = ({
 
 export type BasicInfoBlockProps = {
   configData: ConfigDataT;
-  errors: Record<keyof ConfigDataT, string>;
+  errors: Record<keyof Omit<ConfigDataT, 'id' | 'isInitialDataLoaded'>, string>;
   skills: {
     key: string;
     label: string;
@@ -220,7 +220,7 @@ export const BasicInfoBlock = ({configData, errors, skills}: BasicInfoBlockProps
 };
 
 export type AdditionalInfoBlockProps = {
-  errors: Record<keyof ConfigDataT, string>;
+  errors: Record<keyof Omit<ConfigDataT, 'id' | 'isInitialDataLoaded'>, string>;
 };
 
 export const AdditionalInfoBlock = ({errors}: AdditionalInfoBlockProps) => {

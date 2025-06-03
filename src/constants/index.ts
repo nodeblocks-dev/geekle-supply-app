@@ -25,7 +25,7 @@ export const errorMessages = {
   ALREADY_EXISTS: `メールアドレスはすでに存在します。`,
   ON_TOPIC_CREATION_ERROR: 'メッセージを送信できませんでした',
   ORDER_REJECT_ERROR: '不採用にできませんでした',
-  ORDER_ACCEPT_ERROR: '採用にできませんでした',
+  ORDER_ACCEPT_ERROR: '応募者を選考通過にできませんでした',
   ORDER_PROCESS_ERROR: '検討中にできませんでした',
   ORDER_UNPROCESS_ERROR: '未対応にできませんでした',
   FILE_SIZE_TOO_LARGE: 'ファイルサイズが大きすぎます',

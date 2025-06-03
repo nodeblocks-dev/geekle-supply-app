@@ -39,6 +39,10 @@
       width: 100%;
       aspect-ratio: calc(1368 / 540);
       white-space: pre;
+
+      &[data-invalid] {
+        border-color: var(--color-gray-300);
+      }
     }
 }
 

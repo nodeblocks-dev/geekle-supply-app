@@ -1,4 +1,4 @@
-.chat-block-container {
+#root .chat-block-container {
     display: flex;
     flex-direction: row;
     width: 100%;
@@ -29,18 +29,22 @@
 
     .nbb-chat-topiclist {
         flex-shrink: 0;
+        min-width: 40%;
     }
 
     [class*="_bubble-primary_"], [class*="_bubble-neutral_"] {
         max-width: 85%;
-
+        min-width: fit-content;
         span {
             white-space: pre-line;
+            word-break: break-word;
+            display: inline-block;
+            width: 100%;
         }
     }
     .nbb-topic-row-title-column {
         > :last-child {
-            max-width: 150px;
+            max-width: 100%;
             text-overflow: ellipsis;
             display: inline-block;
         }

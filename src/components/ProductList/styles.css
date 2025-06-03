@@ -14,5 +14,19 @@
         min-height: 0;
         flex: 1;
         width: 0;
+
+        .nbb-list-product-table-content {
+            > :nth-child(1) > :nth-child(1) {
+                border-bottom: 1px solid var(--color-border-mid-emphasis);
+        
+                button[aria-selected="false"] {
+                    border-bottom: none;
+        
+                    &:hover {
+                        border-bottom: 1px solid var(--color-feedback-mid-emphasis);
+                    }
+                }
+            }
+        }
     }
 }

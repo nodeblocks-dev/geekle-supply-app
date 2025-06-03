@@ -20,7 +20,6 @@ import {ConfigDataT, ProductManagePageResultData} from './types';
 
 const validateMap = {
   id: undefined,
-  isInitialDataLoaded: undefined,
   name: validateRequiredSingleLineField,
   categoryId: validateRequired,
   compensation_type: validateRequired,
@@ -97,7 +96,6 @@ const getInitialData = (product: AppState['product']) => {
 
   const image = imageUrl && imageId ? {url: imageUrl || '', id: imageId || ''} : undefined;
   return {
-    isInitialDataLoaded: false,
     id: product?.id,
     name: product?.name,
     categoryId: product?.categoryId,
@@ -128,7 +126,18 @@ export const useManageProductPage = (
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [configData, setConfigData] = useState<ConfigDataT>({});
 
-  const onFormChangeFlag = () => {
+  const onFormChangeFlag = (e?: KeyboardEvent | MouseEvent) => {
+    //if event and not focus on input, return
+    if (
+      e &&
+      !(e.target instanceof HTMLInputElement) &&
+      !(e.target instanceof HTMLTextAreaElement) &&
+      !(e.target instanceof HTMLSelectElement) &&
+      !(e.target instanceof HTMLButtonElement) &&
+      !(e.target instanceof HTMLLIElement)
+    )
+      return;
+
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     //@ts-ignore
     if (state.isFormChanged) return;
@@ -136,13 +145,23 @@ export const useManageProductPage = (
     //@ts-ignore
     updateState('isFormChanged', true);
   };
+  //user used keyboard
+  useEffect(() => {
+    window.addEventListener('keydown', onFormChangeFlag, {passive: true});
+    window.addEventListener('click', onFormChangeFlag, {passive: true});
+
+    return () => {
+      window.removeEventListener('keydown', onFormChangeFlag);
+      window.removeEventListener('click', onFormChangeFlag);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isUpdate) return;
     setConfigData(getInitialData(state?.product));
   }, [state?.product, isUpdate]);
 
-  const [errors, setErrors] = useState<Record<keyof Omit<ConfigDataT, 'isInitialDataLoaded' | 'id'>, string>>({
+  const [errors, setErrors] = useState<Record<keyof Omit<ConfigDataT, 'id'>, string>>({
     name: '',
     categoryId: '',
     compensation_type: '',
@@ -255,10 +274,7 @@ export const useManageProductPage = (
     const errorMessage = validateInput(field, value as string & string[]);
 
     setErrors({...errors, [field]: errorMessage});
-    //isInitialDataLoaded needed to prevent form onFormChangeFlag flag on initial load, because default data couse onFormChange
-    setConfigData({...values, image: previousValues.image, isInitialDataLoaded: true});
-    if (!configData.isInitialDataLoaded) return;
-    onFormChangeFlag();
+    setConfigData({...values, image: previousValues.image});
   };
 
   const onSubmit = async (data: CreateProduct) => {

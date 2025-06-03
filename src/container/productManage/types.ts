@@ -3,7 +3,6 @@ import {CreateProduct} from '../../types/product';
 
 export type ConfigDataT = Partial<{
   id?: string;
-  isInitialDataLoaded?: boolean;
   name: string;
   categoryId: string;
   compensation_type: string;
@@ -36,7 +35,7 @@ export type ProductManagePageResultData = {
   onFormChange: (values: ConfigDataT) => void;
   categoriesOptions?: {label: string; value: string}[];
   attributeItemOptions?: {key: string; label: string; items: {key: string; label: string}[]}[];
-  errors: Record<keyof Omit<ConfigDataT, 'isInitialDataLoaded' | 'id'>, string>;
+  errors: Record<keyof Omit<ConfigDataT, 'id'>, string>;
   onAtachmentModalOpen: () => void;
   onAtachmentModalClose: () => void;
   isModalOpen: boolean;

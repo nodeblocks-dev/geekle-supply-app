@@ -7,7 +7,7 @@ import {ConfigDataT} from '../../container/productManage/types';
 
 export type MainInfoBlockProps = {
   isUploading: boolean;
-  errors: Record<keyof Omit<ConfigDataT, 'id' | 'isInitialDataLoaded'>, string>;
+  errors: Record<keyof Omit<ConfigDataT, 'id'>, string>;
   handleDeleteAttachment: () => void;
   handleUploadAttachment: (file: File[]) => void;
 };
@@ -78,7 +78,7 @@ export const MainInfoBlock = ({
 
 export type BasicInfoBlockProps = {
   configData: ConfigDataT;
-  errors: Record<keyof Omit<ConfigDataT, 'id' | 'isInitialDataLoaded'>, string>;
+  errors: Record<keyof Omit<ConfigDataT, 'id'>, string>;
   skills: {
     key: string;
     label: string;
@@ -220,7 +220,7 @@ export const BasicInfoBlock = ({configData, errors, skills}: BasicInfoBlockProps
 };
 
 export type AdditionalInfoBlockProps = {
-  errors: Record<keyof Omit<ConfigDataT, 'id' | 'isInitialDataLoaded'>, string>;
+  errors: Record<keyof Omit<ConfigDataT, 'id'>, string>;
 };
 
 export const AdditionalInfoBlock = ({errors}: AdditionalInfoBlockProps) => {

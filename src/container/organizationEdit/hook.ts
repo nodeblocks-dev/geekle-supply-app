@@ -15,9 +15,18 @@ export const useOrganizationUpdatePage = (
   updateState: UpdateState,
   toast: Toast,
 ): PageResult<OrganizationUpdatePageResultData> => {
-  const onFormChangeFlag = (e?: KeyboardEvent) => {
+  const onFormChangeFlag = (e?: KeyboardEvent | MouseEvent) => {
     //if event and not focus on input, return
-    if (e && !(e.target instanceof HTMLInputElement)) return;
+    if (
+      e &&
+      !(e.target instanceof HTMLInputElement) &&
+      !(e.target instanceof HTMLTextAreaElement) &&
+      !(e.target instanceof HTMLSelectElement) &&
+      !(e.target instanceof HTMLButtonElement) &&
+      !(e.target instanceof HTMLLIElement)
+    )
+      return;
+
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     //@ts-ignore
     if (state.isFormChanged) return;
@@ -28,9 +37,11 @@ export const useOrganizationUpdatePage = (
   //user used keyboard
   useEffect(() => {
     window.addEventListener('keydown', onFormChangeFlag, {passive: true});
+    window.addEventListener('click', onFormChangeFlag, {passive: true});
 
     return () => {
       window.removeEventListener('keydown', onFormChangeFlag);
+      window.removeEventListener('click', onFormChangeFlag);
     };
   }, []);
 

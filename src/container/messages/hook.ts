@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Message} from '../../types/common';
+import {validateMultiLineField} from '../../utils/validation';
 import {ResultRender} from '../types';
 import {MessagesPageResultData} from './types';
 
@@ -17,6 +18,7 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
     topics: false,
     messages: false,
   });
+  const [commentInputError, setCommentInputError] = useState('');
 
   //to normalize the loading state
   // useEffect(() => {
@@ -138,6 +140,11 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
     readMessages();
   }, [middleware, selectedTopic, state.sessionState?.userId]);
 
+  const onCommentInputChange = (value: string) => {
+    const validationResult = validateMultiLineField(value);
+    setCommentInputError(validationResult.errorMessage || '');
+  };
+
   return {
     type: 'render',
     data: {
@@ -152,6 +159,8 @@ export const useMessagesPage = (state: AppState, middleware: AppMiddleware): Res
       onLoadMoreTopics,
       isLoading,
       loggedInUserName,
+      onCommentInputChange,
+      commentInputError,
     },
   };
 };

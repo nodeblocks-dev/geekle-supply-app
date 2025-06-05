@@ -11,21 +11,23 @@ export type MessagesPageContainerProps = {
 };
 
 export const MessagesPageContainer: React.FC<MessagesPageContainerProps> = ({state, middleware}) => {
-  const messagesPage = useMessagesPage(state, middleware);
+  const {data} = useMessagesPage(state, middleware);
 
   return (
     <MessagesPage
-      messages={messagesPage.data.messages}
-      topics={messagesPage.data.topics}
-      isMenuOpen={messagesPage.data.isMenuOpen}
-      onMenuOpen={messagesPage.data.onMenuOpen}
-      onSendMessage={messagesPage.data.onSendMessage}
-      selectedTopic={messagesPage.data.selectedTopic}
-      onRedirect={messagesPage.data.onRedirect}
-      onLoadMoreMessages={messagesPage.data.onLoadMoreMessages}
-      onLoadMoreTopics={messagesPage.data.onLoadMoreTopics}
-      isLoading={messagesPage.data.isLoading}
-      loggedInUserName={messagesPage.data.loggedInUserName}
+      messages={data.messages}
+      topics={data.topics}
+      isMenuOpen={data.isMenuOpen}
+      onMenuOpen={data.onMenuOpen}
+      onSendMessage={data.onSendMessage}
+      selectedTopic={data.selectedTopic}
+      onRedirect={data.onRedirect}
+      onLoadMoreMessages={data.onLoadMoreMessages}
+      onLoadMoreTopics={data.onLoadMoreTopics}
+      isLoading={data.isLoading}
+      loggedInUserName={data.loggedInUserName}
+      onCommentInputChange={data.onCommentInputChange}
+      commentInputError={data.commentInputError}
     />
   );
 };

@@ -16,6 +16,20 @@
         bottom: 0;
         z-index: 100;
         background-color: #fff;
+
+        [class*="_input--info--text_"] {
+            margin: 8px 0;
+        }
+
+        textarea:focus {
+            border: 1px solid var(--color-object-accent-primary);
+            padding-top: 14px;
+            padding-left: 9px;
+        }
+
+        [class*="_input--error_"] textarea:focus {
+            border: 1px solid var(--color-error);
+        }
     }
 
     .nbb-chat-chatviewheading {

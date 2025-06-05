@@ -15,4 +15,6 @@ export type MessagesPageResultData = {
     messages: boolean;
   };
   loggedInUserName: string;
+  onCommentInputChange: (value: string) => void;
+  commentInputError: string;
 };

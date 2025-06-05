@@ -23,6 +23,8 @@ export type MessagesPageProps = {
     messages: boolean;
   };
   loggedInUserName: string;
+  onCommentInputChange: (value: string) => void;
+  commentInputError: string;
 };
 
 export const MessagesPage = ({
@@ -37,6 +39,8 @@ export const MessagesPage = ({
   onLoadMoreTopics,
   isLoading,
   loggedInUserName,
+  onCommentInputChange,
+  commentInputError,
 }: MessagesPageProps) => {
   const handleSendMessage = async (message: string) => {
     await onSendMessage(message);
@@ -49,6 +53,7 @@ export const MessagesPage = ({
     <div className="chat-block-container">
       <AsideBar isMenuOpen={isMenuOpen} onMenuOpen={onMenuOpen} currentPath={routes.messages} />
       <DesktopChat
+        onInputChange={onCommentInputChange}
         chatView={{
           heading: {
             avatar: {
@@ -81,6 +86,12 @@ export const MessagesPage = ({
           onScrollBottom: onLoadMoreTopics,
         }}
         topics={formattedTopics}
+        commentSubmitButton={{
+          isDisabled: !!commentInputError,
+        }}
+        commentInput={{
+          errorText: commentInputError,
+        }}
       />
     </div>
   );

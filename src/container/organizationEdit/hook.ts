@@ -68,7 +68,7 @@ export const useOrganizationUpdatePage = (
 
   const onCreateFile = async (file: File, type: 'iconImage' | 'logoImage') => {
     const base64 = await fileToBase64(file);
-    if (!checkMaxSizeBase64(base64, 1024)) {
+    if (!checkMaxSizeBase64(base64)) {
       toast.error(errorMessages.FILE_SIZE_TOO_LARGE);
       return undefined;
     }

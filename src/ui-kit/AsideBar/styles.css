@@ -40,6 +40,11 @@
             background-color: rgba(187, 224, 254, 0.5);
         }
 
+        &:hover {
+            transition: background-color 0.3s;
+            background-color: #C9D0DA80;
+        }
+
         .material-symbols-outlined {
             font-size: 22px;
             font-weight: 400;

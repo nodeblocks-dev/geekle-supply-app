@@ -7,6 +7,11 @@
         border-top: 1px solid var(--color-border-low-emphasis);
     }
 
+    .nbb-settings-title {
+        margin-top: 22px;
+        margin-bottom: 12px;
+    }
+
     .settings-row {
         border-bottom: 1px solid var(--color-border-low-emphasis);
         display: flex;

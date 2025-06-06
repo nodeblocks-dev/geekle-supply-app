@@ -40,6 +40,9 @@ export const SettingsCommonFieldModal = ({
       headerAlign="left"
       contentAlign="left"
       actionItemsAlign="right"
+      contentPadding={false}
+      size="L"
+      contentSize="L"
       actionItems={[
         {
           actionItemType: 'modalButtonPair',
@@ -63,7 +66,6 @@ export const SettingsCommonFieldModal = ({
           },
         },
       ]}
-      size="L"
       content={<InputText label={label} onChange={onInputChange} value={value} errorText={error} />}
     />
   );
@@ -136,6 +138,8 @@ export const SettingsChangePasswordModal = ({
       headerAlign="left"
       contentAlign="left"
       actionItemsAlign="right"
+      contentPadding={false}
+      contentSize="L"
       actionItems={[
         {
           actionItemType: 'modalButtonPair',

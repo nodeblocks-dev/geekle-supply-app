@@ -287,7 +287,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
               label: (
                 <div role="link" onClick={onOpenPolicy('PRIVACY_POLICY')}>
                   <Typography color="link" size="S">
-                    プライバシーポリシ<Typography>に同意</Typography>
+                    プライバシーポリシー<Typography size="S">に同意</Typography>
                   </Typography>
                 </div>
               ),
@@ -302,7 +302,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
               label: (
                 <div role="link" onClick={onOpenPolicy('USER_AGREEMENT')}>
                   <Typography color="link" size="S">
-                    利用規約<Typography>に同意</Typography>
+                    利用規約<Typography size="S">に同意</Typography>
                   </Typography>
                 </div>
               ),

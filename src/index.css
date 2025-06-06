@@ -202,3 +202,28 @@ a {
         background-clip: padding-box;
     }
 }
+
+#root .nbb-checkbox {
+    border-color: var(--color-border-mid-emphasis);
+
+    label {
+        padding: var(--spacing-xxs) var(--spacing-3xs);
+
+        svg {
+            min-width: 24px;
+            min-height: 24px;
+        }
+    }
+
+    &:has(input[type="checkbox"]:checked) {
+        border-color: var(--color-primary-800);
+    
+        label {
+            background-color: var(--color-primary-50);
+    
+            svg {
+                fill: var(--color-primary-800);
+            }
+        }
+    }
+}

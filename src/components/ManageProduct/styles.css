@@ -19,6 +19,16 @@
         border-color: var(--color-gray-300);
       }
     }
+    [class*="_input--time--manual_"] {
+      outline: none;
+
+      &:focus {
+        border: 2px solid var(--color-object-accent-primary);
+      }
+    }
+    [class*="_input--time--manual_"][class*="_input--error_"] {
+        border: 2px solid var(--color-error);
+    }
 }
 
 .skills-grid {

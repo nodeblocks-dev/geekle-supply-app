@@ -1,7 +1,7 @@
 import NoIcon from '../assets/no_icon.png';
 import NoImage from '../assets/no_image.svg';
 
-export const MAX_IMAGE_SIZE_BASE64 = 70;
+export const MAX_IMAGE_SIZE_BASE64 = 1024;
 export const MIN_IMAGE_WIDTH = 80;
 export const SUPPORTED_IMAGE_TYPES = ['jpg', 'jpeg', 'png', 'svg'];
 

@@ -1,5 +1,6 @@
 import {
   Button,
+  ButtonProps,
   InputDate,
   InputDateProps,
   InputText,
@@ -8,7 +9,7 @@ import {
   SelectProps,
   Typography,
 } from '@basaldev/blocks-frontend-framework';
-import {useRef} from 'react';
+import {ReactNode, useRef} from 'react';
 
 import {MIN_IMAGE_WIDTH} from '../../constants';
 type FileProps = {
@@ -133,5 +134,33 @@ export const CompanyInformation = ({
 
       <Select {...CompanySize} />
     </div>
+  );
+};
+
+type SubmitButtonProps = Omit<ButtonProps, 'children' | 'isDisabled'> & {
+  children?: ReactNode;
+  label?: ReactNode;
+  disable?: boolean;
+};
+
+const CustomSubmitButton = (props: SubmitButtonProps) => (
+  <Button isDisabled={false} fill={'fill'} width={'full'} type="submit" textEmphasis={true} {...props}>
+    {props.label}
+  </Button>
+);
+
+type ElevationProps = {
+  children: React.ReactNode;
+};
+
+const Elevation = ({children}: ElevationProps) => {
+  return <div className="elevation">{children}</div>;
+};
+
+export const ElevatedButton = (props: SubmitButtonProps) => {
+  return (
+    <Elevation>
+      <CustomSubmitButton {...props} />
+    </Elevation>
   );
 };

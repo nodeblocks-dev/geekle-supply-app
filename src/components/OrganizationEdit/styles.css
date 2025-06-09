@@ -3,7 +3,7 @@
     border-radius: 12px;
     margin-top: 32px;
     margin-bottom: 32px;
-    padding: 48px 40px;
+    padding: 16px 40px 48px 40px;
 
     max-width: 720px;
     width: 100%;
@@ -77,6 +77,10 @@
         textarea::placeholder {
             color: var(--color-text-placeholder);
         }
+    }
+
+    .nbb-title:empty {
+        display: none;
     }
 }
 .company-name-block {

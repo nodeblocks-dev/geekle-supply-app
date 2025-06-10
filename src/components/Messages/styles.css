@@ -58,10 +58,7 @@
     }
     .nbb-topic-row-title-column {
         > :last-child {
-            max-width: 150px;
-            text-overflow: ellipsis;
-            display: inline-block;
-            white-space: pre;
+            word-break: break-all;
         }
     }
 }

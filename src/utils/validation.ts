@@ -68,6 +68,18 @@ export const validateEmail = (value: string): ValidationResult => {
   return {isValid: true};
 };
 
+export const validateEmailOnChange = (value: string): ValidationResult => {
+  const validEmailChars = /^[a-zA-Z0-9._%+-@]*$/;
+  if (!validEmailChars.test(value)) {
+    return {
+      isValid: false,
+      errorMessage: validationErrors.EMAIL_INVALID,
+    };
+  }
+
+  return {isValid: true};
+};
+
 export const validateEmailOnBlur = (value: string): ValidationResult => {
   // Empty check
   if (!value || !value.trim()) {

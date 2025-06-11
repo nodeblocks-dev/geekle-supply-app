@@ -42,7 +42,7 @@ export function SigninPage({
   };
 
   return (
-    <SignInBlock onSubmit={handleLoginSubmit} onChange={() => {}} className="sign-in-block">
+    <SignInBlock onSubmit={handleLoginSubmit} onChange={() => {}} data={data} className="sign-in-block">
       {/* eslint-disable-next-line */}
       {({defaultBlocks: {gotoSignUp: _, ...defaultBlocks}, defaultBlockOrder}) => {
         return {

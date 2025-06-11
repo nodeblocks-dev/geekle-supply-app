@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
-import {validateEmail, validateEmailOnBlur, validateLoginPassword} from '../../utils/validation';
+import {validateEmailOnBlur, validateEmailOnChange, validateLoginPassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {LoginPageResultData} from './types';
 
@@ -49,7 +49,7 @@ export const useLoginPage = (
     let errorMessage = '';
 
     if (name === 'email') {
-      const validationResult = validateEmail(value);
+      const validationResult = validateEmailOnChange(value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || '';
       }

@@ -11,4 +11,5 @@ export type LoginPageResultData = {
   };
   isSubmitDisabled: boolean;
   onInputChange: (value: string, name?: string) => void;
+  onInputBlur: (value: string, name: string) => void;
 };

@@ -14,6 +14,21 @@
         color: var(--color-text-link);
         text-align: center;
     }
+
+    form {
+
+        >:first-child {
+            gap: var(--spacing-l)
+        }
+
+        button[type="submit"] {
+            font-weight: bold;
+            font-size: var(--text-md);
+            span {
+                display: none;
+            }
+        }
+    }
     
 }
 

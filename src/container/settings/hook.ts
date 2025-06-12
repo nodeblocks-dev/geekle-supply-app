@@ -5,6 +5,8 @@ import {errorMessages, successMessages} from '../../constants';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
 import {
   validateEmail,
+  validateEmailOnBlur,
+  validateEmailOnChange,
   validateLoginPassword,
   validateName,
   validatePassword,
@@ -16,7 +18,7 @@ import {SettingsPageResultData, UserSettingField, UserSettingFields} from './typ
 
 const validatorMap: Record<keyof Omit<UserSettingFields, 'repeatPassword'>, (value: string) => ValidationResult> = {
   name: validateName,
-  email: validateEmail,
+  email: validateEmailOnChange,
   phone: validatePhoneNumber,
   password: validateLoginPassword,
   newPassword: validatePassword,
@@ -164,11 +166,29 @@ export const useSettingsPage = (
     setErrors(prev => ({...prev, [name]: ''}));
   };
 
+  const validateInputOnBlur = (value: string, name: string) => {
+    let errorMessage = '';
+
+    if (name === 'email') {
+      const validationResult = validateEmailOnBlur(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  };
+
   const onShowPassword = (type: 'password' | 'newPassword' | 'repeatPassword') => {
     if (type === 'password') setShowPassword(({password, ...rest}) => ({...rest, password: !password}));
     if (type === 'newPassword') setShowPassword(({newPassword, ...rest}) => ({...rest, newPassword: !newPassword}));
     if (type === 'repeatPassword')
       setShowPassword(({repeatPassword, ...rest}) => ({...rest, repeatPassword: !repeatPassword}));
+  };
+
+  const onInputBlur = ({target: {name, value}}: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const errorMessage = validateInputOnBlur(value, name);
+    setErrors({...errors, [name]: errorMessage});
   };
 
   return {
@@ -189,6 +209,7 @@ export const useSettingsPage = (
       defaultModalValue: modalValue,
       showPassword,
       onShowPassword,
+      onInputBlur,
     },
   };
 };

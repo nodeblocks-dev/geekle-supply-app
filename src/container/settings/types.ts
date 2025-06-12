@@ -1,3 +1,5 @@
+import {FocusEventHandler} from 'react';
+
 import {ModalType} from '../../components/Settings';
 import {CustomUser} from '../../types/user';
 
@@ -22,6 +24,7 @@ export type SettingsPageResultData =
         repeatPassword: boolean;
       };
       onShowPassword: (type: 'password' | 'newPassword' | 'repeatPassword') => void;
+      onInputBlur: FocusEventHandler<HTMLInputElement>;
     }
   | {
       isLoading: true;

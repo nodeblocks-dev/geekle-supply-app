@@ -14,7 +14,7 @@ export const LoginPageContainer: React.FC<LoginPageContainerProps> = ({state, mi
   const loginPage = useLoginPage(state, middleware, toast);
 
   if (loginPage.type === 'render') {
-    const {isLoading, onLogin, data, errors, isSubmitDisabled, onInputChange} = loginPage.data;
+    const {isLoading, onLogin, data, errors, isSubmitDisabled, onInputChange, onInputBlur} = loginPage.data;
 
     return (
       <SigninPage
@@ -24,6 +24,7 @@ export const LoginPageContainer: React.FC<LoginPageContainerProps> = ({state, mi
         onLogin={onLogin}
         onInputChange={onInputChange}
         isSubmitDisabled={isSubmitDisabled}
+        onInputBlur={onInputBlur}
       />
     );
   }

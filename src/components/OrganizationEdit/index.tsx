@@ -138,6 +138,7 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
   return (
     <div className="nbb-organization-edit">
       <CreateOrganization
+        className="nbb-create-organization-edit"
         onCreateOrganization={async input => {
           const data = input as Record<string, string>;
           const isAllValid = Object.keys(validatorMap).every(key => {

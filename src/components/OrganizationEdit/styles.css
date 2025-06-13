@@ -4,7 +4,7 @@
         background-color: var(--color-surface-primary);
         border-radius: 12px;
         margin-top: 32px;
-        padding: 16px 40px 48px 40px;
+        padding: 48px 40px;
         margin-bottom: 100px;
     
         max-width: 720px;
@@ -94,6 +94,10 @@
     }
     .company-information-block label{
         font-weight: 300;
-    
+
     }
-} 
+}
+
+#root .nbb-create-organization.nbb-create-organization-edit {
+    margin-top: 0;
+}

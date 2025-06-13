@@ -1,8 +1,6 @@
-import {type api} from '@basaldev/blocks-frontend-sdk';
+import {CustomOrganization} from '../types/organization';
 
-import {OrganizationCustomFields} from '../types/organization';
-
-export const formatOrganization = (organization: api.OrganizationResponse<OrganizationCustomFields>) => {
+export const formatOrganization = (organization: CustomOrganization) => {
   return {
     companyName: organization?.name,
     companyLogoUrl: organization?.logoImageUri,

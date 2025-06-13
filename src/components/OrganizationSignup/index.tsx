@@ -9,7 +9,8 @@ import {CapitalRange, CustomOrganization} from '../../types/organization';
 import {
   validateAddress,
   validateCompanyName,
-  validateEmail,
+  validateEmailOnBlur,
+  validateEmailOnChange,
   validateMultiLineField,
   validateName,
   validatePhoneNumber,
@@ -44,7 +45,7 @@ type keys =
 
 const validatorMap: Record<keys, (data: never) => ValidationResult> = {
   contact_name: validateName,
-  contact_email_address: validateEmail,
+  contact_email_address: validateEmailOnChange,
   contact_phone_number: validatePhoneNumber,
   name: validateCompanyName,
   postalCode: validatePostalCode,
@@ -92,6 +93,24 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
     e.preventDefault();
     e.stopPropagation();
     window.open(links[policy], '_blank');
+  };
+
+  const validateInputOnBlur = (value: string, name: string) => {
+    let errorMessage = '';
+
+    if (name === 'contact_email_address') {
+      const validationResult = validateEmailOnBlur(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  };
+
+  const onInputBlur = ({target: {name, value}}: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const errorMessage = validateInputOnBlur(value, name);
+    setFormErrors(prev => ({...prev, [name]: errorMessage}));
   };
 
   return (
@@ -210,6 +229,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
                                         validatorMap.contact_email_address,
                                       ),
                                       errorText: formErrors.contact_email_address,
+                                      onBlur: onInputBlur,
                                     },
                                   },
                                   contactField: {

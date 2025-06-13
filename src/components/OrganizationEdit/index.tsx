@@ -11,7 +11,7 @@ import {
   industryCategoryOptions,
   prefecturesOptions,
 } from '../../constants';
-import {CustomOrganization, UpdateOrganizationInput} from '../../types/organization';
+import {CapitalRange, CustomOrganization, UpdateOrganizationInput} from '../../types/organization';
 import {formatUTCDate} from '../../utils/dateFormatter';
 import {
   validateAddress,

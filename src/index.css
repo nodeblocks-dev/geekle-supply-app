@@ -254,6 +254,7 @@ a {
         }
     }
     [class*='_input--date--calendar--header--select_'] {
+        font-size: var(--text-xs);
         padding-right: 35px;
         height: 36px;
         appearance: none;

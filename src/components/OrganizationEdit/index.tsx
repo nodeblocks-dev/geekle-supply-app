@@ -11,7 +11,8 @@ import {
   industryCategoryOptions,
   prefecturesOptions,
 } from '../../constants';
-import {CapitalRange, CustomOrganization, UpdateOrganizationInput} from '../../types/organization';
+import {CustomOrganization, UpdateOrganizationInput} from '../../types/organization';
+import {formatUTCDate} from '../../utils/dateFormatter';
 import {
   validateAddress,
   validateName,
@@ -160,7 +161,7 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
               industry_category: data.industry_category,
               industry: data.industry,
               organization_summary: data.organization_summary,
-              establishment_date: new Date(data.establishment_date).toISOString().split('T')[0],
+              establishment_date: formatUTCDate(new Date(data.establishment_date)),
               representative_person_name: data.representative_person_name,
             },
             ...(files.iconImage.file && {iconImageData: files.iconImage.base64}),

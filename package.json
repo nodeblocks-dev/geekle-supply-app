@@ -31,7 +31,7 @@
     "@nodeblocks/frontend-reset-password-block": "0.0.5",
     "@nodeblocks/frontend-settings-block": "0.0.4",
     "@nodeblocks/frontend-side-navigation-block": "0.0.5",
-    "@nodeblocks/frontend-signin-block": "0.0.6",
+    "@nodeblocks/frontend-signin-block": "0.1.0",
     "@nodeblocks/frontend-signup-block": "0.0.5",
     "@nodeblocks/frontend-view-order-block": "0.0.3",
     "@nodeblocks/frontend-view-organization-block": "0.0.4",

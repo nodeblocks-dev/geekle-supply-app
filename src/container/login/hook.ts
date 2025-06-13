@@ -3,7 +3,7 @@ import {useState} from 'react';
 import {errorMessages} from '../../constants';
 import {routes} from '../../routes';
 import {AppMiddleware, AppState, Toast} from '../../types/common';
-import {validateEmail, validateLoginPassword} from '../../utils/validation';
+import {validateEmailOnBlur, validateEmailOnChange, validateLoginPassword} from '../../utils/validation';
 import {PageResult} from '../types';
 import {LoginPageResultData} from './types';
 
@@ -49,7 +49,7 @@ export const useLoginPage = (
     let errorMessage = '';
 
     if (name === 'email') {
-      const validationResult = validateEmail(value);
+      const validationResult = validateEmailOnChange(value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || '';
       }
@@ -57,6 +57,18 @@ export const useLoginPage = (
 
     if (name === 'password') {
       const validationResult = validateLoginPassword(value);
+      if (!validationResult.isValid) {
+        errorMessage = validationResult.errorMessage || '';
+      }
+    }
+
+    return errorMessage;
+  };
+  const validateInputOnBlur = (value: string, name: string) => {
+    let errorMessage = '';
+
+    if (name === 'email') {
+      const validationResult = validateEmailOnBlur(value);
       if (!validationResult.isValid) {
         errorMessage = validationResult.errorMessage || '';
       }
@@ -73,6 +85,11 @@ export const useLoginPage = (
     }
   };
 
+  const onInputBlur = (value: string, name: string) => {
+    const errorMessage = validateInputOnBlur(value, name);
+    setErrors({...errors, [name]: errorMessage});
+  };
+
   return {
     type: 'render',
     data: {
@@ -82,6 +99,7 @@ export const useLoginPage = (
       errors,
       isSubmitDisabled,
       onInputChange,
+      onInputBlur,
     },
   };
 };

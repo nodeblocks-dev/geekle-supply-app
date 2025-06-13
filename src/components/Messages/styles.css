@@ -9,6 +9,17 @@
         width: 100%;
         flex: 1;
         min-height: 0;
+
+        .nbb-chat-emptystate {
+            > :first-child {
+                color: var(--color-grey-200);
+                font-size: 48px;
+            }
+            > :last-child {
+                color: var(--color-text-placeholder);
+                font-weight: bold;
+            }
+        }
     }
 
     [class*="_normal-comment-input_"] {

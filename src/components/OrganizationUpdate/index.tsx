@@ -6,6 +6,7 @@ import React, {useState} from 'react';
 
 import {industriesOptions, industryCategoryOptions} from '../../constants';
 import {CustomOrganization} from '../../types/organization';
+import {formatUTCDate} from '../../utils/dateFormatter';
 import {validateRequired, validateRequiredMultiLineField, ValidationResult} from '../../utils/validation';
 import {CompanyName, EstablishmentDate, Industry, IndustryCategory} from './blocks';
 
@@ -68,7 +69,7 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect, companyName}: Orga
             description: data.description,
             customFields: {
               organization_summary: data.organization_summary,
-              establishment_date: new Date(data.establishment_date).toISOString().split('T')[0],
+              establishment_date: formatUTCDate(new Date(data.establishment_date)),
               industry_category: data.industry_category,
               industry: data.industry,
             },

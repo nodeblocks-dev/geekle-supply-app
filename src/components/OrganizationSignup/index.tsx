@@ -225,6 +225,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
                                         validatorMap.contact_phone_number,
                                       ),
                                       errorText: formErrors.contact_phone_number,
+                                      inputMode: 'numeric',
                                     },
                                   },
                                 },
@@ -278,6 +279,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
                                       placeholder: '郵便番号を入力',
                                       onChange: validateHandler('postalCode', validatorMap.postalCode),
                                       errorText: formErrors.postalCode,
+                                      inputMode: 'numeric',
                                     },
                                   },
                                   prefecture: {
@@ -327,6 +329,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
                                       placeholder: '代表電話番号を入力',
                                       onChange: validateHandler('phoneNumber', validatorMap.phoneNumber),
                                       errorText: formErrors.phoneNumber,
+                                      inputMode: 'numeric',
                                     },
                                   },
                                   representativePersonName: {

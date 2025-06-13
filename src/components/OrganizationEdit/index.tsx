@@ -215,6 +215,7 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
                             defaultValue: organization.postalCode,
                             onChange: validateHandler('postalCode', validatorMap.postalCode),
                             errorText: formErrors.postalCode,
+                            inputMode: 'numeric',
                           },
                           Prefecture: {
                             label: '都道府県',
@@ -248,6 +249,7 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
                             defaultValue: organization.phoneNumber,
                             onChange: validateHandler('phoneNumber', validatorMap.phoneNumber),
                             errorText: formErrors.phoneNumber,
+                            inputMode: 'numeric',
                           },
                           CompanyCapital: {
                             name: 'capital_range',

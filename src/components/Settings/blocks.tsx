@@ -13,6 +13,7 @@ export type ApplicationStatusModalProps = {
   onInputChange: (value: string) => void;
   error: string;
   value: string;
+  isPhone: boolean;
 };
 
 export const SettingsCommonFieldModal = ({
@@ -25,6 +26,7 @@ export const SettingsCommonFieldModal = ({
   onInputChange,
   error,
   value,
+  isPhone,
 }: ApplicationStatusModalProps) => {
   const handleSubmit = () => {
     onSubmit(value);
@@ -66,7 +68,15 @@ export const SettingsCommonFieldModal = ({
           },
         },
       ]}
-      content={<InputText label={label} onChange={onInputChange} value={value} errorText={error} />}
+      content={
+        <InputText
+          label={label}
+          onChange={onInputChange}
+          value={value}
+          errorText={error}
+          inputMode={isPhone ? 'numeric' : 'text'}
+        />
+      }
     />
   );
 };

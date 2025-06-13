@@ -126,7 +126,6 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect, companyName}: Orga
                             children({defaultBlocks}) {
                               return {
                                 blocks: {
-                                  ...defaultBlocks,
                                   companyName: <CompanyName fieldOptions={{defaultValue: companyName}} />,
                                   additionalInformation: {
                                     ...defaultBlocks.additionalInformation,

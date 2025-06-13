@@ -81,25 +81,7 @@ export const validateEmailOnChange = (value: string): ValidationResult => {
 };
 
 export const validateEmailOnBlur = (value: string): ValidationResult => {
-  // Empty check
-  if (!value || !value.trim()) {
-    return {isValid: false, errorMessage: validationErrors.EMAIL_REQUIRED};
-  }
-
-  if (value.length > limits.email.maxLength) {
-    return {isValid: false, errorMessage: validationErrors.EMAIL_TOO_LONG(limits.email.maxLength)};
-  }
-
-  // Email regex
-  const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
-  if (!emailRegex.test(value)) {
-    return {
-      isValid: false,
-      errorMessage: validationErrors.EMAIL_INVALID,
-    };
-  }
-  return {isValid: true};
+  return validateEmail(value);
 };
 
 export const validatePhoneNumber = (value: string): ValidationResult => {

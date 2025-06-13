@@ -16,7 +16,7 @@ export const ResetPasswordRequestPageContainer: React.FC<ResetPasswordRequestPag
   const resetPasswordRequestPage = useResetPasswordRequestPage(middleware, toast);
 
   if (resetPasswordRequestPage.type === 'render') {
-    const {onResetPassword, onInputChange, data, errors, isSubmitDisabled} = resetPasswordRequestPage.data;
+    const {onResetPassword, onInputChange, data, errors, isSubmitDisabled, onInputBlur} = resetPasswordRequestPage.data;
     return (
       <ResetPasswordPage
         onResetPassword={onResetPassword}
@@ -24,6 +24,7 @@ export const ResetPasswordRequestPageContainer: React.FC<ResetPasswordRequestPag
         data={data}
         errors={errors}
         isSubmitDisabled={isSubmitDisabled}
+        onInputBlur={onInputBlur}
       />
     );
   }

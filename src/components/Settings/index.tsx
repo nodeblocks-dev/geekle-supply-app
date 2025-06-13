@@ -2,7 +2,7 @@ import './styles.css';
 
 import {Button, Typography} from '@basaldev/blocks-frontend-framework';
 import {Settings} from '@nodeblocks/frontend-settings-block';
-import React from 'react';
+import React, {FocusEventHandler} from 'react';
 
 import {UserSettingField, UserSettingFields} from '../../container/settings/types';
 import {CustomUser} from '../../types/user';
@@ -27,6 +27,7 @@ type SettingsPageProps = {
     repeatPassword: boolean;
   };
   onShowPassword: (type: 'password' | 'newPassword' | 'repeatPassword') => void;
+  onInputBlur: FocusEventHandler<HTMLInputElement>;
 };
 
 export type ModalType = 'name' | 'password' | 'email' | 'phone';
@@ -61,6 +62,7 @@ export const SettingsPage = ({
   defaultModalValue,
   showPassword,
   onShowPassword,
+  onInputBlur,
 }: SettingsPageProps) => {
   const onSubmitCommonField = (value: string) => {
     if (isModalOpen === 'name') {
@@ -138,6 +140,8 @@ export const SettingsPage = ({
             onInputChange={onInputChange(isModalOpen)}
             error={errors[isModalOpen]}
             value={data[isModalOpen]}
+            onInputBlur={onInputBlur}
+            name={isModalOpen}
           />
           <SettingsChangePasswordModal
             isOpen={!!isModalOpen && isModalOpen === 'password'}

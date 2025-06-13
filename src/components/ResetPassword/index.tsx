@@ -1,6 +1,7 @@
 import './styles.css';
 
 import {ResetPassword} from '@nodeblocks/frontend-reset-password-block';
+import {FocusEventHandler} from 'react';
 
 export type ResetPasswordPageProps = {
   onResetPassword: (email: string) => void;
@@ -12,6 +13,7 @@ export type ResetPasswordPageProps = {
     email: string;
   };
   isSubmitDisabled: boolean;
+  onInputBlur: FocusEventHandler<HTMLInputElement>;
 };
 
 type FormValues = {
@@ -24,6 +26,7 @@ export function ResetPasswordPage({
   data,
   errors,
   isSubmitDisabled,
+  onInputBlur,
 }: ResetPasswordPageProps) {
   const handleResetPassword = (data: {email: string}) => {
     onResetPassword(data.email);
@@ -44,8 +47,8 @@ export function ResetPasswordPage({
           placeholder: 'メールアドレスを入力してください',
           onChange: onInputChange,
           errorText: errors.email,
-          // @ts-expect-error todo: fix backend types
           value: data.email,
+          onBlur: onInputBlur,
         },
         ResetPasswordButton: {
           children: '送信',

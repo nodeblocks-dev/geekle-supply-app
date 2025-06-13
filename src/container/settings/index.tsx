@@ -34,6 +34,7 @@ export const SettingsPageContainer: React.FC<SettingsPageContainerProps> = ({sta
           defaultModalValue={settingsPage.data.defaultModalValue}
           showPassword={settingsPage.data.showPassword}
           onShowPassword={settingsPage.data.onShowPassword}
+          onInputBlur={settingsPage.data.onInputBlur}
         />
       );
     }

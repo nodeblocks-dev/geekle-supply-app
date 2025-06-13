@@ -1,4 +1,5 @@
 import {InputText, Modal, Typography} from '@basaldev/blocks-frontend-framework';
+import {FocusEventHandler} from 'react';
 
 import {UserSettingField} from '../../container/settings/types';
 import {routes} from '../../routes';
@@ -13,6 +14,8 @@ export type ApplicationStatusModalProps = {
   onInputChange: (value: string) => void;
   error: string;
   value: string;
+  onInputBlur: FocusEventHandler<HTMLInputElement>;
+  name: string;
   isPhone: boolean;
 };
 
@@ -26,6 +29,8 @@ export const SettingsCommonFieldModal = ({
   onInputChange,
   error,
   value,
+  onInputBlur,
+  name,
   isPhone,
 }: ApplicationStatusModalProps) => {
   const handleSubmit = () => {
@@ -72,8 +77,10 @@ export const SettingsCommonFieldModal = ({
         <InputText
           label={label}
           onChange={onInputChange}
+          name={name}
           value={value}
           errorText={error}
+          onBlur={onInputBlur}
           inputMode={isPhone ? 'numeric' : 'text'}
         />
       }

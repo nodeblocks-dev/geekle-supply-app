@@ -1,11 +1,10 @@
 import './styles.css';
 
-import {type api} from '@basaldev/blocks-frontend-sdk';
 import {ViewOrganization} from '@nodeblocks/frontend-view-organization-block';
 
 import {NoIconUrl} from '../../constants';
 import {externalRoutes, routes} from '../../routes';
-import {OrganizationCustomFields} from '../../types/organization';
+import {CustomOrganization} from '../../types/organization';
 import {AsideBar} from '../../ui-kit/AsideBar';
 import {formatDateWithKangi} from '../../utils/dateFormatter';
 import {formatCapitalRange} from '../../utils/textFormatter';
@@ -13,7 +12,7 @@ import {HeaderBlock, OrganizationLogoBlock, OrganizationNameBlock} from './block
 
 export type OrganizationShowPageProps = {
   organizationProductsCount: number;
-  organization: api.OrganizationResponse<OrganizationCustomFields>;
+  organization: CustomOrganization;
   onRedirect: (url: string) => void;
   isMenuOpen: boolean;
   onMenuOpen: (isOpen: boolean) => void;

@@ -131,6 +131,7 @@ export const SettingsPage = ({
         <React.Fragment>
           <SettingsCommonFieldModal
             isOpen={!!isModalOpen && isModalOpen !== 'password'}
+            isPhone={isModalOpen === 'phone'}
             onClose={handleCloseModal}
             title={modalTexts.title[isModalOpen as keyof typeof modalTexts.title]}
             label={modalTexts.label[isModalOpen as keyof typeof modalTexts.label]}

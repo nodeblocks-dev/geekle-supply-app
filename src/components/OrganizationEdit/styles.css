@@ -1,117 +1,103 @@
-#root .nbb-create-organization {
-    background-color: var(--color-surface-primary);
-    border-radius: 12px;
-    margin-top: 32px;
-    margin-bottom: 61px;
-    padding: 16px 40px 48px 40px;
-
-    max-width: 720px;
-    width: 100%;
-
-    .company-image-info {
-        margin-top: -12px;
-        margin-bottom: 30px;
-    }
-
-    .image-block-container {
+#root .nbb-organization-edit {
+    display: contents;
+    > :nth-child(1) {
+        background-color: var(--color-surface-primary);
+        border-radius: 12px;
+        margin-top: 32px;
+        padding: 48px 40px;
+        margin-bottom: 100px;
+    
+        max-width: 720px;
         width: 100%;
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        border-bottom: 1px solid var(--color-border-low-emphasis);
-        padding: 24px 16px;
-        padding-top: 0px;
-
-        .image-info {
+    
+        .company-image-info {
+            margin-top: -12px;
+            margin-bottom: 30px;
+        }
+    
+        .image-block-container {
+            width: 100%;
             display: flex;
-            flex-direction: column;
-            align-items: start;
-            gap: 12px;
-            object-fit: cover;
-
-            img {
-                object-fit: contain;
-                &.small {
-                    width: 40px;
-                    height: 40px;
-                    border-radius: 50%;
-                }
-                &.large {
-                    width: 200px;
-                    height: 120px;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid var(--color-border-low-emphasis);
+            padding: 24px 16px;
+            padding-top: 0px;
+    
+            .image-info {
+                display: flex;
+                flex-direction: column;
+                align-items: start;
+                gap: 12px;
+                object-fit: cover;
+    
+                img {
+                    object-fit: contain;
+                    &.small {
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 50%;
+                    }
+                    &.large {
+                        width: 200px;
+                        height: 120px;
+                    }
                 }
             }
+    
+            button {
+                width: 128px;
+            }
         }
-
-        button {
-            width: 128px;
+    
+        .container-title {
+            text-align: center;
         }
-    }
-
-    .container-title {
-        text-align: center;
-    }
-
-    .container-description {
-        text-align: center;
-    }
-
-    .nbb-create-organization-form {
-        > :nth-child(1) > :nth-child(2) {
-            flex-direction: column;
-            flex-wrap: wrap;
+    
+        .container-description {
+            text-align: center;
+        }
+    
+        .nbb-title:empty {
+            display: none;
+        }
+        .elevation {
+            box-shadow: 0px -4px 10px 0px #00000026;
+            position: fixed;
+            bottom: 0;
+            left: 0;
             width: 100%;
-        }
-
-        .MuiInput-root {
-            width: 100%;
-        }
-
-        input {
-            width: 100%;
-            padding-right: 10px;
-        }
-
-        textarea::placeholder {
-            color: var(--color-text-placeholder);
+            padding: 24px 0;
+            background-color: white;
+            display: flex;
+    
+            button {
+                width: 296px;
+                margin: auto;
+            }
         }
     }
-
-    .nbb-title:empty {
-        display: none;
-    }
-    .elevation {
-        box-shadow: 0px -4px 10px 0px #00000026;
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        padding: 24px 0;
-        background-color: white;
+    .company-name-block {
         display: flex;
+        flex-direction: column;
+        background-color: var(--color-surface-secondary);
+        padding: 16px;
+        border-radius: 8px;
+        gap: 8px;
+    }
+    .company-information-block {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    .company-information-block label{
+        font-weight: 300;
 
-        button {
-            width: 296px;
-            margin: auto;
-        }
     }
 }
-.company-name-block {
-    display: flex;
-    flex-direction: column;
-    background-color: var(--color-surface-secondary);
-    padding: 16px;
-    border-radius: 8px;
-    gap: 8px;
-}
-.company-information-block {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-}
-.company-information-block label{
-    font-weight: 300;
 
+#root .nbb-create-organization.nbb-create-organization-edit {
+    margin-top: 0;
 }

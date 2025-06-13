@@ -11,7 +11,7 @@ import {
   industryCategoryOptions,
   prefecturesOptions,
 } from '../../constants';
-import {CustomOrganization, UpdateOrganizationInput} from '../../types/organization';
+import {CapitalRange, CustomOrganization, UpdateOrganizationInput} from '../../types/organization';
 import {formatUTCDate} from '../../utils/dateFormatter';
 import {
   validateAddress,
@@ -136,9 +136,11 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
   };
 
   return (
-    <React.Fragment>
+    <div className="nbb-organization-edit">
       <CreateOrganization
-        onCreateOrganization={async data => {
+        className="nbb-create-organization-edit"
+        onCreateOrganization={async input => {
+          const data = input as Record<string, string>;
           const isAllValid = Object.keys(validatorMap).every(key => {
             if (!validatorMap[key as keys]) return true;
             const res = validateHandler(key as keys, validatorMap[key as keys])(data[key]);
@@ -156,7 +158,7 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
             url: data.url,
             description: data.description,
             customFields: {
-              capital_range: data.capital_range,
+              capital_range: data.capital_range as CapitalRange,
               industry_category: data.industry_category,
               industry: data.industry,
               organization_summary: data.organization_summary,
@@ -168,210 +170,219 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
           });
           if (result) onRedirect();
         }}
-        fieldOptions={{
-          CompanyName: {
-            name: 'name',
-            label: '会社名',
-            defaultValue: organization.name,
-          },
-          IconImage: {
-            label: 'アイコン',
-            buttonLabel: 'アイコンを追加',
-            url: files.iconImage.localUrl,
-            size: 'small',
-            onChange: handleUploadFile('iconImage'),
-          },
-          LogoImage: {
-            label: 'ロゴ',
-            buttonLabel: 'ロゴを追加',
-            url: files.logoImage.localUrl,
-            size: 'large',
-            onChange: handleUploadFile('logoImage'),
-          },
-          CompanyInformation: {
-            SectionTitle: {children: '本社所在地'},
-            PostCode: {
-              label: '郵便番号',
-              name: 'postalCode',
-              placeholder: '123-4567',
-              isRequired: true,
-              defaultValue: organization.postalCode,
-              onChange: validateHandler('postalCode', validatorMap.postalCode),
-              errorText: formErrors.postalCode,
-            },
-            Prefecture: {
-              label: '都道府県',
-              name: 'addressLine1',
-              selectOptionValues: prefecturesOptions,
-              isRequired: true,
-              defaultValue: organization.addressLine1,
-              onChange: validateHandler('addressLine1', validatorMap.addressLine1),
-              errorText: formErrors.addressLine1,
-            },
-            City: {
-              label: '市区町村',
-              name: 'addressLine2',
-              isRequired: true,
-              defaultValue: organization.addressLine2,
-              onChange: validateHandler('addressLine2', validatorMap.addressLine2),
-              errorText: formErrors.addressLine2,
-            },
-            TownAddress: {
-              label: '町名・番地',
-              name: 'addressLine3',
-              isRequired: true,
-              defaultValue: organization.addressLine3,
-              onChange: validateHandler('addressLine3', validatorMap.addressLine3),
-              errorText: formErrors.addressLine3,
-            },
-            RepresentativeContact: {
-              label: '代表電話番号',
-              name: 'phoneNumber',
-              isRequired: true,
-              defaultValue: organization.phoneNumber,
-              onChange: validateHandler('phoneNumber', validatorMap.phoneNumber),
-              errorText: formErrors.phoneNumber,
-            },
-            CompanyCapital: {
-              name: 'capital_range',
-              selectOptionValues: capitalRangeOptions,
-              label: '資本金',
-              placeholder: '資本金を入力',
-              isRequired: true,
-              postfixText: '円',
-              defaultValue: organization.customFields?.capital_range,
-              onChange: validateHandler('capital_range', validatorMap.capital_range),
-              errorText: formErrors.capital_range,
-            },
-            CompanySize: {
-              name: 'size',
-              selectOptionValues: companySizeOptions,
-              label: '従業員数',
-              placeholder: '従業員数を入力',
-              isRequired: true,
-              postfixText: '人',
-              defaultValue: organization.size,
-              onChange: validateHandler('size', validatorMap.size),
-              errorText: formErrors.size,
-            },
-          },
-          IndustryCategory: {
-            name: 'industry_category',
-            label: '業種カテゴリ',
-            placeholder: '業種カテゴリを選択',
-            isRequired: true,
-            selectOptionValues: industryCategoryOptions,
-            onChange: (value: string | null) => {
-              setSelectedCategory(value);
-              validateHandler('industry_category', validatorMap.industry_category)(value);
-            },
-            errorText: formErrors.industry_category,
-            value: selectedCategory,
-          },
-          Industry: {
-            name: 'industry',
-            label: '業種',
-            placeholder: '業種を選択',
-            isRequired: true,
-            selectOptionValues: industriesOptions.filter(option => option.category === selectedCategory),
-            onChange: validateHandler('industry', validatorMap.industry),
-            errorText: formErrors.industry,
-            defaultValue: organization.customFields?.industry,
-            isDisabled: !selectedCategory,
-          },
-          HomePageUrl: {
-            name: 'url',
-            label: 'ホームページ',
-            isRequired: true,
-            placeholder: 'ホームページのURLを入力',
-            onChange: validateHandler('url', validatorMap.url),
-            errorText: formErrors.url,
-            defaultValue: organization.url,
-          },
-          CustomDescription: {
-            name: 'description',
-            label: '会社概要',
-            placeholder: `テックコマース株式会社は、2005年に設立されたITサービス企業です。本社は東京にあり、従業員数は約300人。Eコマース業界において、革新的なデジタルソリューションを提供しています。経営理念は、技術を通じて顧客のビジネス成長を支援すること。`,
-            isRequired: true,
-            inputType: 'multiline',
-            defaultValue: organization.description,
-            onChange: validateHandler('description', validatorMap.description),
-            errorText: formErrors.description,
-          },
-          CustomSummary: {
-            name: 'organization_summary',
-            label: '事業内容',
-            placeholder: `例 : 当社は、Eコマースプラットフォームの開発と運営を主軸に事業を展開しています。オンラインショッピングのユーザー体験を向上させるためのデザインと技術に注力。また、AIを活用した顧客分析やマーケティングツールも提供し、企業の売上増加と顧客満足度向上を実現しています。`,
-            isRequired: true,
-            inputType: 'multiline',
-            defaultValue: organization.customFields?.organization_summary,
-            onChange: validateHandler('organization_summary', validatorMap.organization_summary),
-            errorText: formErrors.organization_summary,
-          },
-          EstablishmentDate: {
-            name: 'establishment_date',
-            label: '設立',
-            placeholder: '設立年月日を選択',
-            isRequired: true,
-            onChange: (value: string) => {
-              setEstablishmentDate(value);
-              validateHandler('establishment_date', validatorMap.establishment_date)(value);
-            },
-            errorText: formErrors.establishment_date,
-            value: establishmentDate,
-          },
-          RepresentativePersonName: {
-            name: 'representative_person_name',
-            label: '代表者名',
-            placeholder: '代表者名を入力',
-            isRequired: true,
-            defaultValue: organization.customFields?.representative_person_name,
-            onChange: validateHandler('representative_person_name', validatorMap.representative_person_name),
-            errorText: formErrors.representative_person_name,
-          },
-          SubmitButton: {
-            icon: 'check_circle',
-            label: <Typography color="text-on-primary">保存</Typography>,
-            disable: !!Object.keys(formErrors).length,
-          },
-        }}
       >
-        {({defaultBlocks, fieldOptions, fieldOrder}) => {
+        {({defaultBlocks, defaultBlockOrder}) => {
           return {
             blocks: {
               ...defaultBlocks,
-              CompanyName,
-              IconImage: Image,
-              LogoImage: Image,
-              CompanyInformation,
-              IndustryCategory,
-              Industry,
-              HomePageUrl,
-              CustomDescription,
-              CustomSummary,
-              EstablishmentDate,
-              RepresentativePersonName,
-              SubmitButton: ElevatedButton,
+              form: {
+                ...defaultBlocks.form,
+                props: {
+                  ...defaultBlocks.form.props,
+                  children: (
+                    <React.Fragment>
+                      <CompanyName
+                        fieldOptions={{
+                          name: 'name',
+                          label: '会社名',
+                          defaultValue: organization.name,
+                        }}
+                      />
+                      <Image
+                        fieldOptions={{
+                          label: 'アイコン',
+                          buttonLabel: 'アイコンを追加',
+                          url: files.iconImage.localUrl,
+                          size: 'small',
+                          onChange: handleUploadFile('iconImage'),
+                        }}
+                      />
+                      <Image
+                        fieldOptions={{
+                          label: 'ロゴ',
+                          buttonLabel: 'ロゴを追加',
+                          url: files.logoImage.localUrl,
+                          size: 'large',
+                          onChange: handleUploadFile('logoImage'),
+                        }}
+                      />
+                      <CompanyInformation
+                        fieldOptions={{
+                          PostCode: {
+                            label: '郵便番号',
+                            name: 'postalCode',
+                            placeholder: '123-4567',
+                            isRequired: true,
+                            defaultValue: organization.postalCode,
+                            onChange: validateHandler('postalCode', validatorMap.postalCode),
+                            errorText: formErrors.postalCode,
+                            inputMode: 'numeric',
+                          },
+                          Prefecture: {
+                            label: '都道府県',
+                            name: 'addressLine1',
+                            selectOptionValues: prefecturesOptions,
+                            isRequired: true,
+                            defaultValue: organization.addressLine1,
+                            onChange: validateHandler('addressLine1', validatorMap.addressLine1),
+                            errorText: formErrors.addressLine1,
+                          },
+                          City: {
+                            label: '市区町村',
+                            name: 'addressLine2',
+                            isRequired: true,
+                            defaultValue: organization.addressLine2,
+                            onChange: validateHandler('addressLine2', validatorMap.addressLine2),
+                            errorText: formErrors.addressLine2,
+                          },
+                          TownAddress: {
+                            label: '町名・番地',
+                            name: 'addressLine3',
+                            isRequired: true,
+                            defaultValue: organization.addressLine3,
+                            onChange: validateHandler('addressLine3', validatorMap.addressLine3),
+                            errorText: formErrors.addressLine3,
+                          },
+                          RepresentativeContact: {
+                            label: '代表電話番号',
+                            name: 'phoneNumber',
+                            isRequired: true,
+                            defaultValue: organization.phoneNumber,
+                            onChange: validateHandler('phoneNumber', validatorMap.phoneNumber),
+                            errorText: formErrors.phoneNumber,
+                            inputMode: 'numeric',
+                          },
+                          CompanyCapital: {
+                            name: 'capital_range',
+                            selectOptionValues: capitalRangeOptions,
+                            label: '資本金',
+                            placeholder: '資本金を入力',
+                            isRequired: true,
+                            postfixText: '円',
+                            defaultValue: organization.customFields?.capital_range,
+                            onChange: validateHandler('capital_range', validatorMap.capital_range),
+                            errorText: formErrors.capital_range,
+                          },
+                          CompanySize: {
+                            name: 'size',
+                            selectOptionValues: companySizeOptions,
+                            label: '従業員数',
+                            placeholder: '従業員数を入力',
+                            isRequired: true,
+                            postfixText: '人',
+                            defaultValue: organization.size,
+                            onChange: validateHandler('size', validatorMap.size),
+                            errorText: formErrors.size,
+                          },
+                        }}
+                      />
+                      <IndustryCategory
+                        fieldOptions={{
+                          name: 'industry_category',
+                          label: '業種カテゴリ',
+                          placeholder: '業種カテゴリを選択',
+                          isRequired: true,
+                          selectOptionValues: industryCategoryOptions,
+                          onChange: (value: string | null) => {
+                            setSelectedCategory(value);
+                            validateHandler('industry_category', validatorMap.industry_category)(value);
+                          },
+                          errorText: formErrors.industry_category,
+                          value: selectedCategory,
+                        }}
+                      />
+                      <Industry
+                        fieldOptions={{
+                          name: 'industry',
+                          label: '業種',
+                          placeholder: '業種を選択',
+                          isRequired: true,
+                          selectOptionValues: industriesOptions.filter(option => option.category === selectedCategory),
+                          onChange: validateHandler('industry', validatorMap.industry),
+                          errorText: formErrors.industry,
+                          defaultValue: organization.customFields?.industry,
+                          isDisabled: !selectedCategory,
+                        }}
+                      />
+                      <HomePageUrl
+                        fieldOptions={{
+                          name: 'url',
+                          label: 'ホームページ',
+                          isRequired: true,
+                          placeholder: 'ホームページのURLを入力',
+                          onChange: validateHandler('url', validatorMap.url),
+                          errorText: formErrors.url,
+                          defaultValue: organization.url,
+                        }}
+                      />
+                      <CustomDescription
+                        fieldOptions={{
+                          name: 'description',
+                          label: '会社概要',
+                          placeholder: `テックコマース株式会社は、2005年に設立されたITサービス企業です。本社は東京にあり、従業員数は約300人。Eコマース業界において、革新的なデジタルソリューションを提供しています。経営理念は、技術を通じて顧客のビジネス成長を支援すること。`,
+                          isRequired: true,
+                          inputType: 'multiline',
+                          defaultValue: organization.description,
+                          onChange: validateHandler('description', validatorMap.description),
+                          errorText: formErrors.description,
+                        }}
+                      />
+                      <CustomSummary
+                        fieldOptions={{
+                          name: 'organization_summary',
+                          label: '事業内容',
+                          placeholder: `例 : 当社は、Eコマースプラットフォームの開発と運営を主軸に事業を展開しています。オンラインショッピングのユーザー体験を向上させるためのデザインと技術に注力。また、AIを活用した顧客分析やマーケティングツールも提供し、企業の売上増加と顧客満足度向上を実現しています。`,
+                          isRequired: true,
+                          inputType: 'multiline',
+                          defaultValue: organization.customFields?.organization_summary,
+                          onChange: validateHandler('organization_summary', validatorMap.organization_summary),
+                          errorText: formErrors.organization_summary,
+                        }}
+                      />
+                      <EstablishmentDate
+                        fieldOptions={{
+                          name: 'establishment_date',
+                          label: '設立',
+                          placeholder: '設立年月日を選択',
+                          isRequired: true,
+                          onChange: (value: string | null) => {
+                            if (!value) return;
+                            setEstablishmentDate(value);
+                            validateHandler('establishment_date', validatorMap.establishment_date)(value);
+                          },
+                          errorText: formErrors.establishment_date,
+                          value: establishmentDate,
+                        }}
+                      />
+                      <RepresentativePersonName
+                        fieldOptions={{
+                          name: 'representative_person_name',
+                          label: '代表者名',
+                          placeholder: '代表者名を入力',
+                          isRequired: true,
+                          defaultValue: organization.customFields?.representative_person_name,
+                          onChange: validateHandler(
+                            'representative_person_name',
+                            validatorMap.representative_person_name,
+                          ),
+                          errorText: formErrors.representative_person_name,
+                        }}
+                      />
+                      <ElevatedButton
+                        label={<Typography color="text-on-primary">保存</Typography>}
+                        fill="fill"
+                        icon="check_circle"
+                        disable={!!Object.keys(formErrors).length}
+                      />
+                    </React.Fragment>
+                  ),
+                },
+              },
             },
-            fieldOptions,
-            fieldOrder,
-            blockOrder: [
-              'CompanyName',
-              'IconImage',
-              'LogoImage',
-              'CompanyInformation',
-              'IndustryCategory',
-              'Industry',
-              'HomePageUrl',
-              'CustomDescription',
-              'CustomSummary',
-              'EstablishmentDate',
-              'RepresentativePersonName',
-              'SubmitButton',
-            ],
+            blockOrder: defaultBlockOrder,
           };
         }}
       </CreateOrganization>
-    </React.Fragment>
+    </div>
   );
 };

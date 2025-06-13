@@ -16,6 +16,7 @@ export type ApplicationStatusModalProps = {
   value: string;
   onInputBlur: FocusEventHandler<HTMLInputElement>;
   name: string;
+  isPhone: boolean;
 };
 
 export const SettingsCommonFieldModal = ({
@@ -30,6 +31,7 @@ export const SettingsCommonFieldModal = ({
   value,
   onInputBlur,
   name,
+  isPhone,
 }: ApplicationStatusModalProps) => {
   const handleSubmit = () => {
     onSubmit(value);
@@ -79,6 +81,7 @@ export const SettingsCommonFieldModal = ({
           value={value}
           errorText={error}
           onBlur={onInputBlur}
+          inputMode={isPhone ? 'numeric' : 'text'}
         />
       }
     />

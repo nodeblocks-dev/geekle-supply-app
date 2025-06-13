@@ -138,6 +138,7 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
   return (
     <React.Fragment>
       <CreateOrganization
+        className="nbb-create-organization-edit"
         onCreateOrganization={async data => {
           const isAllValid = Object.keys(validatorMap).every(key => {
             if (!validatorMap[key as keys]) return true;

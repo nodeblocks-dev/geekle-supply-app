@@ -3,7 +3,7 @@
     border-radius: 12px;
     margin-top: 32px;
     margin-bottom: 61px;
-    padding: 16px 40px 48px 40px;
+    padding: 48px 40px;
 
     max-width: 720px;
     width: 100%;
@@ -114,4 +114,8 @@
 .company-information-block label{
     font-weight: 300;
 
+}
+
+#root .nbb-create-organization.nbb-create-organization-edit {
+    margin-top: 0;
 }

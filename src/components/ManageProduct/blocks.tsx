@@ -19,26 +19,7 @@ export const MainInfoBlock = ({
   errors,
 }: MainInfoBlockProps) => {
   return (
-    <CreateProduct.MainInfo
-    // fieldOptions={{
-    //   labels: {
-    //     beforeUploadMessage: 'タイトル画像を追加する',
-    //     beforeUploadSubtitle: '推奨サイズ : 1368×540',
-    //     duringUploadMessage: '画像をアップロードしています',
-    //     afterUploadOptionsButton: '画像をアップロードする',
-    //     deleteFileButton: '画像を削除する',
-    //   },
-    //   actions: {
-    //     onClearAttachment: handleDeleteAttachment,
-    //     onDropAttachment: handleUploadAttachment,
-    //   },
-    //   uploadState: isUploading
-    //     ? {percentage: 0.33, type: 'uploadSingleFile'}
-    //     : configData.image?.url
-    //       ? {url: configData.image.url as string, type: 'completeDisplayImage'}
-    //       : undefined,
-    // }}
-    >
+    <CreateProduct.MainInfo>
       {({defaultBlockOrder, defaultBlocks}) => {
         return {
           blockOrder: defaultBlockOrder,
@@ -49,7 +30,16 @@ export const MainInfoBlock = ({
               props: {
                 ...defaultBlocks.dropzone.props,
                 beforeUploadMessage: 'タイトル画像を追加する',
-                beforeUploadSubtitle: '推奨サイズ : 1368×540\r\nファイル形式：JPGまたはPNG（最大2MB）',
+                beforeUploadSubtitle: (
+                  <div className="before-upload-subtitle">
+                    <Typography size="S" color="low-emphasis">
+                      推奨サイズ : 1368×540
+                    </Typography>
+                    <Typography size="S" color="low-emphasis">
+                      ファイル形式：JPGまたはPNG（最大2MB）
+                    </Typography>
+                  </div>
+                ),
                 afterUploadOptionsButton: 'タイトル画像を編集',
                 replaceFileButton: '画像をアップロード',
                 deleteFileButton: '削除',

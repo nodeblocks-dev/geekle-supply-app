@@ -372,7 +372,7 @@ export const OrganizationEditPage = ({organization, onUpdate, onCreateFile, onRe
                         label={<Typography color="text-on-primary">保存</Typography>}
                         fill="fill"
                         icon="check_circle"
-                        disable={!!Object.keys(formErrors).length}
+                        isDisabled={Object.values(formErrors).some(error => error !== '')}
                       />
                     </React.Fragment>
                   ),

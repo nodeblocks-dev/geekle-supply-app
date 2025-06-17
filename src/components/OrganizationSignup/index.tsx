@@ -87,7 +87,7 @@ export const OrganizationSignupPage = ({onCreate, isSubmitDisabled}: Organizatio
     return result.isValid;
   };
 
-  const isDisabled = Object.keys(formErrors).length > 0 || !isAllFilled || isSubmitDisabled;
+  const isDisabled = Object.values(formErrors).some(error => error !== '') || !isAllFilled || isSubmitDisabled;
 
   const onOpenPolicy = (policy: 'PRIVACY_POLICY' | 'USER_AGREEMENT') => (e: React.MouseEvent<HTMLDivElement>) => {
     e.preventDefault();

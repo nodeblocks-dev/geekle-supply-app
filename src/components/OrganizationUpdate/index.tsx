@@ -52,7 +52,7 @@ export const OrganizationUpdatePage = ({onUpdate, onRedirect, companyName}: Orga
   };
 
   const isAllFilled = Object.keys(validatorMap).every(key => !!isFilled[key as keys]);
-  const isDisabled = Object.keys(formErrors).length > 0 || !isAllFilled;
+  const isDisabled = Object.values(formErrors).some(error => error !== '') || !isAllFilled;
 
   return (
     <div className="nbb-update-organization">

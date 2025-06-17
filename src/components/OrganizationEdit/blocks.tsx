@@ -141,7 +141,7 @@ export const CompanyInformation = ({
 type SubmitButtonProps = Omit<ButtonProps, 'children' | 'isDisabled'> & {
   children?: ReactNode;
   label?: ReactNode;
-  disable?: boolean;
+  isDisabled?: boolean;
 };
 
 const CustomSubmitButton = (props: SubmitButtonProps) => (

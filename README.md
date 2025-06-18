@@ -1,7 +1,6 @@
-# Geekle Admin App
+# Geekle Supply App
 
-This is the administration application for the Geekle platform. It provides interfaces for managing organizations, users, applications, and other administrative tasks.
-
+This is the supply application for the Geekle platform
 ## Prerequisites
 
 - Node.js (v18 or higher)
@@ -34,6 +33,13 @@ VITE_ORGANIZATION_SERVICE=https://organization-service-u4q6fb7vaq-an.a.run.app
 VITE_CATALOG_SERVICE=https://catalog-service-u4q6fb7vaq-an.a.run.app
 VITE_CHAT_SERVICE=https://chat-service-u4q6fb7vaq-an.a.run.app
 VITE_ORDER_SERVICE=https://order-service-u4q6fb7vaq-an.a.run.app
+
+# Additional services
+VITE_USER_DEMAND_SERVICE=https://user-demand-service-u4q6fb7vaq-an.a.run.app
+VITE_STRIPE_PORTAL_URL=https://billing.stripe.com/p/login/test_aEU5kI8oadZCdm83cc
+
+# Additional 
+VITE_DEMAND_APP=https://geekle-demand-app-u4q6fb7vaq-an.a.run.app
 ```
 
 > **Note:** The default values are provided in the code, but you can override them with your own endpoints if needed.

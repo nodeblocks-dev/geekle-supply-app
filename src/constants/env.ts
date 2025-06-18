@@ -7,11 +7,11 @@ export const serviceEndpoints = {
     chat: import.meta.env.VITE_CHAT_SERVICE || 'https://chat-service-u4q6fb7vaq-an.a.run.app',
     order: import.meta.env.VITE_ORDER_SERVICE || 'https://order-service-u4q6fb7vaq-an.a.run.app',
     additionalServices: {
-      user: 'https://user-demand-service-u4q6fb7vaq-an.a.run.app',
+      user: import.meta.env.VITE_USER_DEMAND_SERVICE || 'https://user-demand-service-u4q6fb7vaq-an.a.run.app',
     },
   },
   additionalServices: {
-    demand: 'https://geekle-demand-app-u4q6fb7vaq-an.a.run.app',
+    demand: import.meta.env.VITE_DEMAND_APP || 'https://geekle-demand-app-u4q6fb7vaq-an.a.run.app',
   },
 };
 
